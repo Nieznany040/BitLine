@@ -1,0 +1,119 @@
+/* ===== nowe menu BitLine Rally: ekran powitalny, menu, garaż, trasy, ustawienia ===== */
+#ekran{--lod:#7ee8ff;--noc:#06101f;--mgla:#a9c4e4;--plyta:rgba(9,20,40,.84)}
+#ekran.wmenu .hud,#ekran.wmenu #widokBtn,#ekran.wmenu #dotyk,#ekran.wmenu #pauzaBtn{display:none!important}
+#menu{background:none!important;text-align:left;font-family:'Chakra Petch',sans-serif;color:#fff}
+#menu .ukryte{display:none!important}
+#menu button{font-family:inherit;color:#fff;cursor:pointer;border:0;text-align:left;outline:none}
+#menu .ekr{position:absolute;inset:0;display:none}
+#menu .ekr.on{display:block;animation:ekrWej .28s ease-out}
+@keyframes ekrWej{from{opacity:0;transform:translateX(-26px)}}
+#menu .tlo{position:absolute;left:0;top:0;bottom:0;width:900px;background:linear-gradient(90deg,rgba(6,16,31,.95) 0,rgba(6,16,31,.82) 55%,rgba(6,16,31,0) 100%);pointer-events:none}
+
+/* menu główne */
+#menu .marka{position:absolute;left:90px;top:56px;font-style:italic;font-weight:700;line-height:.9;font-size:92px}
+#menu .marka span{display:block;color:var(--lod)}
+#menu .marka b{display:block;margin-left:44px}
+#menu .lista{position:absolute;left:90px;top:272px;width:540px;display:flex;flex-direction:column;gap:12px}
+#menu .kafel{display:flex;align-items:baseline;justify-content:space-between;gap:16px;height:72px;padding:0 30px;background:var(--plyta);transform:skewX(-8deg);border-left:7px solid #2c4a73;font-size:28px;font-weight:700;font-style:italic;line-height:72px;transition:transform .12s,border-color .12s}
+#menu .kafel small{font-size:16px;font-weight:500;font-style:normal;color:var(--mgla);white-space:nowrap}
+#menu .kafel:hover,#menu .kafel:focus-visible{border-color:var(--lod);transform:skewX(-8deg) translateX(14px);background:rgba(30,70,110,.92)}
+#menu #startBtn{height:104px;line-height:104px;font-size:42px;padding:0 30px;background:var(--lod);color:var(--noc);border-left:7px solid #fff;transform:skewX(-8deg);font-weight:700;font-style:italic}
+#menu #startBtn:hover,#menu #startBtn:focus-visible{transform:skewX(-8deg) translateX(14px);background:#fff}
+#menu .dwa{display:flex;gap:12px}
+#menu .dwa .kafel{flex:1;justify-content:center;font-size:21px;height:60px;line-height:60px;padding:0}
+#menu .kierowca{position:absolute;right:40px;top:34px;display:flex;gap:14px;align-items:center;padding:14px 24px;background:var(--plyta);transform:skewX(-8deg);border-right:7px solid var(--lod);font-size:15px;color:var(--mgla)}
+#menu .kierowca b{font-size:24px;color:#fff}
+#menu .stopka{position:absolute;left:90px;bottom:30px;font-size:15px;color:var(--mgla);text-shadow:0 2px 6px var(--noc)}
+
+/* nagłówek i powrót na podstronach */
+#menu .tytul{position:absolute;left:70px;top:36px;font-size:60px;font-weight:700;font-style:italic;line-height:1}
+#menu .tytul small{display:block;font-size:17px;font-weight:500;font-style:normal;color:var(--mgla);margin-top:8px}
+#menu .wroc{position:absolute;left:70px;bottom:36px;height:60px;padding:0 34px;border-radius:40px;background:rgba(126,232,255,.16);font-size:21px;font-weight:700;font-style:italic}
+#menu .wroc:hover,#menu .wroc:focus-visible{background:var(--lod);color:var(--noc)}
+#menu .jedz{position:absolute;right:50px;bottom:36px;height:76px;padding:0 60px;border-radius:44px;background:var(--lod);color:var(--noc);font-size:30px;font-weight:700;font-style:italic}
+#menu .jedz:hover,#menu .jedz:focus-visible{background:#fff}
+
+/* garaż */
+#menu .auta{position:absolute;left:70px;top:146px;display:grid;grid-template-columns:repeat(2,250px);gap:10px;margin:0}
+#menu .auto{width:auto;height:88px;box-sizing:border-box;padding:0 18px;display:flex;flex-direction:column;justify-content:center;border:0;border-left:6px solid #2c4a73;border-radius:0 14px 14px 0;background:var(--plyta);cursor:pointer}
+#menu .auto b{font-size:21px;margin:0;color:#fff;font-style:italic}
+#menu .auto em{font-size:14px;color:var(--mgla);font-style:normal;margin-top:3px}
+#menu .auto span{display:none!important}
+#menu .auto:hover,#menu .auto:focus-visible{background:rgba(30,70,110,.92);outline:none}
+#menu .auto.wyb{border-left-color:var(--lod);background:rgba(36,104,138,.94);box-shadow:none}
+#menu .dane{position:absolute;right:50px;top:120px;width:410px;padding:26px 30px;background:var(--plyta);border-top:6px solid var(--lod);border-radius:0 0 18px 18px}
+#menu .dane h4{margin:0;font-size:36px;font-style:italic}
+#menu .dane .silnik{color:var(--lod);font-size:19px;margin:4px 0 20px}
+#menu .pas{margin-bottom:15px}
+#menu .pas div{display:flex;justify-content:space-between;font-size:15px;color:var(--mgla);margin-bottom:6px}
+#menu .pas div b{color:#fff;font-size:18px}
+#menu .pas i{display:block;height:8px;background:#1b3254;border-radius:4px;overflow:hidden}
+#menu .pas i u{display:block;height:100%;background:var(--lod);transition:width .3s}
+#menu .wiersz{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #2c4a73;font-size:16px;color:var(--mgla)}
+#menu .wiersz b{color:#fff}
+
+/* trasy */
+#menu .trasy{position:absolute;left:70px;top:150px;display:grid;grid-template-columns:repeat(2,420px);gap:16px}
+#menu .trasa{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:292px;padding:18px 24px;background:var(--plyta);border-top:6px solid #2c4a73;border-radius:0 0 18px 18px}
+#menu .trasa:hover,#menu .trasa:focus-visible{background:rgba(30,70,110,.92)}
+#menu .trasa.wyb{border-top-color:var(--lod);background:rgba(36,104,138,.94)}
+#menu .trasa .nr{font-size:15px;color:var(--lod);font-weight:700}
+#menu .trasa b{display:block;font-size:24px;font-style:italic;margin-top:2px}
+#menu .trasa svg{position:absolute;left:24px;right:24px;top:80px;width:372px;height:152px}
+#menu .trasa .info{position:absolute;left:24px;right:24px;bottom:18px;display:flex;justify-content:space-between;font-size:16px;color:var(--mgla)}
+#menu .trasa .info strong{color:#fff}
+
+/* ustawienia */
+#menu .opcje{position:absolute;left:70px;top:146px;width:780px;display:flex;flex-direction:column;gap:9px}
+#menu .opc{display:flex;align-items:center;justify-content:space-between;height:66px;padding:0 24px;background:var(--plyta);border-left:6px solid #2c4a73;border-radius:0 14px 14px 0;font-size:21px;font-weight:700}
+#menu .opc small{display:block;font-size:13px;font-weight:500;color:var(--mgla)}
+#menu .wybor{display:flex;gap:8px;align-items:center}
+#menu .wybor button,#menu .wybor .opcja{display:block;min-width:54px;height:42px;line-height:38px;box-sizing:border-box;padding:0 18px;text-align:center;border:2px solid #2c4a73;border-radius:24px;background:transparent;font-size:16px;font-weight:700;cursor:pointer;margin:0}
+#menu .wybor button.wyb,#menu .wybor .opcja.wyb{background:var(--lod);color:var(--noc);border-color:var(--lod);box-shadow:none}
+#menu .wybor button:focus-visible{border-color:#fff}
+#menu .wybor .licznik{min-width:66px;text-align:center}
+#menu .ster{position:absolute;right:50px;top:146px;width:520px;padding:24px 30px;background:var(--plyta);border-top:6px solid var(--lod);border-radius:0 0 18px 18px}
+#menu .ster h4{margin:0 0 12px;font-size:28px;font-style:italic}
+#menu .ster .wiersz kbd{font-family:inherit;font-weight:700;color:var(--noc);background:var(--lod);border-radius:6px;padding:2px 10px;font-size:14px}
+#menu #nickOkno p{margin-left:0;text-align:center}
+#menu #nickOkno .ramka{text-align:center}
+#menu #nickOkno .start{margin-top:6px}
+
+/* ekran powitalny */
+#okladka{position:absolute;inset:0;z-index:80;cursor:pointer;background:#0a1426;transition:opacity .35s,background-color .6s;font-family:'Chakra Petch',sans-serif;color:#fff;text-align:center}
+#okladka.gotowe{background:transparent}
+#okladka::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,31,.92) 0,rgba(6,16,31,.45) 34%,rgba(6,16,31,0) 55%,rgba(6,16,31,.85) 100%)}
+#okladka.znika{opacity:0;pointer-events:none}
+#okladka .wlogo{position:absolute;left:0;right:0;top:60px;font-style:italic;font-weight:700;line-height:.86;text-shadow:0 10px 34px #06101f}
+#okladka .wlogo span{display:block;font-size:190px;color:#7ee8ff;letter-spacing:4px}
+#okladka .wlogo b{display:block;font-size:108px;letter-spacing:34px;padding-left:34px}
+#okladka .wpow{position:absolute;left:0;right:0;top:370px;font-size:24px;color:#cfe9ff;text-shadow:0 2px 10px #06101f}
+#okladka .napis{position:absolute;left:50%;bottom:86px;transform:translateX(-50%) skewX(-8deg);width:max-content;padding:20px 60px;background:#7ee8ff;color:#06101f;font-size:30px;font-weight:700;animation:wPuls 1.6s ease-in-out infinite}
+#okladka .dot{display:none}.dotykowy #okladka .dot{display:inline}.dotykowy #okladka .klaw{display:none}
+@keyframes wPuls{50%{transform:translateX(-50%) skewX(-8deg) scale(1.06)}}
+#okladka .wdol{position:absolute;left:0;right:0;bottom:32px;font-size:16px;color:#a9c4e4}
+#okladka .ladNapis{display:none;position:absolute;left:0;right:0;bottom:120px;font-size:32px;font-weight:700;font-style:italic;color:#7ee8ff}
+#okladka.laduje{background:#0a1426;cursor:default}
+#okladka.laduje .napis,#okladka.laduje .wpow,#okladka.laduje .wdol{display:none}
+#okladka.laduje .ladNapis{display:block}
+@media (prefers-reduced-motion:reduce){#okladka .napis,#menu .ekr.on{animation:none}}
+/* pod ekranem powitalnym menu jest niewidoczne – widać tylko scenę z autem */
+#menu{transition:opacity .35s}
+#okladka:not(.znika) ~ #menu{opacity:0}
+
+/* 10 pozycji w ustawieniach */
+#menu .opcje{gap:6px;top:136px}
+#menu .opc{height:52px;font-size:19px}
+#menu .wybor button,#menu .wybor .opcja{height:38px;line-height:34px}
+
+/* osiem tras: 4 kolumny × 2 rzędy */
+#menu .trasy{left:60px;top:150px;grid-template-columns:repeat(4,358px);gap:14px}
+#menu .trasa{height:286px;padding:16px 18px}
+#menu .trasa b{font-size:21px;white-space:nowrap}
+#menu .trasa svg{left:18px;right:18px;width:322px;top:76px}
+#menu .trasa .info{left:18px;right:18px}
+#menu .ekr[data-e="trasy"] .tlo{width:1600px!important}
+
+/* panel prowadzenia auta */
+#menu .opisAuta{font-size:15px;color:#fff;margin:6px 0 14px;line-height:1.35}
+#menu #gPanel .pas{margin-bottom:10px}

@@ -1,0 +1,120 @@
+/* ===== MENU: ekrany główne, garaż, trasy, ustawienia + kamera pokazowa. Ładowane po głównym skrypcie gry. ===== */
+(()=>{
+const $=id=>document.getElementById(id), menu=$('menu'), okl=OKLADKA;
+const czytaj=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}};
+const zapisz=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+let EKRAN='glowne';
+
+/* ---------- dane aut z kart ---------- */
+const DANE={};
+document.querySelectorAll('#menu .auto').forEach(k=>{
+  const [silnik,moc,reszta]=k.querySelector('span').innerHTML.split(/<br\s*\/?>/i);
+  const m=moc.match(/(\d+) KM · (\d+) Nm/), r=reszta.match(/(.+?) · (\d+) kg · (\d+)/);
+  DANE[k.dataset.auto]={silnik,km:+m[1],nm:+m[2],naped:r[1].replace('napęd ',''),kg:+r[2],biegi:+r[3]};
+  const e=document.createElement('em');e.textContent=m[1]+' KM · '+r[2]+' kg';k.appendChild(e);
+  k.tabIndex=0;
+  k.addEventListener('click',()=>{zapisz('brt_auto',AUTO);zbudujAuto();odswiez();});
+  k.addEventListener('keydown',ev=>{if(ev.code==='Enter'||ev.code==='Space'){ev.preventDefault();k.click();}});
+});
+
+/* ---------- panel auta ---------- */
+const pas=(n,v,proc)=>`<div class="pas"><div>${n}<b>${v}</b></div><i><u style="width:${Math.round(proc*100)}%"></u></i></div>`;
+const OPIS={hatch:'Wyważona, łatwa do opanowania.',szafir:'Stabilna i pewna, trochę cięższa w skręcie.',coupe:'Lekki tył: chętnie zarzuca.',
+  strzala:'Bardzo szybka, tył ucieka na gazie.',klin:'Najszybsza. Nie znosi pobocza.',byk:'Mocny, ciężki, słabo hamuje. Król poślizgów.',
+  ostrze:'Szybkie i posłuszne, tylny napęd.',perla:'Ostre hamulce, duża prędkość.',pickup:'Wolniejsza, za to pobocze jej niestraszne.',
+  buggy:'Błyskawiczny skręt, świetna poza asfaltem.',busik:'Ospała i szeroko wyjeżdża z zakrętów.',traktor:'48 km/h. Trzyma się drogi i nigdzie się nie spieszy.'};
+/* 0–100 km/h wynikające z fizyki gry: a(v) = przysp·(1 − v/vmax) */
+const doSetki=p=>p.vmax>105?-p.vmax/3.6/p.przysp*Math.log(1-100/p.vmax):null;
+function panel(){const d=DANE[AUTO],p=KRT_PARAMETRY(AUTO),b=najlepszy(),t=doSetki(p),pr=(v,a,c)=>Math.max(.06,Math.min(1,(v-a)/(c-a)));
+  $('gPanel').innerHTML=`<h4>${AUTA_NAZWY[AUTO]}</h4><div class="silnik">${d.silnik} · ${d.km} KM · ${d.kg} kg · ${d.naped} napęd</div><div class="opisAuta">${OPIS[AUTO]}</div>`+
+    pas('PRĘDKOŚĆ MAKS.',p.vmax+' km/h',pr(p.vmax,0,210))+pas('0–100 KM/H',t?t.toFixed(1).replace('.',',')+' s':'nie osiąga',pr(p.przysp,0,9))+
+    pas('HAMOWANIE','',pr(p.hamulec,5,22))+pas('ZWROTNOŚĆ','',pr(p.skret,1.4,2.95))+pas('PRZYCZEPNOŚĆ','',pr(p.przyczep,4.5,10))+pas('POZA ASFALTEM','',pr(p.teren-p.pobocze*.35,0,1.4))+
+    `<div class="wiersz">TWÓJ REKORD NA ${TRASA.pora}<b>${b?fmt(b):'brak'}</b></div>`;}
+
+/* ---------- trasy ---------- */
+const dlKm=t=>{const d=daneTrasy(t.tr);return ((d.dlugosc||(d.surowe.length-1)*10)/1000).toFixed(2).replace('.',',')+' km';};
+function mapka(t){const P=daneTrasy(t.tr).surowe,xs=P.map(p=>p[0]),zs=P.map(p=>p[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs);
+  const obroc=(z1-z0)>(x1-x0);   /* dłuższy bok trasy poziomo */
+  const Q=P.map(([x,z])=>obroc?[-z,x]:[x,z]),a=Q.map(p=>p[0]),b=Q.map(p=>p[1]);
+  const ax=Math.min(...a),bx=Math.min(...b),w=Math.max(...a)-ax||1,h=Math.max(...b)-bx||1,s=Math.min(352/w,132/h),ox=(372-w*s)/2,oy=(152-h*s)/2;
+  const R=Q.map(([x,y])=>[+(ox+(x-ax)*s).toFixed(1),+(oy+(y-bx)*s).toFixed(1)]),L=R.map(p=>p.join(',')).join(' '),k=R[R.length-1];
+  return `<svg viewBox="0 0 372 152"><polyline points="${L}" fill="none" stroke="#06101f" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${L}" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${R[0][0]}" cy="${R[0][1]}" r="7" fill="#3cff6a"/><circle cx="${k[0]}" cy="${k[1]}" r="7" fill="#ff5a4a"/></svg>`;}
+function listaTras(){const el=$('trasyLista');el.innerHTML='';TRASY.forEach((t,i)=>{const b=+czytaj('brt_best_'+t.pref+klAuta(),0),k=document.createElement('button');
+  k.className='trasa'+(i===TRASA_NR?' wyb':'');k.dataset.i=i;
+  k.innerHTML=`<span class="nr">ODCINEK ${t.pora}</span><b>${t.nazwa}</b>${mapka(t)}<div class="info"><span>Długość <strong>${dlKm(t)}</strong></span><span>Rekord <strong>${b?fmt(b):'—'}</strong></span></div>`;
+  k.onclick=()=>{if(i===TRASA_NR)pokaz('glowne');else zmienOdcinek(i-ODC);};el.appendChild(k);});}
+
+/* ---------- ustawienia ---------- */
+let GLOS=+czytaj('brt_glosnosc',7), MUZYKA=czytaj('brt_muzyka','1')==='1', SNIEG_WL=czytaj('brt_snieg','1')==='1';
+DZW.wycisz=czytaj('brt_dzwiek','1')==='0';
+function zastosuj(){if(DZW.master)DZW.master.gain.value=GLOS/10;MUZ.GLOS=MUZYKA?0.8:0;SNIEG.visible=SNIEG_WL;}
+const zazn=(sel,v)=>document.querySelectorAll(sel).forEach(b=>b.classList.toggle('wyb',b.dataset.v===v));
+function ustOdswiez(){zazn('#uDzwiek button',DZW.wycisz?'0':'1');zazn('#uMuzyka button',MUZYKA?'1':'0');zazn('#uDuch button',DUCH_WL?'1':'0');zazn('#uSnieg button',SNIEG_WL?'1':'0');
+  zazn('#uRuch button',KOKPIT.ruch);zazn('#uPora button',GRAFIKA.pora);zazn('#uJakosc button',GRAFIKA.jakosc);zazn('#uWidok button',KOKPIT.wl?'kokpit':'zza');$('uGlos').textContent=GLOS*10+'%';$('uNick').textContent=GRACZ.nick||'—';}
+const klik=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f(b.dataset.v);zastosuj();ustOdswiez();});
+klik('uDzwiek',v=>{DZW.wycisz=v==='0';zapisz('brt_dzwiek',v);if(!DZW.wycisz)dzwiekStart();});
+klik('uGlos_',v=>{GLOS=Math.max(0,Math.min(10,GLOS+(+v)));zapisz('brt_glosnosc',GLOS);});
+klik('uMuzyka',v=>{MUZYKA=v==='1';zapisz('brt_muzyka',v);});
+klik('uDuch',v=>{DUCH_WL=v==='1';zapisz('brt_duch_wl',v);if(!DUCH_WL)ghost.visible=false;});
+klik('uWidok',v=>{if((v==='kokpit')!==KOKPIT.wl)KOKPIT.przelacz();});
+klik('uPora',v=>GRAFIKA.ustawPora(v));
+klik('uRuch',v=>KOKPIT.ustawRuch(v));
+klik('uJakosc',v=>GRAFIKA.ustawJakosc(v));
+klik('uSnieg',v=>{SNIEG_WL=v==='1';zapisz('brt_snieg',v);});
+$('uPelny').onclick=()=>{const d=document;try{if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen().catch(()=>{});}catch(e){}};
+$('uZmienNick').onclick=()=>otworzNick(false,false);
+setInterval(()=>{zastosuj();const n=GRACZ.nick||'—';$('gNick').textContent=n;$('uNick').textContent=n;$('wPowit').textContent=GRACZ.nick?'Witaj ponownie, '+GRACZ.nick:'Witaj, kierowco';},250);
+
+/* ---------- przełączanie ekranów ---------- */
+function odswiez(){$('gAuto').textContent=AUTA_NAZWY[AUTO];$('gTrasa').textContent=TRASA.pora+' · '+TRASA.nazwa;panel();listaTras();ustOdswiez();}
+function pokaz(e){const skad=EKRAN;EKRAN=e;menu.querySelectorAll('.ekr').forEach(s=>s.classList.toggle('on',s.dataset.e===e));odswiez();
+  const f=e==='garaz'?menu.querySelector('.auto.wyb'):e==='trasy'?menu.querySelector('.trasa.wyb'):e==='ustawienia'?menu.querySelector('.wroc[data-u]'):skad!=='glowne'?menu.querySelector(`[data-do="${skad}"]`):$('startBtn');
+  if(nickOtwarte())NICK.pole.focus();else if(f)f.focus({preventScroll:true});}
+menu.querySelectorAll('[data-do]').forEach(b=>b.addEventListener('click',()=>pokaz(b.dataset.do)));
+menu.querySelectorAll('.jedz').forEach(b=>b.onclick=()=>startGry());
+
+/* nick bez rejestracji online */
+const startOrg=startGry;
+startGry=function(){if(!GRACZ.nick){otworzNick(true,true);return;}startOrg();};
+$('startBtn').onclick=()=>startGry();
+
+/* powrót do menu: auto wraca na start, menu główne */
+const menuOrg=pokazMenu;
+pokazMenu=function(){const zGry=stan!=='menu';menuOrg();if(zGry){nowyPrzejazd();stan='menu';akum=0;POP.x=A.x;POP.z=A.z;POP.y=A.y;POP.h=A.h;pokaz('glowne');}else pokaz(EKRAN);};
+
+/* ---------- klawiatura w menu (przed obsługą gry) ---------- */
+addEventListener('keydown',e=>{
+  if(stan!=='menu'||menu.style.display==='none'||(e.target&&e.target.tagName==='INPUT')||nickOtwarte()||kontoOtwarte()||rankingOtwarty()||zasadyOtwarte()||window.KARTA_ZABLOK)return;
+  const strz=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code);
+  if(!strz&&e.code!=='Enter'&&e.code!=='Escape'&&e.code!=='Space')return;
+  e.stopImmediatePropagation();
+  if(e.code==='Escape'){e.preventDefault();pokaz('glowne');return;}
+  const s=menu.querySelector('.ekr.on'),L=[...s.querySelectorAll('button,.auto,.opcja')].filter(x=>x.offsetParent),akt=L.indexOf(document.activeElement);
+  if(strz){e.preventDefault();if(!L.length)return;if(akt<0){L[0].focus();return;}
+    const r=L[akt].getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,[dx,dy]={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.code];
+    let naj=null,nd=1e9;for(const x of L){if(x===L[akt])continue;const q=x.getBoundingClientRect(),ux=q.left+q.width/2-cx,uy=q.top+q.height/2-cy,wzd=ux*dx+uy*dy,bok=Math.abs(ux*dy-uy*dx);if(wzd<6)continue;const d=wzd+bok*2.5;if(d<nd){nd=d;naj=x;}}
+    if(naj)naj.focus();return;}
+  if(akt<0&&e.code==='Enter'){e.preventDefault();if(EKRAN==='glowne')startGry();}
+},true);
+
+/* ---------- kamera pokazowa: obrót wokół auta ---------- */
+const UJ={witaj:{r:9,h:2.1,ox:0,oy:-95,fov:40},glowne:{r:9.2,h:2.9,ox:-380,oy:-20,fov:40},garaz:{r:9,h:2.7,ox:-55,oy:-20,fov:40},trasy:{r:11,h:4,ox:-520,oy:0,fov:42},ustawienia:{r:11,h:3.5,ox:-500,oy:-200,fov:42}};
+const u={...UJ.witaj};let kat=2.5;
+const kameraOrg=kamera;
+kamera=function(dt){kameraOrg(dt);const wm=stan==='menu';$('ekran').classList.toggle('wmenu',wm);if(!wm)return;
+  const wit=okl.style.display!=='none'&&!okl.classList.contains('znika')&&!okl.classList.contains('laduje'),c=UJ[wit?'witaj':EKRAN],k=Math.min(1,dt*3.5);
+  for(const n in u)u[n]+=(c[n]-u[n])*k;kat+=Math.min(dt,.05)*0.22;
+  const p=car.position,a=car.rotation.y+kat;
+  camera.position.set(p.x+Math.sin(a)*u.r,p.y+u.h,p.z+Math.cos(a)*u.r);cel.set(p.x,p.y+.8,p.z);camera.lookAt(cel);
+  camera.fov=u.fov;camera.setViewOffset(1600,900,u.ox,u.oy,1600,900);camera.updateProjectionMatrix();
+  pokazKafle(p.x,p.z,130);};
+
+/* po zamknięciu okna nicku pole musi oddać klawiaturę menu */
+new MutationObserver(()=>{if(!nickOtwarte()){NICK.pole.blur();if(stan==='menu')pokaz(EKRAN);}}).observe(NICK.el,{attributes:true,attributeFilter:['style']});
+odswiez();zastosuj();pokaz('glowne');
+/* nowy gracz: okno nicku dopiero po zamknięciu ekranu powitalnego */
+if(nickOtwarte()&&!okl.classList.contains('laduje')){NICK.el.style.display='none';
+  const po=new MutationObserver(()=>{if(okl.classList.contains('znika')){po.disconnect();setTimeout(()=>otworzNick(false,true),350);}});po.observe(okl,{attributes:true,attributeFilter:['class']});}
+document.fonts.ready.then(()=>okl.classList.add('gotowe'));
+})();
