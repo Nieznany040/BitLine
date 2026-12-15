@@ -16,7 +16,7 @@ const SYNT=(()=>{
     v10:   {cyl:10,rez:[[260,1],[720,.8],[1900,.35]],zanik:.0048,nierowno:.08,szum:.18,ostro:1.5,turbo:0},
     diesel:{cyl:4, rez:[[70,1],[150,.8],[1500,.45]], zanik:.0140,nierowno:.45,szum:.75,ostro:2.4,turbo:0},
     buggy: {cyl:2, rez:[[130,1],[620,.6],[1450,.3]], zanik:.0080,nierowno:.35,szum:.45,ostro:2.8,turbo:0}};
-  const AUTA={strzala:'turbo',klin:'turbo',byk:'v8',ostrze:'v10',szafir:'v6',perla:'v10',hatch:'turbo',coupe:'r4',pickup:'v6',buggy:'buggy',busik:'diesel',traktor:'diesel'};
+  const AUTA={strzala:'turbo',klin:'turbo',byk:'turbo',ostrze:'turbo',szafir:'turbo',perla:'turbo',celika:'turbo',fabula:'turbo',i20w:'turbo',reno5:'turbo',hatch:'turbo',coupe:'r4',pickup:'v6',buggy:'buggy',busik:'diesel',traktor:'diesel'};
   const profil=auto=>SILNIKI[AUTA[auto]||'r4'];
   const OBROTY=[1100,2400,4100,6300];
 

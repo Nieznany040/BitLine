@@ -34,8 +34,8 @@
 #menu .jedz:hover,#menu .jedz:focus-visible{background:#fff}
 
 /* garaż */
-#menu .auta{position:absolute;left:70px;top:146px;display:grid;grid-template-columns:repeat(2,250px);gap:10px;margin:0}
-#menu .auto{width:auto;height:88px;box-sizing:border-box;padding:0 18px;display:flex;flex-direction:column;justify-content:center;border:0;border-left:6px solid #2c4a73;border-radius:0 14px 14px 0;background:var(--plyta);cursor:pointer}
+#menu .auta{position:absolute;left:70px;top:146px;display:grid;grid-template-columns:repeat(3,215px);gap:8px;margin:0}
+#menu .auto{width:auto;height:64px;box-sizing:border-box;padding:0 12px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;border:0;border-left:6px solid #2c4a73;border-radius:0 14px 14px 0;background:var(--plyta);cursor:pointer}
 #menu .auto b{font-size:21px;margin:0;color:#fff;font-style:italic}
 #menu .auto em{font-size:14px;color:var(--mgla);font-style:normal;margin-top:3px}
 #menu .auto span{display:none!important}
@@ -117,3 +117,48 @@
 /* panel prowadzenia auta */
 #menu .opisAuta{font-size:15px;color:#fff;margin:6px 0 14px;line-height:1.35}
 #menu #gPanel .pas{margin-bottom:10px}
+
+/* okno LICZNIK */
+#licznikOkno{display:none;position:absolute;inset:0;z-index:60;background:rgba(4,9,20,.9);backdrop-filter:blur(6px);align-items:center;justify-content:center;gap:70px;color:#fff;font-family:'Chakra Petch',sans-serif}
+#licznikOkno.on{display:flex}
+#licznikOkno h3{margin:0 0 14px;font-size:34px;font-style:italic;text-align:center}
+#licznikOkno canvas{width:380px;height:380px;display:block}
+#licznikOkno .lu{width:560px}
+#licznikOkno .lw{display:flex;justify-content:space-between;align-items:center;font-size:15px;letter-spacing:.14em;color:#7ee8ff;margin:22px 0 10px;font-weight:700}
+#licznikOkno .wybor{flex-wrap:wrap}
+#licznikOkno input[type=color]{width:64px;height:34px;padding:0;border:2px solid #2c4a73;border-radius:8px;background:none;cursor:pointer}
+#licznikOkno .lsw{display:flex;gap:10px}
+#licznikOkno .lsw i{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer}
+#licznikOkno .lsw i:hover{transform:scale(1.12)}
+#licznikOkno .lprz{display:flex;gap:14px;margin-top:34px}
+#licznikOkno .lprz button{height:54px;padding:0 30px;border-radius:30px;background:rgba(126,232,255,.16);color:#fff;border:0;font-family:inherit;font-size:18px;font-weight:700;font-style:italic;cursor:pointer}
+#licznikOkno .lprz .lok{background:#7ee8ff;color:#06101f}
+#ekran #licznikOkno canvas#lPodglad{position:static!important;left:auto!important;top:auto!important;width:380px!important;height:380px!important}
+
+/* poziom trudności pod nazwą trasy; dwanaście tras: 4 kolumny × 3 rzędy */
+#menu .trasy{top:124px;gap:8px 14px}
+#menu .trasa{height:240px}
+#menu .trasa .trud{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--mgla);white-space:nowrap}
+#menu .trasa .trud i{display:flex;gap:3px}
+#menu .trasa .trud u{width:11px;height:6px;background:rgba(255,255,255,.16);transform:skewX(-20deg)}
+#menu .trasa .trud em{font-style:normal;margin-left:2px}
+#menu .trasa .trud.t1 u.on{background:#59e07a}#menu .trasa .trud.t1 em{color:#59e07a}
+#menu .trasa .trud.t2 u.on{background:#a6e05a}#menu .trasa .trud.t2 em{color:#a6e05a}
+#menu .trasa .trud.t3 u.on{background:#ffd23a}#menu .trasa .trud.t3 em{color:#ffd23a}
+#menu .trasa .trud.t4 u.on{background:#ff8a2a}#menu .trasa .trud.t4 em{color:#ff8a2a}
+#menu .trasa .trud.t5 u.on{background:#ff3a3a}#menu .trasa .trud.t5 em{color:#ff4a4a}
+#menu .trasa svg{top:84px;height:104px}
+#menu .trasa .info{bottom:12px}
+#menu .ekr[data-e=trasy] .wroc{left:auto;right:66px;top:42px;bottom:auto;height:48px;padding:0 34px;font-size:18px}
+
+/* trzynaście tras: 5 kolumn × 3 rzędy; trudność w dwóch wierszach */
+#menu .trasy{left:44px;grid-template-columns:repeat(5,292px);gap:8px 12px}
+#menu .trasa{padding:14px 16px}
+#menu .trasa b{font-size:18px}
+#menu .trasa .trud{flex-wrap:wrap;row-gap:2px}
+#menu .trasa .trud span{flex:0 0 100%}
+#menu .trasa svg{left:16px;right:16px;width:260px;top:96px;height:92px}
+#menu .trasa .info{left:16px;right:16px}
+
+#menu .auto b{font-size:16px!important;line-height:1.1;white-space:nowrap}
+#menu .auto em{font-size:12px!important;margin-top:2px}

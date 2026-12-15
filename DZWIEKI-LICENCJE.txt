@@ -1,0 +1,23 @@
+BitLine Rally – nagrania dźwiękowe
+
+Zmiany we wszystkich: przycięte, mono, wyrównana głośność, silniki i pisk zapętlone. Muzyka i pozostałe dźwięki są własne.
+
+- i4_rev: „Peugeot 308 acceleration/idle close to the exhaust (I4)”, autor Nox_Sound, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/Nox_Sound/sounds/522221/
+- i4b_rev: „Chevrolet Cobalt LS engine rev (I4, interior)”, autor erik90, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/erik90/sounds/181460/
+- i4_idle: „2004 Saturn Vue engine start and idle (I4)”, autor tbsounddesigns, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/tbsounddesigns/sounds/405322/
+- i4hi_hi: „2002 Honda F20C (S2000) engine-bay recording (I4)”, autor Tyler Riddle, licencja CC BY 3.0 https://creativecommons.org/licenses/by/3.0, źródło https://commons.wikimedia.org/wiki/File:2002-Honda-F20C.ogg
+- i6_idle: „BMW 320 (1988) engine (I6)”, autor ninebilly, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/ninebilly/sounds/173005/
+- i6t_rev: „Toyota Supra on a chassis dyno with turbo (I6)”, autor editboy23, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/editboy23/sounds/496171/
+- v8x57_rev, v8x57_idle: „Chevrolet Caprice V8 at different speeds”, autor romanholtwick, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/romanholtwick/sounds/391671/
+- crank: „Chevrolet Corvette (V8): start, idle, revs”, autor kyles, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/kyles/sounds/637184/
+- v8f_idle, v8f_rev, v8f_hi: „Ferrari 360 Spider engine (flat-plane V8)”, autor PritzProductions, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/PritzProductions/sounds/241083/
+- v10a_rev, v10a_idle: „Lamborghini Huracán EVO start-up and idle (V10)”, autor JaimeLopes, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/JaimeLopes/sounds/564373/
+- f4_rev: „Scion FR-S on a DynoJet (flat-4)”, autor dezoris, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/dezoris/sounds/183654/
+- f4_idle: „2003 Subaru Impreza start-up and idle (flat-4)”, autor t33kno, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/t33kno/sounds/369797/
+- d4s_rev, d4s_idle: „VW New Beetle TDI diesel”, autor Evilmikie, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/Evilmikie/sounds/448217/
+- d6big_idle: „Semi-trailer truck idle, deep and close”, autor kyles, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/kyles/sounds/637916/
+- d6big_rev: „Mack semi idle and pull-away”, autor kyles, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/kyles/sounds/451935/
+- bov1, bov2: „Peugeot 406 Turbo with an HKS blow-off valve”, autor nick7100 (YouTube), licencja CC BY 3.0 https://creativecommons.org/licenses/by/3.0, źródło https://commons.wikimedia.org/wiki/File:Peugeot_406_Turbo_(turbocharged,_HKS_blow-off_valve_-_engine_and_exhaust_sound_(YouTube_kx0Tvu4_K04).opus)
+- bf1, bf2, bf3, bf4: „Car backfires, reverberant”, autor craigsmith, licencja CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/, źródło https://freesound.org/people/craigsmith/sounds/675723/
+- pisk: „Chrysler LHS tire squeal 04”, autor audible-edge, CC0 1.0, https://freesound.org/people/audible-edge/sounds/71739/
+- metal0–4, stuk0–4, ladowanie0–4: Kenney „Impact Sounds”, CC0 1.0, https://kenney.nl

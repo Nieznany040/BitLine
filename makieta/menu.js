@@ -13,16 +13,17 @@ document.querySelectorAll('#menu .auto').forEach(k=>{
   DANE[k.dataset.auto]={silnik,km:+m[1],nm:+m[2],naped:r[1].replace('napęd ',''),kg:+r[2],biegi:+r[3]};
   const e=document.createElement('em');e.textContent=m[1]+' KM · '+r[2]+' kg';k.appendChild(e);
   k.tabIndex=0;
-  k.addEventListener('click',()=>{zapisz('brt_auto',AUTO);zbudujAuto();odswiez();});
+  k.addEventListener('click',()=>{zapisz('brt_auto',AUTO);zbudujAuto();odswiez();pokaz('glowne');});   /* wybór auta wraca do ekranu głównego – gra nie startuje */
   k.addEventListener('keydown',ev=>{if(ev.code==='Enter'||ev.code==='Space'){ev.preventDefault();k.click();}});
 });
 
 /* ---------- panel auta ---------- */
 const pas=(n,v,proc)=>`<div class="pas"><div>${n}<b>${v}</b></div><i><u style="width:${Math.round(proc*100)}%"></u></i></div>`;
-const OPIS={hatch:'Wyważona, łatwa do opanowania.',szafir:'Stabilna i pewna, trochę cięższa w skręcie.',coupe:'Lekki tył: chętnie zarzuca.',
-  strzala:'Bardzo szybka, tył ucieka na gazie.',klin:'Najszybsza. Nie znosi pobocza.',byk:'Mocny, ciężki, słabo hamuje. Król poślizgów.',
-  ostrze:'Szybkie i posłuszne, tylny napęd.',perla:'Ostre hamulce, duża prędkość.',pickup:'Wolniejsza, za to pobocze jej niestraszne.',
-  buggy:'Błyskawiczny skręt, świetna poza asfaltem.',busik:'Ospała i szeroko wyjeżdża z zakrętów.',traktor:'48 km/h. Trzyma się drogi i nigdzie się nie spieszy.'};
+const OPIS={hatch:'Wyważona, łatwa do opanowania.',szafir:'Stabilny bokser 4×4: pewny na luźnej nawierzchni.',coupe:'Klasyczna rajdówka: lekka, tylny napęd, chętnie zarzuca.',
+  strzala:'Szybki i precyzyjny, świetnie wychodzi z zakrętów.',klin:'Krótki i zwinny, boxer-hatchback na szutrze i asfalcie.',byk:'Legenda grupy B: ogromna moc, ciężki przód, trzeba go pilnować.',
+  ostrze:'Wszechstronny WRC, mocne hamulce i stabilny tył.',perla:'Równy i przewidywalny, dobry na długie odcinki.',celika:'Lekki i stabilny, spokojny w zakrętach.',
+  fabula:'Zwinny i łatwy w prowadzeniu, najlepszy dla początkujących.',i20w:'Najmocniejszy WRC 4×4, bardzo szybki i przyczepny.',reno5:'Silnik za plecami, tylny napęd: szybki, nerwowy i trudny.',
+  pickup:'Wolniejsza, za to pobocze jej niestraszne.',buggy:'Błyskawiczny skręt, świetna poza asfaltem.',busik:'Ospała i szeroko wyjeżdża z zakrętów.',traktor:'48 km/h. Trzyma się drogi i nigdzie się nie spieszy.'};
 /* 0–100 km/h wynikające z fizyki gry: a(v) = przysp·(1 − v/vmax) */
 const doSetki=p=>p.vmax>105?-p.vmax/3.6/p.przysp*Math.log(1-100/p.vmax):null;
 function panel(){const d=DANE[AUTO],p=KRT_PARAMETRY(AUTO),b=najlepszy(),t=doSetki(p),pr=(v,a,c)=>Math.max(.06,Math.min(1,(v-a)/(c-a)));
@@ -42,7 +43,7 @@ function mapka(t){const P=daneTrasy(t.tr).surowe,xs=P.map(p=>p[0]),zs=P.map(p=>p
   return `<svg viewBox="0 0 372 152"><polyline points="${L}" fill="none" stroke="#06101f" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${L}" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${R[0][0]}" cy="${R[0][1]}" r="7" fill="#3cff6a"/><circle cx="${k[0]}" cy="${k[1]}" r="7" fill="#ff5a4a"/></svg>`;}
 function listaTras(){const el=$('trasyLista');el.innerHTML='';TRASY.forEach((t,i)=>{const b=+czytaj('brt_best_'+t.pref+klAuta(),0),k=document.createElement('button');
   k.className='trasa'+(i===TRASA_NR?' wyb':'');k.dataset.i=i;
-  k.innerHTML=`<span class="nr">ODCINEK ${t.pora}</span><b>${t.nazwa}</b>${mapka(t)}<div class="info"><span>Długość <strong>${dlKm(t)}</strong></span><span>Rekord <strong>${b?fmt(b):'—'}</strong></span></div>`;
+  k.innerHTML=`<span class="nr">${t.nad||'ODCINEK '+t.pora}</span><b>${t.nazwa}</b><div class="trud t${t.trud||0}"><span>POZIOM TRUDNOŚCI</span><i>${[1,2,3,4,5].map(n=>`<u${n<=(t.trud||0)?' class="on"':''}></u>`).join('')}</i><em>${TRUD[t.trud||0]}</em></div>${mapka(t)}<div class="info"><span>Długość <strong>${dlKm(t)}</strong></span><span>Rekord <strong>${b?fmt(b):'—'}</strong></span></div>`;
   k.onclick=()=>{if(i===TRASA_NR)pokaz('glowne');else zmienOdcinek(i-ODC);};el.appendChild(k);});}
 
 /* ---------- ustawienia ---------- */
@@ -67,7 +68,7 @@ $('uZmienNick').onclick=()=>otworzNick(false,false);
 setInterval(()=>{zastosuj();const n=GRACZ.nick||'—';$('gNick').textContent=n;$('uNick').textContent=n;$('wPowit').textContent=GRACZ.nick?'Witaj ponownie, '+GRACZ.nick:'Witaj, kierowco';},250);
 
 /* ---------- przełączanie ekranów ---------- */
-function odswiez(){$('gAuto').textContent=AUTA_NAZWY[AUTO];$('gTrasa').textContent=TRASA.pora+' · '+TRASA.nazwa;panel();listaTras();ustOdswiez();}
+function odswiez(){$('gAuto').textContent=AUTA_NAZWY[AUTO];$('gTrasa').textContent=TRASA.pora+' · '+TRASA.nazwa+(TRASA.trud?' · '+TRUD[TRASA.trud]:'');panel();listaTras();ustOdswiez();}
 function pokaz(e){const skad=EKRAN;EKRAN=e;menu.querySelectorAll('.ekr').forEach(s=>s.classList.toggle('on',s.dataset.e===e));odswiez();
   const f=e==='garaz'?menu.querySelector('.auto.wyb'):e==='trasy'?menu.querySelector('.trasa.wyb'):e==='ustawienia'?menu.querySelector('.wroc[data-u]'):skad!=='glowne'?menu.querySelector(`[data-do="${skad}"]`):$('startBtn');
   if(nickOtwarte())NICK.pole.focus();else if(f)f.focus({preventScroll:true});}
@@ -85,7 +86,7 @@ pokazMenu=function(){const zGry=stan!=='menu';menuOrg();if(zGry){nowyPrzejazd();
 
 /* ---------- klawiatura w menu (przed obsługą gry) ---------- */
 addEventListener('keydown',e=>{
-  if(stan!=='menu'||menu.style.display==='none'||(e.target&&e.target.tagName==='INPUT')||nickOtwarte()||kontoOtwarte()||rankingOtwarty()||zasadyOtwarte()||window.KARTA_ZABLOK)return;
+  if(stan!=='menu'||menu.style.display==='none'||(e.target&&e.target.tagName==='INPUT')||nickOtwarte()||kontoOtwarte()||rankingOtwarty()||zasadyOtwarte()||window.KARTA_ZABLOK||licOtw())return;
   const strz=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code);
   if(!strz&&e.code!=='Enter'&&e.code!=='Escape'&&e.code!=='Space')return;
   e.stopImmediatePropagation();
@@ -117,4 +118,22 @@ odswiez();zastosuj();pokaz('glowne');
 if(nickOtwarte()&&!okl.classList.contains('laduje')){NICK.el.style.display='none';
   const po=new MutationObserver(()=>{if(okl.classList.contains('znika')){po.disconnect();setTimeout(()=>otworzNick(false,true),350);}});po.observe(okl,{attributes:true,attributeFilter:['class']});}
 document.fonts.ready.then(()=>okl.classList.add('gotowe'));
+
+/* ---------- okno LICZNIK w garażu ---------- */
+const licOkno=$('licznikOkno');function licOtw(){return licOkno.classList.contains('on');}
+const SW_AK=['#7ee8ff','#7cff8a','#ffc933','#ff9f1c','#ff4a3a','#ff6ad5','#b18cff','#ffffff'],SW_TLO=['#0a1426','#05070b','#1b120a','#10241b','#2a0f18','#161a2e','#2b2b2f','#f1ede2'];
+const swatche=(el,lista,wej)=>{el.innerHTML=lista.map(k=>`<i data-k="${k}" style="background:${k}"></i>`).join('');el.onclick=e=>{const k=e.target.dataset.k;if(k){wej.value=k;wej.dispatchEvent(new Event('input'));}};};
+$('lSzab').innerHTML=Object.keys(LSZAB).map(k=>`<button data-v="${k}">${LSZAB[k].nazwa}</button>`).join('');
+swatche($('lSwAk'),SW_AK,$('lAk'));swatche($('lSwTlo'),SW_TLO,$('lTlo'));
+function licZapisz(){zapisz('brt_licznik',JSON.stringify(LIC));}
+function licOdswiez(){$('lAk').value=LIC.ak;$('lTlo').value=LIC.tlo;zazn('#lSzab button',LIC.szab);}
+$('lSzab').onclick=e=>{const b=e.target.closest('button');if(!b)return;const T=LSZAB[b.dataset.v];LIC={szab:b.dataset.v,ak:T.ak,tlo:T.tlo};licZapisz();licOdswiez();};
+$('lAk').oninput=e=>{LIC.ak=e.target.value;licZapisz();};$('lTlo').oninput=e=>{LIC.tlo=e.target.value;licZapisz();};
+$('lReset').onclick=()=>{const T=LSZAB[LIC.szab];LIC.ak=T.ak;LIC.tlo=T.tlo;licZapisz();licOdswiez();};
+let licPetla=0;const licSt={v:0,rpm:0,max:180,bieg:1},licC=$('lPodglad').getContext('2d');
+function licOtworz(){licOkno.classList.add('on');licOdswiez();clearInterval(licPetla);const t0=performance.now();
+  licPetla=setInterval(()=>{const t=(performance.now()-t0)/1000,w=(Math.sin(t*.9-1.2)+1)/2;licSt.v=w*172;licSt.bieg=Math.min(6,1+Math.floor(licSt.v/30));licSt.rpm=1500+((licSt.v%30)/30)*5400;licznikRysuj(licC,licSt,LIC);},33);$('licOk').focus();}
+function licZamknij(){licOkno.classList.remove('on');clearInterval(licPetla);const b=$('licznikBtn');if(b)b.focus({preventScroll:true});}
+$('licznikBtn').onclick=licOtworz;$('licOk').onclick=licZamknij;
+addEventListener('keydown',e=>{if(licOtw()&&e.code==='Escape'){e.stopImmediatePropagation();e.preventDefault();licZamknij();}},true);
 })();

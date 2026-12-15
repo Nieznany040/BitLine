@@ -12,13 +12,17 @@ var KRT_P = Object.freeze({vmax:160,przysp:6.48,hamulec:19,skret:2.5,przyczep:7.
    teren: dopuszczalna prędkość na poboczu · pobocze: jak mocno pobocze hamuje */
 var KRT_AUTA = Object.freeze({
   hatch:  {},
-  szafir: {vmax:166, przysp:6.1, hamulec:18,   skret:2.35, przyczep:7.3, przyczepDrift:2.1,  gazDrift:0.9,  tempoSkretu:6.5},
+  szafir: {vmax:166, przysp:6.2, hamulec:18.5, skret:2.35, przyczep:7.4, przyczepDrift:2.1, gazDrift:0.9,  tempoSkretu:6.8},
   coupe:  {vmax:145, przysp:4.7, hamulec:18.5, skret:2.7,  przyczep:6.2, przyczepDrift:1.5,  progDriftu:0.19, gazDrift:0.75, tempoSkretu:8},
-  strzala:{vmax:196, przysp:7.7, hamulec:21,   skret:2.35, przyczep:6.5, przyczepDrift:1.45, progDriftu:0.19, gazDrift:0.7,  teren:0.8, pobocze:1.6},
-  klin:   {vmax:208, przysp:8.8, hamulec:22,   skret:2.3,  przyczep:7.8, przyczepDrift:2.1,  gazDrift:0.92, teren:0.7, pobocze:1.9, tempoSkretu:7.5},
-  byk:    {vmax:182, przysp:6.7, hamulec:15.5, skret:2.05, przyczep:5.4, przyczepDrift:1.25, progDriftu:0.17, gazDrift:0.66, teren:0.85, pobocze:1.4, tempoSkretu:5.5},
-  ostrze: {vmax:180, przysp:6.8, hamulec:20,   skret:2.45, przyczep:6.7, przyczepDrift:1.6,  progDriftu:0.2,  gazDrift:0.75, teren:0.85, pobocze:1.4},
-  perla:  {vmax:190, przysp:7.3, hamulec:21,   skret:2.5,  przyczep:6.9, przyczepDrift:1.65, progDriftu:0.2,  gazDrift:0.74, teren:0.8, pobocze:1.5},
+  strzala:{vmax:168, przysp:6.5, hamulec:19,   skret:2.4,  przyczep:7.6, przyczepDrift:2.0, gazDrift:0.9,  tempoSkretu:7},
+  klin:   {vmax:158, przysp:5.9, hamulec:18,   skret:2.5,  przyczep:7.0, przyczepDrift:1.9, gazDrift:0.88, tempoSkretu:7.5},
+  byk:    {vmax:172, przysp:7.8, hamulec:17,   skret:2.0,  przyczep:6.4, przyczepDrift:1.5, progDriftu:0.18, gazDrift:0.75, tempoSkretu:5.5},
+  ostrze: {vmax:170, przysp:6.8, hamulec:19.5, skret:2.4,  przyczep:7.5, przyczepDrift:2.0, gazDrift:0.9,  tempoSkretu:7},
+  perla:  {vmax:168, przysp:6.6, hamulec:19,   skret:2.45, przyczep:7.4, przyczepDrift:2.0, gazDrift:0.9,  tempoSkretu:7},
+  celika: {vmax:162, przysp:5.8, hamulec:18,   skret:2.4,  przyczep:7.2, przyczepDrift:2.0, gazDrift:0.88, tempoSkretu:6.8},
+  fabula: {vmax:164, przysp:6.3, hamulec:20,   skret:2.55, przyczep:7.8, przyczepDrift:2.2, gazDrift:0.92, tempoSkretu:8},
+  i20w:   {vmax:172, przysp:7.2, hamulec:20,   skret:2.45, przyczep:7.9, przyczepDrift:2.2, gazDrift:0.92, tempoSkretu:7.5},
+  reno5:  {vmax:175, przysp:7.6, hamulec:18,   skret:2.6,  przyczep:6.0, przyczepDrift:1.3, progDriftu:0.17, gazDrift:0.7, tempoSkretu:8.5},
   pickup: {vmax:135, przysp:4.9, hamulec:14.5, skret:1.95, przyczep:6.4, przyczepDrift:2.3,  gazDrift:0.95, teren:1.45, pobocze:0.5,  tempoSkretu:5},
   buggy:  {vmax:138, przysp:6.7, hamulec:20,   skret:2.9,  przyczep:5.9, przyczepDrift:1.5,  progDriftu:0.2,  gazDrift:0.75, teren:1.5,  pobocze:0.4,  tempoSkretu:9.5},
   busik:  {vmax:118, przysp:3.1, hamulec:12.5, skret:1.85, przyczep:5.8, przyczepDrift:2.6,  przyczepReczny:1.2, gazDrift:1.2, teren:0.85, pobocze:1.4, tempoSkretu:4.5},
@@ -32,6 +36,7 @@ function KRT_SYMULACJA(T, zd) {
   var P = KRT_PARAMETRY(T.auto), DT = KRT_DT;
   var N = T.N, DS = T.DS, START_I = T.START_I, META_I = T.META_I, IB = T.IB, CH_I = T.CH_I, SZ_ODST = T.SZ_ODST, SZ_GLEB = T.SZ_GLEB, RD0 = T.RD0, MOST_POL = T.MOST_POL, MOST_ZWEZ = T.MOST_ZWEZ, IB2 = T.IB2 == null ? -1 : T.IB2, H2 = T.H2 || 0, TRAWA = T.trawa == null ? 0.7 : T.trawa, SYF = T.syf || [], SYF_G = T.syfG || 0.8, PODB = T.podbicia || [], SZ_ODWR = T.SZ_ODWR ? -1 : 1, SZ0 = T.szer ? T.szer[0] : 1, SZ1 = T.szer ? T.szer[1] : 0.5;   // SYF: [[od_i,do_i,strona]] żwir po wewnętrznej (przyczepność -10%); SZ_ODWR: szykana z pierwszymi oponami po prawej   // TRAWA: przyczepność boczna na trawie (domyślnie 0,7 jak na poboczu; zawody – ślisko)   // IB2/H2: opcjonalna druga, delikatna hopka (trasy bez niej – bez zmian)
   var PX = T.px, PZ = T.pz, DX = T.dx, DZ = T.dz;
+  var NACH = T.nach || null;   // nachylenie trasy wzdłuż jazdy (m/m), null = płasko
   // normalne drogi liczone jak w grze (wektor (-dz,0,dx) znormalizowany)
   var NX = new Array(N + 1), NZ = new Array(N + 1);
   for (var i = 0; i <= N; i++) { var x = -DZ[i], z = DX[i]; var L = Math.sqrt(x * x + 0 * 0 + z * z) || 1; var k = 1 / L; NX[i] = x * k; NZ[i] = z * k; }
@@ -89,6 +94,7 @@ function KRT_SYMULACJA(T, zd) {
     if (!A.wPowietrzu) {
       var ks = Math.min(1, v / 7) * (1 - 0.35 * Math.min(1, v / (160 / 3.6))) * (we.reczny ? 1.35 : 1) * (A.dryf ? 1.15 : 1);
       A.h += A.skretW * P.skret * ks * DT * (vL < -0.5 ? -1 : 1);
+      if (NACH && (we.gaz || Math.abs(vL) > 0.6)) vL -= 9.81 * NACH[si] * (fx * DX[si] + fz * DZ[si]) * 0.85 * DT;   // wzniosy i spadki: grawitacja wzdłuż trasy
       if (we.gaz) vL += P.przysp * Math.max(0, 1 - Math.max(0, vL) / vmax) * (poza ? 0.6 : 1) * DT;
       if (we.ham) { if (vL > 0.3) vL -= P.hamulec * DT; else if (S.stan === 'jazda') vL = Math.max(-8, vL - 5 * DT); else vL = 0; }
       if (!we.gaz && !we.ham) vL *= 1 - 0.25 * DT;

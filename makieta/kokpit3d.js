@@ -3,8 +3,24 @@
 function KOKPIT3D(renderer){
 const T=THREE, V=(x,y,z)=>new T.Vector3(x,y,z);
 let wl=true;try{wl=localStorage.getItem('brt_widok')!=='3';}catch(e){}
-const STYL={strzala:{lak:0xc4161c,ak:0x7ee8ff,h:1.18},klin:{lak:0xe8c81c,ak:0x7ee8ff,h:1.18},byk:{lak:0x17181c,ak:0x7ee8ff,h:1.18},ostrze:{lak:0x2ea32e,ak:0x7ee8ff,h:1.18},szafir:{lak:0x1450c8,ak:0x7ee8ff,h:1.18},perla:{lak:0xd8dce2,ak:0x7ee8ff,h:1.18},
-  hatch:{lak:0x159a62,ak:0x7ee8ff,h:1.25},coupe:{lak:0xe8e0cc,ak:0xd0261c,h:1.15},pickup:{lak:0xd8660f,ak:0xffb060,h:1.75},buggy:{lak:0x8a2fd0,ak:0xffd21f,h:1.3,klatka:true},busik:{lak:0x18a8c0,ak:0xf4f4f4,h:1.9},traktor:{lak:0x2f8a2a,ak:0xc8261c,h:2.1,traktor:true}};
+/* wnętrze każdego auta: kolory deski/foteli, wstawka (karbon, drewno, aluminium, guma), gałka lewarka i jego długość */
+const STYL={
+  strzala:{lak:0xc0161c,ak:0xffffff,h:1.2,deska:0x1a1d25,skora:0x2a2023,ciemny:0x15181f,panel:'karbon',galka:'metal',dl:0.85},
+  klin:{lak:0xf2f2ee,ak:0x7ee8ff,h:1.2,deska:0x20242c,skora:0x2d3340,ciemny:0x171a21,panel:'alu',galka:'skora',dl:1.0},
+  byk:{lak:0xf2f2ee,ak:0xff4a3a,h:1.2,deska:0x1c1f26,skora:0x3a2a22,ciemny:0x15181f,panel:'karbon',galka:'skora',dl:1.1},
+  ostrze:{lak:0x1f46b0,ak:0x7ee8ff,h:1.2,deska:0x181c22,skora:0x202a44,ciemny:0x12161b,panel:'karbon',galka:'metal',dl:0.9},
+  szafir:{lak:0x1450c8,ak:0xf2c230,h:1.2,deska:0x1b2233,skora:0x1c2540,ciemny:0x131a2a,panel:'alu',galka:'metal',dl:0.95},
+  perla:{lak:0xf2f2f0,ak:0xff5a4a,h:1.2,deska:0x24282f,skora:0x3a2a2a,ciemny:0x1b1f26,panel:'karbon',galka:'metal',dl:0.9},
+  celika:{lak:0xf2f2f0,ak:0xff5a4a,h:1.2,deska:0x262a31,skora:0x3a2a2a,ciemny:0x1b1f26,panel:'alu',galka:'skora',dl:1.0},
+  fabula:{lak:0x7cc828,ak:0x7cc828,h:1.2,deska:0x1e2228,skora:0x262c34,ciemny:0x14181d,panel:'lak',galka:'metal',dl:0.9},
+  i20w:{lak:0x12306a,ak:0xff7a1a,h:1.2,deska:0x141a2c,skora:0x1c2540,ciemny:0x101524,panel:'karbon',galka:'metal',dl:0.92},
+  reno5:{lak:0xf0c020,ak:0xf0c020,h:1.2,deska:0x1a1c20,skora:0x2a2a2e,ciemny:0x121316,panel:'guma',galka:'metal',dl:0.8},
+  hatch:{lak:0x159a62,ak:0x7ee8ff,h:1.25,deska:0x2b3549,skora:0x2d333f,ciemny:0x222a3a,panel:'lak',galka:'skora',dl:1},
+  coupe:{lak:0xe8e0cc,ak:0xd0261c,h:1.15,deska:0x3a2a20,skora:0x6a3a24,ciemny:0x2a1f1a,panel:'drewno',galka:'drewno',dl:1.25,chrom:1},
+  pickup:{lak:0xd8660f,ak:0xffb060,h:1.75,deska:0x3a3d3a,skora:0x4a4538,ciemny:0x2c2e2c,panel:'guma',galka:'skora',dl:1.6,uchwyt:1},
+  buggy:{lak:0x8a2fd0,ak:0xffd21f,h:1.3,klatka:true,deska:0x1c1c20,skora:0x25252b,ciemny:0x131316,panel:'lak',galka:'metal',dl:1.0,uprzaz:1},
+  busik:{lak:0x18a8c0,ak:0xf4f4f4,h:1.9,deska:0x4a4f55,skora:0x555a60,ciemny:0x34393f,panel:'guma',galka:'skora',dl:2.0,uchwyt:1},
+  traktor:{lak:0x2f8a2a,ak:0xc8261c,h:2.1,traktor:true,deska:0x24282c,skora:0x1c1f22,ciemny:0x1a1d20,panel:'guma',galka:'duza',dl:2.4}};
 
 const sc=new T.Scene(), cam=new T.PerspectiveCamera(64,16/9,.03,12);
 cam.setViewOffset(1600,900,0,95,1600,900);
@@ -50,7 +66,8 @@ function zegar(x){const g=new T.Group();g.position.set(x,-.342,-.905);sc.add(g);
   return {tarcza:tw.material,set:(wart,max)=>{ig.rotation.z=-(Math.PI*.75+Math.min(1.02,Math.max(0,wart/max))*Math.PI*1.5);}};}
 const ZL=zegar(-.21), ZP=zegar(.085);
 const PB=plotno(128,192);tablica(PB.t,.072,.108,[-.0625,-.347,-.9]);
-function rysujBieg(b,zmiana,v){const c=PB.c,ak='#'+AK.color.getHexString();c.fillStyle='#05070b';c.fillRect(0,0,128,192);c.strokeStyle=zmiana?ak:'#3a465c';c.lineWidth=7;c.strokeRect(4,4,120,184);
+function rysujBieg(b,zmiana,v,kier){const c=PB.c,ak='#'+AK.color.getHexString();c.fillStyle='#05070b';c.fillRect(0,0,128,192);c.strokeStyle=zmiana?ak:'#3a465c';c.lineWidth=7;c.strokeRect(4,4,120,184);
+  if(zmiana){c.fillStyle=kier==='dol'?'#ffb020':'#3cff6a';c.beginPath();if(kier==='dol'){c.moveTo(96,20);c.lineTo(116,20);c.lineTo(106,36);}else{c.moveTo(96,36);c.lineTo(116,36);c.lineTo(106,20);}c.fill();}
   napis(c,String(b),64,76,104,zmiana?ak:'#fff');napis(c,'BIEG',64,145,22,'#8fabce');napis(c,String(v),64,170,30,'#fff');PB.t.needsUpdate=true;}
 const LAMPKI=[];for(let i=0;i<8;i++)LAMPKI.push(siatka(new T.SphereGeometry(.0085,8,6),new T.MeshBasicMaterial({color:0x222b3b}),[-.147+i*.024,-.262,-.905]));
 /* komputer rajdowy na środku deski */
@@ -92,11 +109,25 @@ pudlo(.135,.003,.009,METAL,[0,.008,0],KUL);for(const x of [-.055,0,.055])pudlo(.
 {const P=plotno(256,200),c=P.c;[[1,40,34],[3,128,34],[5,216,34],[2,40,168],[4,128,168],[6,216,168]].forEach(([n,x,y])=>napis(c,String(n),x,y,42,'#c8d6ea'));P.t.needsUpdate=true;
   tablica(P.t,.19,.155,[0,.0095,0],KUL,true).rotation.x=-Math.PI/2;}
 const LEW=new T.Group();KUL.add(LEW);
-rura(V(0,0,0),V(0,.115,0),.011,.008,METAL,LEW);walec(.022,.032,.028,SKORA,[0,.016,0],LEW,10);
-const GALKA=siatka(new T.SphereGeometry(.033,14,10),SKORA,[0,.135,0],LEW);
-const PG=plotno(64,64);const gal=tablica(PG.t,.036,.036,[0,.135,.034],LEW,true);
+const ROD=new T.Group();LEW.add(ROD);rura(V(0,0,0),V(0,.115,0),.011,.008,METAL,ROD);
+/* mieszek lewarka: karbowany stożek na metalowej obejmie (przechyla się razem z lewarkiem) */
+{const gum=mat(0x0b0e14,{shininess:2});walec(.021,.05,.062,gum,[0,.031,0],LEW,16);for(let i=0;i<4;i++)walec(.0235+i*.0065,.0235+i*.0065,.005,gum,[0,.014+i*.013,0],LEW,16).scale.set(1.04,1,1.04);
+  walec(.054,.054,.006,METAL,[0,.002,0],LEW,16);}
+const GG=new T.Group();LEW.add(GG);
+const MGAL=mat(0x2d333f,{shininess:30}),MDREW=mat(0x7a4624,{shininess:70,specular:0x40281a});
+const KN={skora:new T.Group(),metal:new T.Group(),drewno:new T.Group(),duza:new T.Group()};for(const k in KN)GG.add(KN[k]);
+siatka(new T.SphereGeometry(.033,16,12),MGAL,[0,0,0],KN.skora);{const o=siatka(new T.TorusGeometry(.033,.0016,6,24),METAL,[0,0,0],KN.skora);o.rotation.x=Math.PI/2;}
+walec(.0215,.0235,.058,METAL,[0,0,0],KN.metal,18);walec(.0245,.0245,.006,AK,[0,.012,0],KN.metal,18);siatka(new T.SphereGeometry(.0215,14,6,0,6.3,0,1.57),METAL,[0,.029,0],KN.metal);
+siatka(new T.SphereGeometry(.031,18,14),MDREW,[0,.008,0],KN.drewno);walec(.016,.02,.014,METAL,[0,-.022,0],KN.drewno,14);
+siatka(new T.SphereGeometry(.047,18,14),mat(0x090b0e,{shininess:50}),[0,.01,0],KN.duza);walec(.012,.012,.03,METAL,[0,-.03,0],KN.duza,8);
+const PG=plotno(64,64);const gal=tablica(PG.t,.036,.036,[0,0,.034],GG,true);
 const rysujGalke=b=>{PG.c.clearRect(0,0,64,64);napis(PG.c,String(b),32,34,48,'#fff');PG.t.needsUpdate=true;};
+let galkaY=.023;
+function lewarekStyl(S){const k=S.galka||'skora',dl=S.dl||1;for(const n in KN)KN[n].visible=n===k;ROD.scale.set(1,dl,1);GG.position.y=.135*dl;
+  gal.visible=k!=='duza';gal.position.z=k==='metal'?.0235:k==='drewno'?.034:.0355;gal.position.y=k==='metal'?.012:0;galkaY=k==='duza'?.04:.023;}
 const BRAMKI={1:[-1,1],2:[-1,-1],3:[0,1],4:[0,-1],5:[1,1],6:[1,-1]};   /* [kolumna, przód(+1)/tył(-1)] */
+const ZNAK=siatka(new T.CircleGeometry(.0075,12),AK,[-.055,.0105,-.047],KUL);ZNAK.rotation.x=-Math.PI/2;   /* świecąca kropka przy aktywnym biegu */
+const ZNAKR=siatka(new T.RingGeometry(.011,.0145,16),AK,[-.055,.0104,-.047],KUL);ZNAKR.rotation.x=-Math.PI/2;
 
 /* ---------- nadwozie: słupki, dach, drzwi, fotel ---------- */
 const ZWYKLE=new T.Group(), KLATKA=new T.Group();sc.add(ZWYKLE,KLATKA);
@@ -115,6 +146,43 @@ for(const x of [-.78,1.1]){const s=x<0?-1:1;
 /* fotel pasażera – widać przy rozglądaniu */
 pudlo(.34,.1,.38,SKORA,[.72,-.64,-.05]);{const o=pudlo(.34,.5,.09,SKORA,[.72,-.4,.2]);o.rotation.x=.18;pudlo(.05,.4,.095,AK,[.72,-.42,.19]).rotation.x=.18;pudlo(.18,.13,.07,SKORA,[.72,-.09,.27]);}
 pudlo(2.1,.04,1.6,CZARNY,[.1,-.78,-.3]);
+
+/* ---------- wyposażenie zależne od auta: wstawki, podłokietnik, pedały, buty ---------- */
+const WST=[];   /* siatki wstawek, którym podmieniamy materiał */
+function mwst(rodzaj){const P=plotno(128,128),c=P.c;
+  if(rodzaj==='karbon'){c.fillStyle='#0b0d11';c.fillRect(0,0,128,128);for(let y=0;y<128;y+=8)for(let x=0;x<128;x+=8){c.fillStyle=((x+y)/8)%2?'#1b1f28':'#13161d';c.fillRect(x,y,8,4);c.fillStyle=((x+y)/8)%2?'#13161d':'#1b1f28';c.fillRect(x,y+4,8,4);}}
+  else if(rodzaj==='drewno'){const g=c.createLinearGradient(0,0,128,0);g.addColorStop(0,'#7a4a26');g.addColorStop(.5,'#946034');g.addColorStop(1,'#6e4020');c.fillStyle=g;c.fillRect(0,0,128,128);for(let i=0;i<46;i++){c.strokeStyle=`rgba(${40+i%30},${20+i%14},10,.35)`;c.lineWidth=1+(i%3)*.6;c.beginPath();const y=i*2.8;c.moveTo(0,y);c.bezierCurveTo(40,y+6*Math.sin(i),80,y-7*Math.cos(i),128,y+3);c.stroke();}}
+  else if(rodzaj==='alu'){const g=c.createLinearGradient(0,0,0,128);g.addColorStop(0,'#aab3c0');g.addColorStop(.5,'#dfe5ee');g.addColorStop(1,'#8e98a7');c.fillStyle=g;c.fillRect(0,0,128,128);for(let y=0;y<128;y+=2){c.fillStyle=`rgba(255,255,255,${.07+.06*Math.sin(y)})`;c.fillRect(0,y,128,1);}}
+  else{c.fillStyle='#16191f';c.fillRect(0,0,128,128);for(let y=0;y<128;y+=10){c.fillStyle='#1f232b';c.fillRect(0,y,128,4);}}
+  P.t.wrapS=P.t.wrapT=T.RepeatWrapping;P.t.needsUpdate=true;return new T.MeshPhongMaterial({map:P.t,flatShading:true,shininess:rodzaj==='drewno'?60:rodzaj==='alu'?90:25,specular:rodzaj==='alu'?0x8890a0:0x303844});}
+const MWST={karbon:mwst('karbon'),drewno:mwst('drewno'),alu:mwst('alu'),guma:mwst('guma'),lak:LAK};
+{const w=(m)=>{WST.push(m);return m;};
+  w(pudlo(1.32,.042,.012,LAK,[-.2,-.478,-.953]));          /* pas na desce */
+  w(pudlo(.012,.13,.95,LAK,[-.708,-.5,-.56]));w(pudlo(.012,.13,.95,LAK,[1.098,-.5,-.56]));}   /* wstawki w drzwiach */
+for(const s of [-1,1]){const x=s<0?-.7:1.08;pudlo(.05,.04,.5,SKORA,[x,-.4,-.3]);pudlo(.014,.05,.12,METAL,[x+s*.002,-.46,-.62]);}   /* podłokietniki i klamki */
+/* siedzenie kierowcy za plecami: zagłówek i boki oparcia widać przy rozglądaniu */
+pudlo(.5,.62,.09,SKORA,[-.02,-.42,.3]);pudlo(.2,.14,.08,SKORA,[-.02,-.02,.34]);for(const s of [-1,1])pudlo(.08,.4,.2,SKORA,[s*.27-.02,-.46,.22]);
+const EXT={chrom:new T.Group(),uchwyt:new T.Group(),uprzaz:new T.Group(),traktor:new T.Group()};for(const k in EXT)sc.add(EXT[k]);
+{const E=EXT.chrom;pudlo(1.32,.008,.006,METAL,[-.2,-.5,-.948],E);pudlo(1.32,.008,.006,METAL,[-.2,-.456,-.948],E);for(const x of [-.5,.2])walec(.012,.012,.01,METAL,[x,-.478,-.944],E,10).rotation.x=Math.PI/2;
+  walec(.05,.05,.006,METAL,[.63,-.49,-.948],E,16).rotation.x=Math.PI/2;}   /* klasyk: chrom i zegarek */
+{const E=EXT.uchwyt;rura(V(.72,.14,-.7),V(.76,.34,-.6),.012,.012,CZARNY,E);rura(V(.72,.14,-.7),V(.62,.12,-.72),.012,.012,CZARNY,E);   /* uchwyt nad pasażerem */
+  pudlo(.46,.02,.05,CZARNY,[.4,-.31,-.92],E);}                                                                                      /* gumowa półka */
+{const E=EXT.uprzaz;for(const s of [-.14,.14]){rura(V(s-.1,.22,.28),V(s*.55-.02,-.45,.1),.03,.03,mat(0xc8261c),E);}walec(.03,.03,.02,METAL,[-.02,-.45,.1],E,10);}
+{const E=EXT.traktor;const zel=mat(0x15171a);
+  pudlo(.42,.22,.8,zel,[-.98,-.48,.0],E);pudlo(.42,.22,.8,zel,[1.02,-.48,.0],E);                           /* błotniki tylnych kół */
+  const o=pudlo(.54,.06,.5,mat(0x1c1f22,{shininess:30}),[-.02,-.56,.12],E);o.rotation.x=-.08;               /* siedzisko z amortyzacją */
+  rura(V(.58,-.6,-.55),V(.6,-.2,-.62),.011,.011,METAL,E);siatka(new T.SphereGeometry(.03,10,8),mat(0xc8261c),[.6,-.18,-.62],E);   /* ręczny gaz */
+  rura(V(.66,-.6,-.45),V(.7,-.28,-.5),.011,.011,METAL,E);siatka(new T.SphereGeometry(.026,10,8),mat(0xe0a020),[.7,-.26,-.5],E);     /* WOM */
+  pudlo(.14,.1,.08,mat(0xe0a020),[-.58,-.33,-.85],E);}                                                       /* kogut/panel ostrzegawczy */
+/* pedały: sprzęgło, hamulec, gaz – z podeszwami butów kierowcy */
+const PEDALY=new T.Group();sc.add(PEDALY);const PED={};
+function pedal(nazwa,x,szer,kol){const g=new T.Group();g.position.set(x,-.64,-.5);PEDALY.add(g);pudlo(szer,.13,.012,kol,[0,-.065,0],g);for(let i=0;i<4;i++)pudlo(szer*.9,.006,.014,METAL,[0,-.03-i*.026,.008],g);rura(V(0,0,0),V(0,.05,-.07),.006,.006,METAL,g);PED[nazwa]=g;}
+pedal('sprz',-.19,.085,CZARNY);pedal('ham',-.05,.085,CZARNY);pedal('gaz',.09,.05,CZARNY);
+pudlo(.12,.012,.22,CZARNY,[-.3,-.745,-.52]);   /* podnóżek */
+const BUT=new T.Group();BUT.position.set(.09,-.735,-.34);PEDALY.add(BUT);   /* prawy but: gaz ⇄ hamulec */
+{const sk=mat(0x14171c,{shininess:14});pudlo(.095,.07,.26,sk,[0,.035,-.1],BUT);pudlo(.1,.02,.27,mat(0xe8ecf2),[0,-.002,-.1],BUT);pudlo(.08,.09,.1,sk,[0,.1,.04],BUT);}
+const BUTL=new T.Group();BUTL.position.set(-.19,-.735,-.34);PEDALY.add(BUTL);   /* lewy but: sprzęgło */
+{const sk=mat(0x14171c,{shininess:14});pudlo(.095,.07,.26,sk,[0,.035,-.1],BUTL);pudlo(.1,.02,.27,mat(0xe8ecf2),[0,-.002,-.1],BUTL);pudlo(.08,.09,.1,sk,[0,.1,.04],BUTL);}
 
 /* ---------- maska za szybą ---------- */
 function maska(){const g=new T.BufferGeometry(),NX=14,NZ=6,pos=[],idx=[];
@@ -144,9 +212,9 @@ rura(V(0,0,0),V(0,-.05,0),.0012,.0012,METAL,ZAW);for(let i=0;i<3;i++){const s=ne
 
 /* ---------- animacja ---------- */
 let bieg=1,poprz=1,an=1,ster=0,ostAuto='',drz=0,wyc=0,klatka=0,ostBieg='';
-let wah=0,wahV=0,tryb='norm',maxKmh=180;const RUCH=RUCH_KABINY(),MOC={wyl:0,norm:1,mocny:1.7};
+let kop=0,kopV=0,lx=0,ly=1,lvx=0,lvy=0,sprz=0,gazP=0,hamP=0,butX=0;let wah=0,wahV=0,tryb='norm',maxKmh=180;const RUCH=RUCH_KABINY(),MOC={wyl:0,norm:1,mocny:1.7};
 try{const t=localStorage.getItem('brt_ruch');if(t in MOC)tryb=t;}catch(e){}
-const GL={yaw:0,pitch:0,cy:0,cp:0,trzyma:false,x:0,y:0};const CZAS_ZM=.55;
+const GL={yaw:0,pitch:0,cy:0,cp:0,trzyma:false,x:0,y:0};let czas=.4,kierZm='gora';
 const gladko=t=>t<=0?0:t>=1?1:t*t*(3-2*t), lerp=(a,b,t)=>a+(b-a)*t;
 function lewarek(x,y){LEW.rotation.z=-x*.42;LEW.rotation.x=-y*.36;}
 function droga(a,b,t){const A0=BRAMKI[a],B=BRAMKI[b],P=[A0,[A0[0],0],[B[0],0],B],L=[0];for(let i=1;i<4;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
@@ -155,11 +223,14 @@ const naKole=new T.Vector3(),naGalce=new T.Vector3(),qK=new T.Quaternion(),qG=ne
 function chwyt(reka,kat){naKole.set(Math.cos(kat)*R,Math.sin(kat)*R,0);OBR.localToWorld(naKole);reka.position.copy(naKole);OBR.getWorldQuaternion(qK);reka.quaternion.copy(qK);reka.rotateZ(kat-(Math.cos(kat)<0?Math.PI:0));}
 function zmienAuto(){ostAuto=AUTO;const S=STYL[AUTO]||STYL.hatch,ak='#'+new T.Color(S.ak).getHexString();LAK.color.setHex(S.lak);AK.color.setHex(S.ak);
   ZL.tarcza.map=tarcza(8,1,6.8,'x1000 RPM',ak);ZL.tarcza.needsUpdate=true;maxKmh=KRT_PARAMETRY(AUTO).vmax;maxKmh=maxKmh<60?60:maxKmh<=165?180:240;ZP.tarcza.map=tarcza(maxKmh,maxKmh/6,0,'KM/H',ak);ZP.tarcza.needsUpdate=true;
+  DESKA.color.setHex(S.deska);SKORA.color.setHex(S.skora);CIEMNY.color.setHex(S.ciemny);const mw=MWST[S.panel]||LAK;WST.forEach(m=>m.material=mw);
+  for(const k in EXT)EXT[k].visible=k==='traktor'?!!S.traktor:!!S[k];lewarekStyl(S);
   ZWYKLE.visible=!S.klatka&&!S.traktor;KLATKA.visible=!!(S.klatka||S.traktor);MASKA.visible=!S.traktor;CIAGNIK.visible=!!S.traktor;PASY.visible=AUTO==='coupe'||AUTO==='byk'||AUTO==='hatch';ostBieg='';}
 
 function rysuj(dt){if(AUTO!==ostAuto)zmienAuto();klatka++;
   const v=Math.hypot(A.vx,A.vz),kmh=v*3.6,rpm=SIL.rpm,h=car.rotation.y,d=Math.max(dt,.001);
-  if(SIL.bieg!==bieg){poprz=bieg;bieg=SIL.bieg;an=an<CZAS_ZM*.75?CZAS_ZM*.25:0;}an=Math.min(CZAS_ZM,an+dt);
+  if(SIL.bieg!==bieg){poprz=bieg;bieg=SIL.bieg;kierZm=SIL.kier;czas=kierZm==='dol'?.52:.4;an=an<czas*.75?czas*.2:0;kopV+=kierZm==='gora'?-.5:.55;lvy+=kierZm==='gora'?-3:2;}an=Math.min(czas,an+dt);
+  kop+=kopV*Math.min(dt,.03);kopV+=(-kop*420-kopV*22)*Math.min(dt,.03);
   /* dodatni skręt = w lewo → kierownica obraca się przeciwnie do wskazówek zegara (rotation.z > 0) */
   /* ruch kabiny i głowy (sprężyny w ruch.js) */
   const i=A.idx,pr=samples[i].p,od=Math.abs((A.x-pr.x)*SIM.NX[i]+(A.z-pr.z)*SIM.NZ[i]),pol=SIM.wDrogi(i)/2,p=car.position;
@@ -169,22 +240,34 @@ function rysuj(dt){if(AUTO!==ostAuto)zmienAuto();klatka++;
   drz+=dt*(8+v);wyc+=dt;
   zRamion(dt,v);
   ZL.set(rpm/1000,8);ZP.set(kmh,maxKmh);
-  for(let i=0;i<8;i++)LAMPKI[i].material.color.setHex(rpm>3800+i*420?(i<3?0x3cff6a:i<6?0xffd21f:0xff3a2a):0x222b3b);
-  const zm=an<CZAS_ZM,kb=bieg+'|'+zm+'|'+Math.round(kmh);if(kb!==ostBieg&&(klatka%3===0||!ostBieg.startsWith(bieg+'|'+zm))){ostBieg=kb;rysujBieg(bieg,zm,Math.round(kmh));rysujGalke(bieg);}
+  for(let i=0;i<8;i++)LAMPKI[i].material.color.setHex(rpm>6750?((klatka>>2)&1?0x4aa8ff:0x222b3b):rpm>3800+i*420?(i<3?0x3cff6a:i<6?0xffd21f:0xff3a2a):0x222b3b);
+  const zm=an<czas,kb=bieg+'|'+zm+'|'+(zm?kierZm:'')+'|'+Math.round(kmh);if(kb!==ostBieg&&(klatka%3===0||!ostBieg.startsWith(bieg+'|'+zm))){ostBieg=kb;rysujBieg(bieg,zm,Math.round(kmh),kierZm);rysujGalke(bieg);}
   if(klatka%5===0||!ostKomp)rysujKomp();
   {const f=(wyc%4)/1.1;WYC.rotation.z=.06+(f<1?Math.sin(f*Math.PI)*1.5:0);}
   wahV+=(-wah*38-wahV*2.2-R_.bok*.9)*Math.min(dt,.033);wah=Math.max(-.9,Math.min(.9,wah+wahV*Math.min(dt,.033)));ZAW.rotation.z=wah;
   /* głowa względem kabiny: rozglądanie myszką, spojrzenie w zakręt/poślizg; przechył nadwozia widać głównie jako przechył świata */
   GL.cy+=((GL.trzyma?GL.yaw:0)-GL.cy)*Math.min(1,dt*9);GL.cp+=((GL.trzyma?GL.pitch:0)-GL.cp)*Math.min(1,dt*9);
   cam.position.set(R_.x,R_.y,R_.z);
-  cam.rotation.set(GL.cp+R_.pochyl*.2,GL.cy+R_.patrz,-R_.przechyl*.2,'YXZ');}
+  cam.rotation.set(GL.cp+R_.pochyl*.2+kop*.012,GL.cy+R_.patrz,-R_.przechyl*.2,'YXZ');}
 function zRamion(dt,v){
-  const t=an/CZAS_ZM,sieg=t>=1?0:t<.25?gladko(t/.25):t<.75?1:1-gladko((t-.75)/.25);
-  const g=t>=1?BRAMKI[bieg]:t<.25?BRAMKI[poprz]:droga(poprz,bieg,gladko((t-.25)/.45));lewarek(g[0],g[1]);
+  const t=an/czas,up=kierZm==='gora',sieg=t>=1?0:t<.2?gladko(t/.2):t<.75?1:1-gladko((t-.75)/.25);
+  const g=t>=1?BRAMKI[bieg]:t<.2?BRAMKI[poprz]:droga(poprz,bieg,gladko((t-.2)/.42));
+  /* lewarek na sprężynie: dobija do końca kulisy z małym odbiciem; drgania od silnika (słabsze, gdy trzyma go ręka) */
+  const h=Math.min(dt,.02)/2;for(let k=0;k<2;k++){lvx+=((g[0]-lx)*1100-lvx*30)*h;lvy+=((g[1]-ly)*1100-lvy*30)*h;lx+=lvx*h;ly+=lvy*h;}
+  const w=Math.pow(SIL.rpm/7000,2)*(.0045-.003*sieg)*(AUTO==='traktor'?2.2:1),ph=wyc*(55+SIL.rpm/55);
+  lewarek(lx,ly);LEW.rotation.z+=w*Math.sin(ph);LEW.rotation.x+=w*Math.sin(ph*1.31+1);
+  const lg=t>=1?bieg:t<.62?poprz:bieg;ZNAK.position.set(BRAMKI[bieg][0]*.055,.0105,-BRAMKI[bieg][1]*.047);ZNAKR.position.copy(ZNAK.position);ZNAK.visible=ZNAKR.visible=t>=.7||(klatka>>2&1);void lg;
+  /* pedały: sprzęgło wciska się na czas zmiany, w górę gaz odpuszczony, w dół międzygaz; ruszanie – sprzęgło ślizga */
+  const we=A.we||{},st=v*3.6<6&&we.gaz;
+  let cs=t<1?gladko(Math.min(1,t/.16))*(1-gladko((t-.6)/.28)):0;if(st)cs=Math.max(cs,.55);
+  let cg=we.gaz?1:0;if(t<1){if(up)cg*=1-gladko((t-.05)/.1)*(1-gladko((t-.55)/.2));else cg=Math.max(cg*.4,gladko((t-.3)/.08)*(1-gladko((t-.62)/.1)));}
+  const k=Math.min(1,dt*18);sprz+=(cs-sprz)*k;gazP+=(cg-gazP)*k;hamP+=((we.ham?1:0)-hamP)*k;
+  PED.sprz.rotation.x=-.55-sprz*.5;PED.gaz.rotation.x=-.5-gazP*.38;PED.ham.rotation.x=-.5-hamP*.5;
+  butX+=((hamP>.5?-.05:.09)-butX)*Math.min(1,dt*14);BUT.position.x=butX;BUT.rotation.x=-.1-gazP*.28-hamP*.4;BUTL.rotation.x=-.1-sprz*.5;
   sc.updateMatrixWorld(true);
-  chwyt(DL,Math.PI-.62);
+  chwyt(DL,Math.PI-.62-.14*sieg);
   chwyt(DP,.62);
-  if(sieg>0){naGalce.set(0,.158,.018);LEW.localToWorld(naGalce);DP.position.lerp(naGalce,sieg);DP.quaternion.slerp(qG,sieg);}
+  if(sieg>0){naGalce.set(0,GG.position.y+galkaY,.018);LEW.localToWorld(naGalce);DP.position.lerp(naGalce,sieg);DP.position.y+=sieg*(1-sieg)*.12;DP.quaternion.slerp(qG,sieg);}
   ustawRamie(RL,DL,-1,0);ustawRamie(RP,DP,1,sieg);}
 
 /* świat patrzy tam, gdzie głowa kierowcy */

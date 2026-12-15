@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,700;1,700&display=swap" rel="stylesheet">
 <!-- pełnowymiarowe Ą Ć Ę Ń Ó Ś Ź Ż w stylu Press Start 2P (ona ma je ściśnięte do 5 px); źródło: narzedzia_czcionka/pl_litery.py -->
 <style>
@@ -247,6 +248,37 @@ body.obrocony #obroc{display:none!important}   /* obraz już obrócony – plans
 #menu h1{font-size:52px;margin-top:30px}.auta{margin-bottom:16px}.rozdz,.tiki{margin-bottom:10px}#menu .przyciski{margin-top:12px}#menu .odcStrz{top:122px}</style>
 <link rel="stylesheet" href="makieta/menu.css">
 <style>#dotyk.start{background:none!important;box-shadow:none!important;border-radius:0}</style>
+<style id="hud2">
+/* HUD 2: Orbitron do liczb, Rajdhani do napisów, szklane panele */
+:root{--hn:'Orbitron','Chakra Petch',monospace;--ht:'Rajdhani','Chakra Petch',sans-serif;--ha:#7ee8ff;--hz:#ffc933;--hs:rgba(8,18,36,.62)}
+.hud{font-family:var(--ht);font-weight:700;letter-spacing:.06em;text-shadow:0 2px 10px #040a16}
+#ps{font-family:var(--ht);font-size:30px;font-weight:700;font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:12px 28px 12px 22px;background:linear-gradient(90deg,rgba(8,18,36,.82),rgba(8,18,36,.35));border-left:5px solid var(--ha);border-radius:4px 18px 18px 4px;transform:none;backdrop-filter:blur(6px)}
+#ps small{font-family:var(--hn);font-size:12px;font-weight:500;letter-spacing:.14em;color:var(--ha);margin-top:7px}
+#czasL{right:46px;top:24px;font-family:var(--ht);font-size:16px;letter-spacing:.3em;color:var(--ha)}
+#czas{right:36px;top:44px;font-family:var(--hn);font-size:58px;font-weight:700;font-style:normal;letter-spacing:.02em;padding:6px 18px 6px 26px;background:var(--hs);border-radius:18px;border:1px solid rgba(126,232,255,.35);box-shadow:0 8px 28px #0006,inset 0 0 22px rgba(126,232,255,.08);text-shadow:0 0 18px rgba(126,232,255,.55);backdrop-filter:blur(6px)}
+#czas:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--ha)}
+#delta{right:46px;top:134px;font-family:var(--hn);font-size:20px;font-weight:700;letter-spacing:.05em}
+#kmh{right:296px;bottom:40px;font-family:var(--hn);font-size:68px;font-weight:900;font-style:normal;padding:8px 22px 8px 26px;background:var(--hs);border-radius:20px;border:1px solid rgba(126,232,255,.35);box-shadow:0 8px 28px #0006;backdrop-filter:blur(6px);text-shadow:0 0 20px rgba(126,232,255,.5);min-width:150px;text-align:right}
+#kmh small{font-family:var(--ht);font-size:20px;letter-spacing:.2em;color:var(--hz);margin-left:6px}
+#tytul{font-family:var(--hn);font-size:13px;font-weight:700;letter-spacing:.3em;color:var(--ha);bottom:56px;opacity:.9}
+#rank{font-family:var(--ht);font-size:15px;letter-spacing:.14em;bottom:26px}
+#rank b{font-family:var(--hn);font-size:14px;color:var(--hz);letter-spacing:.04em}
+#pasek{width:520px;height:10px;box-sizing:content-box;background:rgba(8,18,36,.7);border:2px solid rgba(255,255,255,.75);border-radius:10px;box-shadow:0 4px 16px #0007;bottom:30px}
+#pasek i{top:-9px;width:12px;height:12px;margin-left:-2px;border:3px solid #06101f!important;border-radius:50%;box-shadow:0 0 12px currentColor}
+#swiatla{top:230px;gap:20px;padding:22px 30px;background:linear-gradient(#0b1526,#050b16);border:2px solid rgba(255,255,255,.35);border-radius:26px;box-shadow:0 14px 40px #000a}
+#swiatla b{width:74px;height:74px;box-shadow:inset 0 6px 14px #0009,0 0 0 4px #0a1020}
+#komunikat{top:360px}
+#komunikat span{display:inline-block;font-family:var(--ht);letter-spacing:.14em;padding:12px 34px;background:var(--hs);border:1px solid rgba(255,201,51,.5);border-radius:40px;backdrop-filter:blur(6px);box-shadow:0 8px 28px #0007}
+#obrotomierz{filter:invert(1) hue-rotate(180deg) drop-shadow(0 6px 18px #040a16);}
+#obrotomierz{image-rendering:auto!important;filter:drop-shadow(0 8px 22px #040a16)!important;opacity:1!important;width:290px!important;height:290px!important;right:20px!important;bottom:14px!important}
+#kmh{display:none!important}
+.dotykowy #obrotomierz{bottom:420px!important}
+#widokBtn{font-family:var(--ht);letter-spacing:.14em;background:var(--hs);border:1px solid rgba(126,232,255,.4);backdrop-filter:blur(6px)}
+#pauzaBtn{background:var(--hs);border:1px solid rgba(126,232,255,.5)!important;font-family:var(--hn)}
+.fpp #czas{top:44px}.fpp #delta{top:134px}
+.dotykowy #kmh{font-size:52px}
+</style>
+
 </head>
 <body>
 <div id="innaKarta"><div class="ramka"><h3>GRA JEST OTWARTA GDZIE INDZIEJ</h3><p id="ikTekst"></p><div class="start" id="ikTutaj">GRAJ TUTAJ</div><small>W TAMTEJ KARCIE GRA ZOSTANIE WSTRZYMANA</small></div></div>
@@ -300,27 +332,36 @@ body.obrocony #obroc{display:none!important}   /* obraz już obrócony – plans
     <div class="kierowca">KIEROWCA<b id="gNick">—</b></div>
     <div class="stopka">Strzałki i Enter: wybór w menu · Esc: powrót</div>
   </section>
-  <section class="ekr" data-e="garaz"><div class="tlo"></div>
+  <div id="licznikOkno"><div class="lp"><h3>LICZNIK</h3><canvas id="lPodglad" width="400" height="400"></canvas></div>
+  <div class="lu"><div class="lw">SZABLON</div><div class="wybor" id="lSzab"></div>
+  <div class="lw">KOLOR ŁUKU I WSKAZÓWKI<input type="color" id="lAk"></div><div class="lsw" id="lSwAk"></div>
+  <div class="lw">KOLOR TŁA<input type="color" id="lTlo"></div><div class="lsw" id="lSwTlo"></div>
+  <div class="lprz"><button id="lReset">PRZYWRÓĆ SZABLON</button><button id="licOk" class="lok">GOTOWE</button></div></div></div>
+<section class="ekr" data-e="garaz"><div class="tlo"></div>
     <div class="tytul">GARAŻ<small>Wybierz auto na odcinek</small></div>
     <div class="auta">
-    <div class="auto" data-auto="hatch"><b>Rajdówka 01</b><span>2.0 turbo R4<br>300 KM · 450 Nm<br>napęd 4×4 · 1230 kg · 6 biegów</span></div>
-    <div class="auto" data-auto="coupe"><b>Klasyk 01</b><span>2.0 wolnossący R4<br>160 KM · 215 Nm<br>napęd tył · 1050 kg · 6 biegów</span></div>
+    <div class="auto" data-auto="hatch"><b>Peugeon 206 WRC</b><span>2.0 turbo R4<br>300 KM · 450 Nm<br>napęd 4×4 · 1230 kg · 6 biegów</span></div>
+    <div class="auto" data-auto="coupe"><b>Alpino Berlinetta 1600</b><span>1.6 wolnossący R4<br>160 KM · 170 Nm<br>napęd tył · 880 kg · 6 biegów</span></div>
     <div class="auto" data-auto="pickup"><b>Terenówka 01</b><span>3.0 turbodiesel V6<br>260 KM · 600 Nm<br>napęd 4×4 · 1950 kg · 6 biegów</span></div>
     <div class="auto" data-auto="buggy"><b>Buggy 01</b><span>1.6 turbo R4<br>200 KM · 270 Nm<br>napęd tył · 750 kg · 6 biegów</span></div>
     <div class="auto" data-auto="busik"><b>Serwisówka 01</b><span>2.3 turbodiesel R4<br>150 KM · 350 Nm<br>napęd przód · 2100 kg · 6 biegów</span></div>
     <div class="auto" data-auto="traktor"><b>Traktor 01</b><span>4.5 diesel R4<br>110 KM · 460 Nm<br>napęd tył · 3800 kg · 6 biegów</span></div>
-    <div class="auto" data-auto="strzala"><b>Sportowe 01</b><span>4.0 V8 biturbo<br>510 KM · 650 Nm<br>napęd tył · 1570 kg · 6 biegów</span></div>
-    <div class="auto" data-auto="klin"><b>Supersport 01</b><span>5.2 V10<br>610 KM · 560 Nm<br>napęd 4×4 · 1540 kg · 6 biegów</span></div>
-    <div class="auto" data-auto="byk"><b>Muscle 01</b><span>6.4 V8<br>485 KM · 640 Nm<br>napęd tył · 1890 kg · 6 biegów</span></div>
-    <div class="auto" data-auto="ostrze"><b>Sportowe 02</b><span>3.0 R6 biturbo<br>380 KM · 500 Nm<br>napęd tył · 1520 kg · 6 biegów</span></div>
-    <div class="auto" data-auto="szafir"><b>Rajdówka 02</b><span>2.6 R6 biturbo<br>330 KM · 440 Nm<br>napęd 4×4 · 1540 kg · 6 biegów</span></div>
-    <div class="auto" data-auto="perla"><b>Sportowe 03</b><span>3.0 bokser biturbo<br>450 KM · 530 Nm<br>napęd tył · 1480 kg · 6 biegów</span></div>
+    <div class="auto" data-auto="strzala"><b>Mitsuro Lancet Evo IX</b><span>2.0 turbo R4<br>290 KM · 400 Nm<br>napęd 4×4 · 1260 kg · 6 biegów</span></div>
+    <div class="auto" data-auto="klin"><b>Lancio Delto Integra</b><span>2.0 turbo R4<br>270 KM · 400 Nm<br>napęd 4×4 · 1180 kg · 6 biegów</span></div>
+    <div class="auto" data-auto="byk"><b>Audio Quattro S1</b><span>2.1 turbo R5<br>480 KM · 550 Nm<br>napęd 4×4 · 1090 kg · 6 biegów</span></div>
+    <div class="auto" data-auto="ostrze"><b>Fordo Focal WRC</b><span>2.0 turbo R4<br>300 KM · 560 Nm<br>napęd 4×4 · 1190 kg · 6 biegów</span></div>
+    <div class="auto" data-auto="szafir"><b>Sumaru Imprex WRX</b><span>2.0 turbo bokser H4<br>300 KM · 430 Nm<br>napęd 4×4 · 1350 kg · 6 biegów</span></div>
+    <div class="auto" data-auto="perla"><b>Citro C4 WRC</b><span>1.6 turbo R4<br>300 KM · 450 Nm<br>napęd 4×4 · 1190 kg · 6 biegów</span></div>
+    <div class="auto" data-auto="celika"><b>Toyoda Celika GT-Four</b><span>2.0 turbo R4<br>255 KM · 304 Nm<br>napęd 4×4 · 1220 kg · 6 biegów</span></div>
+    <div class="auto" data-auto="fabula"><b>Skodar Fabula R5</b><span>1.6 turbo R4<br>290 KM · 420 Nm<br>napęd 4×4 · 1230 kg · 6 biegów</span></div>
+    <div class="auto" data-auto="i20w"><b>Hyunday i21 WRC</b><span>1.6 turbo R4<br>380 KM · 450 Nm<br>napęd 4×4 · 1190 kg · 6 biegów</span></div>
+    <div class="auto" data-auto="reno5"><b>Renolt 5 Turbo Maxi</b><span>1.5 turbo R4 (środek)<br>350 KM · 480 Nm<br>napęd tył · 960 kg · 6 biegów</span></div>
   </div>
     <div class="dane" id="gPanel"></div>
-    <button class="wroc" data-do="glowne">◀ MENU</button><button class="jedz">JEDŹ ▶</button>
+    <button class="wroc" data-do="glowne">◀ MENU</button><button class="wroc" id="licznikBtn" style="left:290px">LICZNIK</button><button class="jedz">JEDŹ ▶</button>
   </section>
   <section class="ekr" data-e="trasy"><div class="tlo" style="width:1200px"></div>
-    <div class="tytul">TRASY<small>Osiem zimowych odcinków · PS5–PS8 dla zaawansowanych</small></div>
+    <div class="tytul">TRASY<small>Trzynaście tras · PS9–PS12 to najtrudniejsze odcinki · specjalna: Magura Małastowska (GSMP)</small></div>
     <div class="trasy" id="trasyLista"></div>
     <button class="wroc" data-do="glowne">◀ MENU</button>
   </section>
@@ -361,23 +402,34 @@ body.obrocony #obroc{display:none!important}   /* obraz już obrócony – plans
    bo świat 3D budowany jest raz przy starcie. pref – przedrostek kluczy zapisu (najlepszy czas, duch); Brzyska bez przedrostka (stare zapisy graczy). */
 /* odcinek zawodów i jego późniejszy Time Attack: ta sama trasa, osobne rankingi */
 const TRASY=[
-  {id:'kamieniolom',tryb:'ta',nazwa:'KAMIENIOŁOM',pora:'PS1',opis:'PS1 · KAMIENIOŁOM',rankTytul:'KAMIENIOŁOM · TWOJE NAJLEPSZE CZASY',
+  {id:'kamieniolom',trud:1,tryb:'ta',nazwa:'KAMIENIOŁOM',pora:'PS1',opis:'PS1 · KAMIENIOŁOM',rankTytul:'KAMIENIOŁOM · TWOJE NAJLEPSZE CZASY',
    pliki:['makieta/trasa_kamieniolom.js'],tr:'TRASA_KAMIENIOLOM',otoczenie:'OTOCZENIE_KAMIENIOLOM',pref:'kamieniolom_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.85,0.6],"most":701,"hopka":1201,"podbicia":[1600,272],"separatory":[[211,1],[349,-1],[915,1],[1059,-1]],"kibice":[[349,-1,6,4],[915,1,6,4],[1059,-1,6,4],[40,-1,8,3],[1708,1,10,3]],"schodki":0,"szykana":1600,"szykanaOdwr":false,"trawa":0.45,"syf":[[312,386,0],[893,937,0],[1037,1081,0]]}},
-  {id:'wiatraki',tryb:'ta',nazwa:'WIATRAKOWE WZGÓRZA',pora:'PS2',opis:'PS2 · WIATRAKOWE WZGÓRZA',rankTytul:'WIATRAKOWE WZGÓRZA · TWOJE NAJLEPSZE CZASY',
+  {id:'wiatraki',trud:2,tryb:'ta',nazwa:'WIATRAKOWE WZGÓRZA',pora:'PS2',opis:'PS2 · WIATRAKOWE WZGÓRZA',rankTytul:'WIATRAKOWE WZGÓRZA · TWOJE NAJLEPSZE CZASY',
    pliki:['makieta/trasa_wiatraki.js'],tr:'TRASA_WIATRAKI',otoczenie:'OTOCZENIE_WIATRAKI',pref:'wiatraki_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.95,0.65],"most":701,"hopka":412,"podbicia":[1896,403],"separatory":[[542,-1],[853,1],[1295,-1]],"kibice":[[1295,1,6,4],[1494,-1,6,4],[40,-1,8,3],[2046,1,10,3]],"schodki":0,"szykana":1112,"szykanaOdwr":false,"trawa":0.6,"syf":[[1256,1335,0],[1455,1533,0]]}},
-  {id:'mlyn',tryb:'ta',nazwa:'STARY MŁYN',pora:'PS3',opis:'PS3 · STARY MŁYN',rankTytul:'STARY MŁYN · TWOJE NAJLEPSZE CZASY',
+  {id:'mlyn',trud:2,tryb:'ta',nazwa:'STARY MŁYN',pora:'PS3',opis:'PS3 · STARY MŁYN',rankTytul:'STARY MŁYN · TWOJE NAJLEPSZE CZASY',
    pliki:['makieta/trasa_mlyn.js'],tr:'TRASA_MLYN',otoczenie:'OTOCZENIE_MLYN',pref:'mlyn_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.85,0.6],"most":719,"hopka":1236,"podbicia":[1466,236],"separatory":[[180,-1],[292,1],[894,-1],[1079,1]],"kibice":[[180,-1,6,4],[292,1,6,4],[404,1,6,4],[516,-1,6,4],[894,-1,6,4],[1079,1,6,4],[40,-1,8,3],[1567,1,10,3]],"schodki":0,"szykana":1489,"szykanaOdwr":false,"trawa":0.35,"syf":[[160,201,0],[271,313,0],[383,425,0],[495,537,0],[867,922,0],[1052,1106,0]]}},
-  {id:'przelecz',tryb:'ta',nazwa:'PRZEŁĘCZ BITLINE',pora:'PS4',opis:'PS4 · PRZEŁĘCZ BITLINE',rankTytul:'PRZEŁĘCZ BITLINE · TWOJE NAJLEPSZE CZASY',
+  {id:'przelecz',trud:3,tryb:'ta',nazwa:'PRZEŁĘCZ BITLINE',pora:'PS4',opis:'PS4 · PRZEŁĘCZ BITLINE',rankTytul:'PRZEŁĘCZ BITLINE · TWOJE NAJLEPSZE CZASY',
    pliki:['makieta/trasa_przelecz.js'],tr:'TRASA_PRZELECZ',otoczenie:'OTOCZENIE_PRZELECZ',pref:'przelecz_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.85,0.55],"most":1144,"hopka":1728,"podbicia":[1728,282],"separatory":[[203,1],[377,-1],[609,1],[847,-1]],"kibice":[[203,-1,6,4],[377,1,6,4],[609,-1,6,4],[847,1,6,4],[1042,-1,6,4],[40,-1,8,3],[1843,1,10,3]],"schodki":0,"szykana":1280,"szykanaOdwr":false,"trawa":0.4,"syf":[[180,227,0],[337,418,0],[568,650,0],[800,894,0],[1014,1069,0]]}},
-  {id:'agrafki',tryb:'ta',nazwa:'DIABELSKIE AGRAFKI',pora:'PS5',opis:'PS5 · DIABELSKIE AGRAFKI',rankTytul:'DIABELSKIE AGRAFKI · TWOJE NAJLEPSZE CZASY',
+  {id:'agrafki',trud:3,tryb:'ta',nazwa:'DIABELSKIE AGRAFKI',pora:'PS5',opis:'PS5 · DIABELSKIE AGRAFKI',rankTytul:'DIABELSKIE AGRAFKI · TWOJE NAJLEPSZE CZASY',
    pliki:['makieta/trasa_agrafki.js'],tr:'TRASA_AGRAFKI',otoczenie:'OTOCZENIE_AGRAFKI',pref:'agrafki_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.92,0.68],"most":895,"hopka":700,"podbicia":[281,1492,1736],"separatory":[[199,-1],[814,1],[1381,-1]],"kibice":[[199,-1,6,4],[389,1,6,4],[604,-1,6,4],[814,1,6,4],[972,-1,6,4],[1172,1,6,4],[40,-1,8,3],[1938,1,10,3]],"schodki":0,"szykana":1282,"szykanaOdwr":false,"trawa":0.5,"syf":[[359,419,0],[782,845,0],[1143,1202,0],[1808,1848,0]]}},
-  {id:'slalom',tryb:'ta',nazwa:'ŚWIERKOWY LABIRYNT',pora:'PS6',opis:'PS6 · ŚWIERKOWY LABIRYNT',rankTytul:'ŚWIERKOWY LABIRYNT · TWOJE NAJLEPSZE CZASY',
+  {id:'slalom',trud:4,tryb:'ta',nazwa:'ŚWIERKOWY LABIRYNT',pora:'PS6',opis:'PS6 · ŚWIERKOWY LABIRYNT',rankTytul:'ŚWIERKOWY LABIRYNT · TWOJE NAJLEPSZE CZASY',
    pliki:['makieta/trasa_slalom.js'],tr:'TRASA_SLALOM',otoczenie:'OTOCZENIE_SLALOM',pref:'slalom_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.95,0.7],"most":1362,"hopka":677,"podbicia":[],"separatory":[[195,1],[405,1],[560,1],[835,-1],[1131,1],[1507,-1]],"kibice":[[405,1,6,4],[449,-1,6,4],[1039,-1,6,4],[40,-1,8,3],[1654,1,10,3]],"schodki":0,"szykana":945,"szykanaOdwr":true,"trawa":0.45,"syf":[[216,251,0],[382,428,0],[510,539,0],[760,790,0],[820,850,0],[1010,1067,0],[1204,1242,0],[1488,1526,0]]}},
-  {id:'slimak',tryb:'ta',nazwa:'LODOWA PUŁAPKA',pora:'PS7',opis:'PS7 · LODOWA PUŁAPKA',rankTytul:'LODOWA PUŁAPKA · TWOJE NAJLEPSZE CZASY',
+  {id:'slimak',trud:4,tryb:'ta',nazwa:'LODOWA PUŁAPKA',pora:'PS7',opis:'PS7 · LODOWA PUŁAPKA',rankTytul:'LODOWA PUŁAPKA · TWOJE NAJLEPSZE CZASY',
    pliki:['makieta/trasa_slimak.js'],tr:'TRASA_SLIMAK',otoczenie:'OTOCZENIE_SLIMAK',pref:'slimak_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.9,0.66],"most":924,"hopka":705,"podbicia":[362,1592],"separatory":[[243,-1],[530,1],[1041,1],[1412,1],[1821,1]],"kibice":[[1041,1,6,4],[40,-1,8,3],[2036,1,10,3]],"schodki":0,"szykana":1154,"szykanaOdwr":false,"trawa":0.35,"syf":[[286,314,0],[518,542,0],[835,867,0],[1244,1275,0],[1396,1428,0],[1724,1811,0]]}},
-  {id:'maraton',tryb:'ta',nazwa:'PIEKIELNY MARATON',pora:'PS8',opis:'PS8 · PIEKIELNY MARATON',rankTytul:'PIEKIELNY MARATON · TWOJE NAJLEPSZE CZASY',
-   pliki:['makieta/trasa_maraton.js'],tr:'TRASA_MARATON',otoczenie:'OTOCZENIE_MARATON',pref:'maraton_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.95,0.68],"most":1514,"hopka":912,"podbicia":[370,529,694,1148,1313],"separatory":[[454,-1],[1093,1],[2001,-1],[2843,1],[3124,1]],"kibice":[[801,1,6,4],[1234,-1,6,4],[1614,1,6,4],[2001,-1,6,4],[2408,1,6,4],[2889,-1,6,4],[40,-1,8,3],[3312,1,10,3]],"schodki":0,"szykana":1865,"szykanaOdwr":true,"trawa":0.5,"syf":[[766,836,0],[1075,1112,0],[1584,1643,0],[2378,2437,0],[2822,2864,0],[2915,2946,0]]}}
+  {id:'maraton',trud:4,tryb:'ta',nazwa:'PIEKIELNY MARATON',pora:'PS8',opis:'PS8 · PIEKIELNY MARATON',rankTytul:'PIEKIELNY MARATON · TWOJE NAJLEPSZE CZASY',
+   pliki:['makieta/trasa_maraton.js'],tr:'TRASA_MARATON',otoczenie:'OTOCZENIE_MARATON',pref:'maraton_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.95,0.68],"most":1514,"hopka":912,"podbicia":[370,529,694,1148,1313],"separatory":[[454,-1],[1093,1],[2001,-1],[2843,1],[3124,1]],"kibice":[[801,1,6,4],[1234,-1,6,4],[1614,1,6,4],[2001,-1,6,4],[2408,1,6,4],[2889,-1,6,4],[40,-1,8,3],[3312,1,10,3]],"schodki":0,"szykana":1865,"szykanaOdwr":true,"trawa":0.5,"syf":[[766,836,0],[1075,1112,0],[1584,1643,0],[2378,2437,0],[2822,2864,0],[2915,2946,0]]}},
+  {id:'kreta',tryb:'ta',nazwa:'KRĘTA ŻYŁA',pora:'PS9',opis:'PS9 · KRĘTA ŻYŁA',rankTytul:'KRĘTA ŻYŁA · TWOJE NAJLEPSZE CZASY',trud:4,
+   pliki:['makieta/trasa_zyla.js'],tr:'TRASA_ZYLA',otoczenie:'OTOCZENIE_ZYLA',pref:'kreta_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.92,0.66],"most":608,"hopka":1138,"podbicia":[93,986,1484],"separatory":[[434,1],[836,-1],[1523,1]],"kibice":[[329,1,6,4],[752,1,6,4],[1303,1,6,4],[1852,1,6,4],[40,-1,8,3],[1937,1,10,3]],"schodki":0,"szykana":1692,"szykanaOdwr":false,"trawa":0.4,"syf":[[253,395,0],[811,953,0],[1776,1917,0]]}},
+  {id:'jar',tryb:'ta',nazwa:'WILCZY JAR',pora:'PS10',opis:'PS10 · WILCZY JAR',rankTytul:'WILCZY JAR · TWOJE NAJLEPSZE CZASY',trud:4,
+   pliki:['makieta/trasa_jar.js'],tr:'TRASA_JAR',otoczenie:'OTOCZENIE_JAR',pref:'jar_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.9,0.64],"most":406,"hopka":908,"podbicia":[205,814,1902],"separatory":[[232,1],[676,1],[1171,-1],[1527,-1]],"kibice":[[126,1,6,4],[527,1,6,4],[1048,1,6,4],[1335,1,6,4],[1823,-1,6,4],[40,-1,8,3],[1954,1,10,3]],"schodki":0,"szykana":1457,"szykanaOdwr":false,"trawa":0.4,"syf":[[50,193,0],[651,795,0],[1258,1402,0]]}},
+  {id:'grzbiet',tryb:'ta',nazwa:'LODOWY GRZBIET',pora:'PS11',opis:'PS11 · LODOWY GRZBIET',rankTytul:'LODOWY GRZBIET · TWOJE NAJLEPSZE CZASY',trud:5,
+   pliki:['makieta/trasa_grzbiet.js'],tr:'TRASA_GRZBIET',otoczenie:'OTOCZENIE_GRZBIET',pref:'grzbiet_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.92,0.64],"most":394,"hopka":794,"podbicia":[262,1605],"separatory":[[1044,1],[1870,1]],"kibice":[[669,1,6,4],[1483,-1,6,4],[2110,-1,6,4],[40,-1,8,3],[2257,1,10,3]],"schodki":0,"szykana":1790,"szykanaOdwr":false,"trawa":0.4,"syf":[[593,734,0],[1845,1987,0]]}},
+  {id:'smierc',tryb:'ta',nazwa:'BIAŁA ŚMIERĆ',pora:'PS12',opis:'PS12 · BIAŁA ŚMIERĆ',rankTytul:'BIAŁA ŚMIERĆ · TWOJE NAJLEPSZE CZASY',trud:5,
+   pliki:['makieta/trasa_smierc.js'],tr:'TRASA_SMIERC',otoczenie:'OTOCZENIE_SMIERC',pref:'smierc_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.9,0.62],"most":414,"hopka":1024,"podbicia":[101,1415,2511,3344],"separatory":[[242,1],[764,-1],[1285,1],[1806,-1],[2294,-1]],"kibice":[[180,1,6,4],[640,-1,6,4],[1224,-1,6,4],[1701,-1,6,4],[2015,1,6,4],[2589,1,6,4],[40,-1,8,3],[3396,1,10,3]],"schodki":0,"szykana":2787,"szykanaOdwr":false,"trawa":0.4,"syf":[[103,247,0],[739,969,0],[1625,1767,0],[2269,2499,0],[2990,3132,0]]}},
+  {id:'magura',trud:5,km:3.61,tryb:'ta',nazwa:'MAGURA MAŁASTOWSKA',pora:'GSMP',nad:'GSMP · WYŚCIG GÓRSKI',opis:'GSMP · WYŚCIG GÓRSKI MAGURA MAŁASTOWSKA',rankTytul:'MAGURA MAŁASTOWSKA · GSMP · TWOJE NAJLEPSZE CZASY',
+   pliki:['makieta/trasa_magura.js'],tr:'TRASA_MAGURA',otoczenie:'OTOCZENIE_MAGURA',pref:'magura_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.5,0.5],"most":545,"podbicia":[],"separatory":[[260,1],[860,-1],[1040,1],[2730,-1],[3270,-1],[3350,1]],"kibice":[[295,-1,8,3],[900,1,6,4],[1090,-1,6,4],[2770,1,6,4],[3305,-1,6,4],[3395,1,6,4],[40,-1,8,3],[3580,1,10,3]],"schodki":0,"szykana":1350,"szykanaOdwr":false,"trawa":0.3,"syf":[],"wys":[[0,552],[451,565],[902,594],[1354,615],[1805,636],[2256,684],[2708,703],[3159,729],[3610,744]]}}
 ];
+const TRUD=['','ŁATWY','UMIARKOWANY','ŚREDNI','TRUDNY','EKSTREMALNY'];
 const TRYBY={ea:'WCZESNY DOSTĘP',zawody:'ZAWODY',ta:'TIME ATTACK'};
 /* zawody i ich Time Attack to JEDNA karta: do końca zawodów karta ZAWODY, potem ta sama karta sama przechodzi w TIME ATTACK
    (najlepszy czas, bez limitu przejazdów); TRASY_WSZ – pełna lista (zakładki rankingu), TRASY – karty pod strzałkami */
@@ -400,7 +452,9 @@ TRASY.flatMap(t=>t.pliki).forEach(p=>document.write('<script src="'+p+'"><\/scri
 <script src="makieta/pojazdy_model.js?v=1711e"></script>
 <script src="makieta/auta.js"></script>
 <script src="makieta/sport.js"></script>
+<script src="makieta/rajd.js"></script>
 <script src="makieta/synteza.js"></script>
+<script src="makieta/nagrania.js"></script>
 <script>
 // KRT Time Attack – grywalny prototyp PS1 Brzyska. Scena budowana tym samym kodem co makieta (makieta/makieta_pixel.html),
 // ale dla całej trasy naraz; statyczne obiekty scalane w kilkadziesiąt siatek (wydajność na telefonie).
@@ -1198,7 +1252,7 @@ zbudujWzory();   /* wzory drzew i domów jako instancje */
 const SCALENIE=scal();
 
 // ===================== AUTO, DUCH, ŚLADY, KURZ =====================
-const AUTA_NAZWY={hatch:'Rajdówka 01',coupe:'Klasyk 01',pickup:'Terenówka 01',buggy:'Buggy 01',busik:'Serwisówka 01',traktor:'Traktor 01',strzala:'Sportowe 01',klin:'Supersport 01',byk:'Muscle 01',ostrze:'Sportowe 02',szafir:'Rajdówka 02',perla:'Sportowe 03'};
+const AUTA_NAZWY={hatch:'Peugeon 206 WRC',coupe:'Alpino Berlinetta 1600',pickup:'Terenówka 01',buggy:'Buggy 01',busik:'Serwisówka 01',traktor:'Traktor 01',strzala:'Mitsuro Lancet Evo IX',klin:'Lancio Delto Integra',byk:'Audio Quattro S1',ostrze:'Fordo Focal WRC',szafir:'Sumaru Imprex WRX',perla:'Citro C4 WRC',celika:'Toyoda Celika GT-Four',fabula:'Skodar Fabula R5',i20w:'Hyunday i21 WRC',reno5:'Renolt 5 Turbo Maxi'};
 let AUTO=localStorage.getItem('brt_auto')||'hatch';if(!AUTA_NAZWY[AUTO])AUTO='hatch';
 let car=null;let ghost=budujDucha('hatch');ghost.visible=false;let duchAuto='hatch';
 const AUTA_GOTOWE={};   // zbudowane auta zapamiętane – START i zmiana auta bez ponownej budowy (ok. 0,3 s każda)
@@ -1260,7 +1314,11 @@ let stan='menu',czas=0,meta=false,kara=0;   // kara: +5 s za bramkę szykany, +1
 // start: trzymasz ręczny (spacja), 5 lamp zapala się na czerwono co sekundę, potem wszystkie zielone; puszczenie ręcznego = ruszenie.
 // Puszczenie ręcznego z wciśniętym gazem przed zielonym = falstart (+10 s, zegar rusza od razu).
 // fizyka i procedura startu liczone we wspólnym module (makieta/fizyka.js) – tym samym, którym pośrednik sprawdza powtórki
-const daneFizyki=()=>({N,DS,START_I,META_I,IB,CH_I,SZ_ODST,SZ_GLEB,RD0,MOST_POL,MOST_ZWEZ,IB2,H2,trawa:TRASA.styl.trawa,SZ_ODWR,szer:SZER,syf:SYF,podbicia:PODB,
+/* profil wysokości trasy (styl.wys = [[m od startu, wysokość n.p.m.],…]); trasy bez niego są płaskie */
+const WYSP=(TRASA.styl&&TRASA.styl.wys)||null;
+function wysM(m){if(!WYSP)return 0;const P=WYSP;if(m<=P[0][0])return 0;for(let k=1;k<P.length;k++)if(m<=P[k][0]){const u=(m-P[k-1][0])/(P[k][0]-P[k-1][0]),w=u*u*(3-2*u)*.35+u*.65;return P[k-1][1]+(P[k][1]-P[k-1][1])*w-P[0][1];}return P[P.length-1][1]-P[0][1];}   /* wysokość względem startu (m) */
+const NACH=WYSP?(()=>{const a=[];for(let i=0;i<=N;i++){const m=(i-START_I)*DS;a.push((wysM(m+6)-wysM(m-6))/12);}return a;})():null;
+const daneFizyki=()=>({nach:NACH,N,DS,START_I,META_I,IB,CH_I,SZ_ODST,SZ_GLEB,RD0,MOST_POL,MOST_ZWEZ,IB2,H2,trawa:TRASA.styl.trawa,SZ_ODWR,szer:SZER,syf:SYF,podbicia:PODB,
   px:samples.map(s=>s.p.x),pz:samples.map(s=>s.p.z),dx:samples.map(s=>s.d.x),dz:samples.map(s=>s.d.z),separatory:SEPARATORY.map(s=>[s.x,s.z])});
 const SIM=KRT_SYMULACJA(daneFizyki(),{uderzenie:s=>dzwiekUderzenie(s),szykana:()=>pokazKomunikat('<span style="color:#ff5a4a">SZYKANA +5 S</span>'),
   falstart:()=>{czasyIdx=[];dzwiekStartu('falstart');pokazKomunikat('<span style="color:#ff5a4a">FALSTART +10 S</span>');},zielone:()=>{czasyIdx=[];dzwiekStartu('zielone');},meta:()=>{dzwiekStartu('meta');zSIM();koniec();}});
@@ -1681,7 +1739,7 @@ function duchPrzygas(fpp){if(!ghost.visible)return;const d=Math.hypot(ghost.posi
 
 // HUD
 const el={czas:document.getElementById('czas'),delta:document.getElementById('delta'),kmh:document.getElementById('kmh'),kmhW:document.getElementById('kmhW'),notka:document.getElementById('notka'),pasek:document.querySelectorAll('#pasek i'),sw:document.getElementById('swiatla'),km:document.getElementById('komunikat')};
-document.querySelector('#ps').firstChild.textContent=TRASA.nazwa;document.querySelector('#ps small').textContent=TRASA.pora+' - '+(TRASA.km||Math.min(DLUGOSC/1000,TRASA.kmMax||99)).toFixed(2).replace('.',',')+' KM';
+document.querySelector('#ps').firstChild.textContent=TRASA.nazwa;document.querySelector('#ps small').textContent=TRASA.pora+(TRASA.trud?' · '+TRUD[TRASA.trud]:'')+' - '+(TRASA.km||Math.min(DLUGOSC/1000,TRASA.kmMax||99)).toFixed(2).replace('.',',')+' KM'+(WYSP?' · +'+Math.round(WYSP[WYSP.length-1][1]-WYSP[0][1])+' M':'');
 function zakret(t0,t1){const a=curve.getTangentAt(Math.min(t0,1)),b=curve.getTangentAt(Math.min(t1,1));return {lewy:(-a.x*b.z+a.z*b.x)>0,ang:Math.acos(Math.max(-1,Math.min(1,a.x*b.x+a.z*b.z)))};}
 function piktogram(z,size){const PR=TRASA.styl?[0.45,0.9]:[0.5,1.1];   /* progi kolorów: trasa zawodów (kąty z krzywizny drogi) – zielona < ~26°, żółta < ~52°, czerwona dalej */
   const kol=z.prosto?'#3cd65a':z.ang<PR[0]?'#9bd93c':z.ang<PR[1]?'#ffd21f':'#e8302a';   /* strzałka prosto – czysty zielony; łagodny zakręt – zielony w stronę żółtego */let sciezka=z.prosto?'M12.5 31.5 V12 H4 L16.5 2 L29 12 H20.5 V31.5 Z':z.ang<2.0?'M29 31.5 V11 H14 V4 L3 13.5 L14 23 V18 H21.5 V31.5 Z':'M29.5 31.5 V8.5 Q29.5 2 23 2 H10.5 Q4 2 4 8.5 V15 H2.5 L10 25 L17.5 15 H11.5 V9.5 H22 V31.5 Z';   /* strzałki na cały kwadracik */let odb=(!z.lewy&&!z.prosto)?' transform="translate(33,0) scale(-1,1)"':'';
@@ -1764,7 +1822,7 @@ addEventListener('resize',dopasuj);dopasuj();
 
 // ===================== SILNIK: OBROTY, SKRZYNIA, OBROTOMIERZ, DŹWIĘK =====================
 // 6 biegów, 7000 obr./min przy 160 km/h na szóstce; automatyczna zmiana biegów (biegu nie pokazujemy w HUD).
-const SIL={rpm:900,bieg:1,zmiana:0,gazPrzed:false,strzaly:[],plomien:0};
+const SIL={rpm:900,bieg:1,zmiana:0,zmMax:.16,kier:'gora',nr:0,gazPrzed:false,strzaly:[],plomien:0};
 const BIEG_VMAX=[45,70,93,115,138,160];      // km/h przy 7000 obr./min na kolejnych biegach
 function obrotyNaBiegu(kmh,b){return 7000*kmh/(BIEG_VMAX[b-1]*P.vmax/160);}   /* przełożenia rozciągnięte do prędkości maks. auta */
 function silnikKrok(dt){
@@ -1776,14 +1834,14 @@ function silnikKrok(dt){
     SIL.ln=(SIL.ln||0)*0.92+(Math.random()-0.5)*0.16;SIL.bieg=1;cel=gaz?4900*(1+0.012*SIL.ln):900;if(kmh>=1&&gaz)cel=Math.max(cel,obrotyNaBiegu(kmh,1));   // na starcie maks. 5000 obr./min (ogranicznik startowy)
   }else{
     let r=obrotyNaBiegu(kmh,SIL.bieg);
-    if(r>6900&&SIL.bieg<BIEG_VMAX.length){SIL.bieg++;SIL.zmiana=0.14;SIL.strzaly.push(0.02,0.09);}   // zmiana w górę + strzał z rury
-    else if(SIL.bieg>1&&obrotyNaBiegu(kmh,SIL.bieg-1)<(gaz?6000:4300)&&r<3300){SIL.bieg--;SIL.zmiana=0.1;}   // redukcja
+    if(r>6900&&SIL.bieg<BIEG_VMAX.length){SIL.bieg++;SIL.zmiana=SIL.zmMax=0.17;SIL.kier='gora';SIL.nr++;dzwiekBieg('gora');SIL.strzaly.push(0.02,0.09);}   // zmiana w górę + strzał z rury
+    else if(SIL.bieg>1&&obrotyNaBiegu(kmh,SIL.bieg-1)<(gaz?6000:4300)&&r<3300){SIL.bieg--;SIL.zmiana=SIL.zmMax=0.22;SIL.kier='dol';SIL.nr++;dzwiekBieg('dol');if(gaz)SIL.strzaly.push(0.05+Math.random()*0.1);}   // redukcja
     cel=Math.max(900,obrotyNaBiegu(kmh,SIL.bieg));
     if(gaz&&A.dryf)cel+=350;                                   // drift na gazie: koła się kręcą szybciej
     if(gaz&&cel>7200){SIL.ln=(SIL.ln||0)*0.92+(Math.random()-0.5)*0.16;cel=7080*(1+0.01*SIL.ln);}   // ogranicznik – wygładzone drżenie zamiast skoków co klatkę
   }
-  if(SIL.zmiana>0){SIL.zmiana-=dt;cel=Math.min(cel,SIL.rpm);}  // w czasie zmiany biegu obroty nie rosną
-  const tempo=cel>SIL.rpm?(gaz?7000:3000):3500;
+  let tm=0;if(SIL.zmiana>0){SIL.zmiana-=dt;if(SIL.kier==='dol'){tm=9000;}else cel=Math.min(cel,SIL.rpm);}   /* w górę: obroty nie rosną; w dół: międzygaz – obroty szybko dochodzą do nowego biegu */  // w czasie zmiany biegu obroty nie rosną
+  const tempo=tm||(cel>SIL.rpm?(gaz?7000:3000):3500);
   SIL.rpm+=Math.max(-tempo*dt,Math.min(tempo*dt,cel-SIL.rpm));
   // strzały z wydechu: puszczenie gazu powyżej 4000 obr./min; poniżej 4000 cisza
   if(SIL.gazPrzed&&!gaz&&SIL.rpm>4000){const ile=2+Math.floor(Math.random()*3);for(let k=0;k<ile;k++)SIL.strzaly.push(0.05+Math.random()*0.7);}
@@ -1797,20 +1855,48 @@ function silnikKrok(dt){
 }
 
 // ----- obrotomierz w stylu „Kropkowego licznika”, rysowany w małej rozdzielczości (piksele) -----
-const OBR={cv:document.getElementById('obrotomierz')};OBR.c=OBR.cv.getContext('2d');OBR.c.imageSmoothingEnabled=false;
-OBR.tlo=(()=>{const S=96,cv=document.createElement('canvas');cv.width=cv.height=S;const c=cv.getContext('2d');const cx=48,cy=50,R=44;
-  c.fillStyle='#111';c.beginPath();c.arc(cx,cy,R+2,0,7);c.fill();c.fillStyle='#2a2a2a';c.beginPath();c.arc(cx,cy,R,0,7);c.fill();
-  c.fillStyle='#f4f4f2';c.beginPath();c.arc(cx,cy,R-4,0,7);c.fill();
-  c.fillStyle='#262628';c.beginPath();c.moveTo(cx-30,cy+22);c.quadraticCurveTo(cx,cy+10,cx+30,cy+22);c.arc(cx,cy,R-4,Math.atan2(22,30),Math.PI-Math.atan2(22,30));c.closePath();c.fill();
-  const kat=v=>(203.471+(v/80)*(-24.049-203.471))*Math.PI/180;
-  c.strokeStyle='#d01818';c.lineWidth=4;c.beginPath();c.arc(cx,cy,R-7,-kat(70),-kat(80),false);c.stroke();
-  for(let v=0;v<=80;v+=5){const a=kat(v),d=v%10===0?6:3;c.strokeStyle='#111';c.lineWidth=v%10===0?2:1;c.beginPath();c.moveTo(cx+Math.cos(a)*(R-5),cy-Math.sin(a)*(R-5));c.lineTo(cx+Math.cos(a)*(R-5-d),cy-Math.sin(a)*(R-5-d));c.stroke();}
-  c.fillStyle='#111';c.font='bold 9px Arial';c.textAlign='center';c.textBaseline='middle';
-  for(let v=0;v<=80;v+=10){const a=kat(v);c.fillText(String(v),cx+Math.cos(a)*(R-17),cy-Math.sin(a)*(R-17));}
-  c.font='bold 6px Arial';c.fillText('rpm x100',cx,cy-13);return {cv,kat,cx,cy,R};})();
-function rysujObrotomierz(){const c=OBR.c,t=OBR.tlo;c.clearRect(0,0,96,96);c.drawImage(t.cv,0,0);
-  const a=t.kat(Math.min(82,SIL.rpm/100));c.strokeStyle='#e8241c';c.lineWidth=3;c.beginPath();c.moveTo(t.cx+Math.cos(a)*6,t.cy-Math.sin(a)*6);c.lineTo(t.cx+Math.cos(a)*(t.R-9),t.cy-Math.sin(a)*(t.R-9));c.stroke();
-  c.fillStyle='#151515';c.beginPath();c.arc(t.cx,t.cy,8,0,7);c.fill();c.fillStyle='#3a3a3a';c.beginPath();c.arc(t.cx-2,t.cy-2,3,0,7);c.fill();}
+const OBR={cv:document.getElementById('obrotomierz'),v:0,rpm:900,max:0};OBR.cv.width=OBR.cv.height=400;OBR.c=OBR.cv.getContext('2d');
+/* LICZNIK: kilka szablonów, kolor łuku/wskazówki i tła ustawiane w garażu (zapis w przeglądarce) */
+const LKAT0=Math.PI*.75,LSW=Math.PI*1.5;
+const LSZAB={
+  neon:{nazwa:'Neon',ak:'#7ee8ff',tlo:'#0a1426',wyp:'luk',ticks:1,rpm:1,bieg:1,cyfry:78},
+  sport:{nazwa:'Sport',ak:'#ffc933',tlo:'#12100c',wyp:'seg',ticks:0,rpm:1,bieg:1,cyfry:78},
+  klasyk:{nazwa:'Klasyk',ak:'#d62d20',tlo:'#f1ede2',wyp:'wsk',ticks:1,rpm:0,bieg:0,cyfry:40},
+  minimal:{nazwa:'Minimal',ak:'#7cff8a',tlo:'#05070b',wyp:'pierscien',ticks:0,rpm:0,bieg:1,cyfry:92},
+  retro:{nazwa:'Retro',ak:'#ff9f1c',tlo:'#1b120a',wyp:'wsk',ticks:1,rpm:1,bieg:1,cyfry:46}};
+let LIC=(()=>{try{const o=JSON.parse(localStorage.getItem('brt_licznik'));if(o&&LSZAB[o.szab]&&/^#[0-9a-f]{6}$/i.test(o.ak)&&/^#[0-9a-f]{6}$/i.test(o.tlo))return o;}catch(e){}return {szab:'neon',ak:LSZAB.neon.ak,tlo:LSZAB.neon.tlo};})();
+const lrgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),lhex=a=>'#'+a.map(x=>Math.round(Math.max(0,Math.min(255,x))).toString(16).padStart(2,'0')).join('');
+const lmix=(h,k,z)=>lhex(lrgb(h).map((x,i)=>x+(z[i]-x)*k)),llum=h=>{const [r,g,b]=lrgb(h);return (.299*r+.587*g+.114*b)/255;};
+/* st: v (km/h), rpm, max (skala), bieg (tekst) */
+function licznikRysuj(c,st,cfg){const T=LSZAB[cfg.szab]||LSZAB.neon,cx=200,cy=200,max=st.max,jasny=llum(cfg.tlo)>.55,tx=jasny?'#10151f':'#ffffff',tk=jasny?'rgba(20,30,50,.8)':'#e8f4ff',slab=jasny?'rgba(20,30,50,.12)':'rgba(255,255,255,.12)';
+  const u=Math.min(1,st.v/max),ak=LKAT0+u*LSW;c.clearRect(0,0,400,400);c.lineCap='round';
+  let g=c.createRadialGradient(cx,cy-30,20,cx,cy,196);g.addColorStop(0,lmix(cfg.tlo,.14,[255,255,255]));g.addColorStop(1,cfg.tlo);c.globalAlpha=.93;c.fillStyle=g;c.beginPath();c.arc(cx,cy,192,0,7);c.fill();c.globalAlpha=1;
+  c.strokeStyle=lmix(cfg.ak,.2,[128,128,128]);c.lineWidth=3;c.beginPath();c.arc(cx,cy,192,0,7);c.stroke();
+  const R=T.wyp==='pierscien'?172:158;
+  if(T.wyp!=='wsk'&&T.wyp!=='seg'){c.strokeStyle=slab;c.lineWidth=T.wyp==='pierscien'?8:16;c.beginPath();c.arc(cx,cy,R,LKAT0,LKAT0+LSW);c.stroke();}
+  if(T.ticks){const krok=max<=60?10:20,duze=max<=60?20:40;c.textAlign='center';c.textBaseline='middle';c.font='700 17px Rajdhani,sans-serif';
+    const r0=T.wyp==='wsk'?166:148,rd=T.wyp==='wsk'?150:136,rt=T.wyp==='wsk'?128:118;
+    for(let v=0;v<=max;v+=krok){const a=LKAT0+v/max*LSW,w=v%duze===0,cz=v>max*.85;c.strokeStyle=cz?'#ff4a3a':w?tk:slab.replace('.12','.45');c.lineWidth=w?3:1.5;c.lineCap='butt';
+      c.beginPath();c.moveTo(cx+Math.cos(a)*(w?rd:rd+6),cy+Math.sin(a)*(w?rd:rd+6));c.lineTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);c.stroke();
+      if(w){c.fillStyle=tk;c.fillText(v,cx+Math.cos(a)*rt,cy+Math.sin(a)*rt);}}c.lineCap='round';}
+  if(T.wyp==='luk'&&u>.002){const gr=c.createLinearGradient(40,330,360,70);gr.addColorStop(0,lmix(cfg.ak,.25,[255,255,255]));gr.addColorStop(1,cfg.ak);
+    c.save();c.shadowColor=cfg.ak;c.shadowBlur=14;c.strokeStyle=gr;c.lineWidth=16;c.beginPath();c.arc(cx,cy,R,LKAT0,ak);c.stroke();c.restore();}
+  if(T.wyp==='pierscien'&&u>.002){c.save();c.shadowColor=cfg.ak;c.shadowBlur=12;c.strokeStyle=cfg.ak;c.lineWidth=8;c.beginPath();c.arc(cx,cy,R,LKAT0,ak);c.stroke();c.restore();}
+  if(T.wyp==='seg'){const N=32;c.lineCap='butt';for(let i=0;i<N;i++){const a0=LKAT0+i/N*LSW+.012,a1=LKAT0+(i+1)/N*LSW-.012,wl=(i+.5)/N<u;c.strokeStyle=wl?(i/N>.85?'#ff4a3a':cfg.ak):slab;c.lineWidth=wl?24:18;c.beginPath();c.arc(cx,cy,R,a0,a1);c.stroke();}c.lineCap='round';}
+  if(T.wyp==='luk'||T.wyp==='wsk'){c.save();c.translate(cx,cy);c.rotate(ak);const kl=T.wyp==='wsk'?cfg.ak:'#ff5a3a';c.shadowColor=kl;c.shadowBlur=T.wyp==='wsk'?6:10;c.strokeStyle=kl;c.lineWidth=T.wyp==='wsk'?5:4;
+    c.beginPath();if(T.wyp==='wsk'){c.moveTo(-26,0);c.lineTo(146,0);}else{c.moveTo(96,0);c.lineTo(138,0);}c.stroke();c.restore();
+    if(T.wyp==='wsk'){c.fillStyle=lmix(cfg.tlo,.5,jasny?[0,0,0]:[255,255,255]);c.beginPath();c.arc(cx,cy,13,0,7);c.fill();c.fillStyle=cfg.ak;c.beginPath();c.arc(cx,cy,6,0,7);c.fill();}}
+  if(T.rpm){const ur=Math.min(1,st.rpm/7400),cz=st.rpm>6500,b0=LKAT0+.12,bs=LSW-.24,rr=T.wyp==='wsk'?96:84;c.lineWidth=7;c.strokeStyle=slab;c.beginPath();c.arc(cx,cy,rr,b0,b0+bs);c.stroke();
+    c.strokeStyle=cz?(Math.floor(performance.now()/90)%2?'#ff4a3a':'#ffc933'):ur>.8?'#ffc933':'#7cff8a';c.beginPath();c.arc(cx,cy,rr,b0,b0+bs*ur);c.stroke();}
+  c.textAlign='center';c.textBaseline='middle';c.fillStyle=tx;c.shadowColor=jasny?'transparent':lmix(cfg.ak,.2,[0,0,0]);c.shadowBlur=jasny?0:16;
+  const cy2=T.wyp==='wsk'?cy+58:cy-14;c.font=`900 ${T.cyfry}px Orbitron,Rajdhani,sans-serif`;c.fillText(Math.round(st.v),cx,cy2);c.shadowBlur=0;
+  c.fillStyle=jasny?'rgba(20,30,50,.7)':lmix(cfg.ak,.15,[255,255,255]);c.font='700 15px Rajdhani,sans-serif';c.fillText('KM/H',cx,T.wyp==='wsk'?cy+88:cy+44);
+  if(T.bieg){c.fillStyle=slab;c.strokeStyle=cfg.ak;c.lineWidth=2;c.beginPath();if(c.roundRect)c.roundRect(cx-26,cy+(T.wyp==='wsk'?100:62),52,T.wyp==='wsk'?34:40,10);else c.rect(cx-26,cy+62,52,40);c.fill();c.stroke();
+    c.fillStyle=tx;c.font='900 24px Orbitron,Rajdhani,sans-serif';c.fillText(st.bieg,cx,cy+(T.wyp==='wsk'?117:83));}}
+const OBR_ST={v:0,rpm:0,max:180,bieg:'N'};
+function rysujObrotomierz(){const kmh=Math.hypot(A.vx,A.vz)*3.6,vm=P.vmax,max=vm<60?60:vm<=165?180:240;
+  OBR.v+=(kmh-OBR.v)*.35;OBR.rpm+=(SIL.rpm-OBR.rpm)*.4;OBR_ST.v=OBR.v;OBR_ST.rpm=OBR.rpm;OBR_ST.max=max;OBR_ST.bieg=stan==='odliczanie'||OBR.v<1?'N':SIL.bieg;licznikRysuj(OBR.c,OBR_ST,LIC);}
+
 
 // ----- dźwięk (Web Audio) -----
 // Wszystkie dźwięki BitLine Rally są własne i liczone w kodzie (makieta/synteza.js) – gra nie używa żadnych nagrań.
@@ -1818,23 +1904,37 @@ const DZW={ok:false,wycisz:false,auto:null,sil:[],turbo:0,bieg:1,gazPrzed:false}
 function bufor(dane,sr){const b=DZW.ctx.createBuffer(1,dane.length,sr||DZW.ctx.sampleRate);b.getChannelData(0).set(dane);return b;}
 function petlaDzw(buf,cel){const src=DZW.ctx.createBufferSource();src.buffer=buf;src.loop=true;const g=DZW.ctx.createGain();g.gain.value=0;src.connect(g);g.connect(cel);src.start();return {src,g};}
 /* silnik zależy od auta: inne cylindry, rezonanse i turbo */
-function budujSilnik(){const ctx=DZW.ctx,sr=ctx.sampleRate,p=SYNT.profil(AUTO);DZW.sil.forEach(e=>{try{e.src.stop();}catch(x){}e.g.disconnect();});
-  DZW.sil=SYNT.OBROTY.map(rpm=>Object.assign(petlaDzw(bufor(SYNT.silnik(sr,p,rpm)),DZW.silWej),{rpm}));DZW.auto=AUTO;DZW.prof=p;}
+const I4=k=>['i4_idle','i4b_rev','i4hi_hi',k];
+const ZESTAWY={hatch:I4(1),szafir:['f4_idle','f4_rev','i4hi_hi',1],coupe:['i4_idle','i4b_rev','i4hi_hi',1.05],strzala:I4(1.02),klin:I4(1.07),byk:['i6_idle','i6t_rev','i4hi_hi',1],
+  ostrze:I4(.97),perla:I4(1.04),celika:I4(.94),fabula:I4(1.09),i20w:I4(1.01),reno5:I4(1.12),
+  pickup:['d6big_idle','d6big_rev',.45],buggy:['f4_idle','f4_rev','i4hi_hi',1],busik:['d4s_idle','d4s_rev',.5],traktor:['d6big_idle','d6big_rev',.4]};
+/* silnik = prawdziwe nagrania (idle, średnie, wysokie obroty) przenikane i przestrajane do obrotów gry */
+function budujSilnik(){DZW.auto=AUTO;DZW.prof=DZW.prof||{turbo:0};const z=ZESTAWY[AUTO]||ZESTAWY.hatch,skala=z[z.length-1],nazwy=z.slice(0,-1),auto=AUTO;
+  DZW.nagP.then(()=>{if(DZW.auto!==auto)return;DZW.sil.forEach(e=>{try{e.src.stop();}catch(x){}e.g.disconnect();});
+    DZW.sil=nazwy.map(n=>{const c=NAGRANIA[n],src=DZW.ctx.createBufferSource();src.buffer=DZW.nag[n];src.loop=true;src.loopStart=c.od;src.loopEnd=c.od+c.dl;
+      const g=DZW.ctx.createGain();g.gain.value=0;src.connect(g);g.connect(DZW.silWej);src.start(0,c.od);return {src,g,rpm:c.rpm/skala};}).sort((a,b)=>a.rpm-b.rpm);DZW.prof={turbo:/^(hatch|szafir|strzala|klin|byk|ostrze|perla|celika|fabula|i20w|reno5|buggy)$/.test(auto)?1:0};});}
+function graj(n,glos,tempo){if(!DZW.ok||!DZW.nag||!DZW.nag[n])return;const s=DZW.ctx.createBufferSource();s.buffer=DZW.nag[n];s.playbackRate.value=tempo||1;const g=DZW.ctx.createGain();g.gain.value=glos;s.connect(g);g.connect(DZW.master);s.start();}
+const los=a=>a[Math.floor(Math.random()*a.length)];
 function dzwiekStart(){if(DZW.ok){DZW.ctx.resume();return;}try{
   const ctx=new (window.AudioContext||window.webkitAudioContext)();DZW.ctx=ctx;const sr=ctx.sampleRate;
   const komp=ctx.createDynamicsCompressor();komp.threshold.value=-12;komp.ratio.value=4;komp.connect(ctx.destination);
   const master=ctx.createGain();master.gain.value=0.7;master.connect(komp);DZW.master=master;const an=ctx.createAnalyser();an.fftSize=1024;master.connect(an);DZW.an=an;   /* miernik do testów */
   const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=8000;const gs=ctx.createGain();gs.gain.value=0;lp.connect(gs);gs.connect(master);DZW.silWej=lp;DZW.silLp=lp;DZW.silG=gs;
   const d=new Float32Array(sr*2);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;DZW.szum=bufor(d);
-  DZW.pisk=petlaDzw(bufor(SYNT.pisk(sr)),master);DZW.chrzest=petlaDzw(bufor(SYNT.snieg(sr)),master);DZW.wiatr=petlaDzw(bufor(SYNT.wiatr(sr)),master);
+  DZW.nag={};DZW.nagP=Promise.all(Object.keys(NAGRANIA).map(n=>{const b=atob(NAGRANIA[n].b),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);
+    return new Promise(ok=>ctx.decodeAudioData(u.buffer,x=>{DZW.nag[n]=x;ok();},()=>ok()));})).then(()=>{if(DZW.nag.pisk){const c=NAGRANIA.pisk,src=ctx.createBufferSource();src.buffer=DZW.nag.pisk;src.loop=true;src.loopStart=c.od;src.loopEnd=c.od+c.dl;const g=ctx.createGain();g.gain.value=0;src.connect(g);g.connect(master);src.start(0,c.od);DZW.pisk={src,g};}});
+  DZW.pisk={src:{playbackRate:{setTargetAtTime(){}}},g:{gain:{setTargetAtTime(){}}}};DZW.chrzest=petlaDzw(bufor(SYNT.snieg(sr)),master);DZW.wiatr=petlaDzw(bufor(SYNT.wiatr(sr)),master);
   /* gwizd turbosprężarki */
   const o=ctx.createOscillator(),og=ctx.createGain();o.type='sine';o.frequency.value=2000;og.gain.value=0;o.connect(og);og.connect(master);o.start();DZW.gwizd={o,g:og};
-  DZW.ok=true;budujSilnik();}catch(e){DZW.ok=false;console.error(e);}}
+  DZW.ok=true;DZW.sil=[];budujSilnik();}catch(e){DZW.ok=false;console.error(e);}}
 /* pojedynczy szum przez filtr i pojedynczy ton – klocki do efektów */
 function trzask(t,typ,f0,f1,glos,dl,q){const ctx=DZW.ctx,s=ctx.createBufferSource();s.buffer=DZW.szum;const fl=ctx.createBiquadFilter();fl.type=typ;fl.Q.value=q||1;fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(f1,t+dl);
   const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(glos,t+0.004);g.gain.exponentialRampToValueAtTime(0.0001,t+dl);s.connect(fl);fl.connect(g);g.connect(DZW.master);s.start(t,Math.random()*1.4,dl+0.02);}
 function nuta(t,typ,f0,f1,glos,dl,atak){const ctx=DZW.ctx,o=ctx.createOscillator(),g=ctx.createGain();o.type=typ;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dl);
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(glos,t+(atak||0.005));g.gain.exponentialRampToValueAtTime(0.0001,t+dl);o.connect(g);g.connect(DZW.master);o.start(t);o.stop(t+dl+0.02);}
+/* stuknięcie lewarka w kulisie (syntezowane): w górę krótkie i suche, w dół głębsze */
+function dzwiekBieg(k){if(!DZW.ok||DZW.wycisz||stan==='menu')return;const ctx=DZW.ctx,t=ctx.currentTime+(k==='gora'?.07:.1),o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(k==='gora'?170:120,t);o.frequency.exponentialRampToValueAtTime(48,t+.09);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g);g.connect(DZW.master);o.start(t);o.stop(t+.15);
+  const n=ctx.createBufferSource(),len=Math.floor(ctx.sampleRate*.05),b=ctx.createBuffer(1,len,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);n.buffer=b;f.type='bandpass';f.frequency.value=k==='gora'?2600:1700;f.Q.value=1.2;const g2=ctx.createGain();g2.gain.value=.16;n.connect(f);f.connect(g2);g2.connect(DZW.master);n.start(t);}
 function dzwiekAktualizuj(gaz){if(!DZW.ok)return;const ctx=DZW.ctx,t=ctx.currentTime,cisza=DZW.wycisz||stan==='menu';
   if(ctx.state!=='running')ctx.resume();
   if(DZW.auto!==AUTO&&stan!=='menu')budujSilnik();
@@ -1843,10 +1943,10 @@ function dzwiekAktualizuj(gaz){if(!DZW.ok)return;const ctx=DZW.ctx,t=ctx.current
   let j=S.findIndex(e=>e.rpm>=rpm),ia,ib,u=0;if(j<0)ia=ib=S.length-1;else if(j===0)ia=ib=0;else{ia=j-1;ib=j;u=Math.log(rpm/S[ia].rpm)/Math.log(S[ib].rpm/S[ia].rpm);}
   S.forEach((e,k)=>{const w=ia===ib?(k===ia?1:0):k===ia?Math.cos(u*Math.PI/2):k===ib?Math.sin(u*Math.PI/2):0;e.g.gain.setTargetAtTime(w,t,.025);e.src.playbackRate.setTargetAtTime(Math.max(.6,Math.min(1.7,rpm/e.rpm)),t,.025);});
   DZW.silLp.frequency.setTargetAtTime(gaz?3200+rpm*1.1:700+rpm*.25,t,.07);
-  DZW.silG.gain.setTargetAtTime(cisza?0:(gaz?.62:.34)*(.45+.55*Math.min(1,rpm/7000)),t,.06);
+  DZW.silG.gain.setTargetAtTime(cisza?0:1.5*(gaz?.62:.34)*(.45+.55*Math.min(1,rpm/7000)),t,.06);
   /* turbo: ciśnienie rośnie pod gazem, przy puszczeniu gazu albo zmianie biegu upust „pssz” */
   if(p.turbo){const cel=gaz&&rpm>3000&&SIL.zmiana<=0?Math.min(1,(rpm-3000)/2500):0;
-    if(!cisza&&DZW.turbo>.55&&((DZW.gazPrzed&&!gaz)||SIL.bieg>DZW.bieg)){trzask(t,'highpass',5200,1400,.32*DZW.turbo,.34);DZW.turbo=.1;}
+    if(!cisza&&DZW.turbo>.55&&((DZW.gazPrzed&&!gaz)||SIL.bieg>DZW.bieg)){graj(los(['bov1','bov2']),.7*DZW.turbo,.9+Math.random()*.2);DZW.turbo=.1;}
     DZW.turbo+=(cel-DZW.turbo)*(cel>DZW.turbo?.07:.2);}else DZW.turbo=0;
   DZW.gwizd.o.frequency.setTargetAtTime(1500+DZW.turbo*3600,t,.08);DZW.gwizd.g.gain.setTargetAtTime(cisza?0:DZW.turbo*DZW.turbo*.035,t,.08);
   if(!cisza&&SIL.bieg!==DZW.bieg){trzask(t,'bandpass',1900,900,.22,.05,4);nuta(t+.012,'square',150,70,.12,.06);}   /* szczęk skrzyni */
@@ -1854,12 +1954,11 @@ function dzwiekAktualizuj(gaz){if(!DZW.ok)return;const ctx=DZW.ctx,t=ctx.current
   /* opony, śnieg i wiatr */
   const v=Math.hypot(A.vx,A.vz),s=samples[A.idx],off=Math.abs((A.x-s.p.x)*SIM.NX[A.idx]+(A.z-s.p.z)*SIM.NZ[A.idx]),pol=wDrogi(A.idx)/2;
   let pk=0;if(v>6&&off<pol+.5&&!A.wPowietrzu){pk=Math.max(0,Math.min(1,(Math.abs(A.poslizg||0)-.12)/.35));if(A.we&&A.we.reczny)pk=Math.max(pk,.7);if(A.we&&A.we.ham&&v>15)pk=Math.max(pk,.35);}
-  DZW.pisk.g.gain.setTargetAtTime(cisza?0:Math.pow(pk,1.2)*.5,t,.05);DZW.pisk.src.playbackRate.setTargetAtTime(.9+pk*.14+Math.min(v,40)*.003,t,.1);
+  DZW.pisk.g.gain.setTargetAtTime(cisza?0:Math.pow(pk,1.2)*.7,t,.05);DZW.pisk.src.playbackRate.setTargetAtTime(.9+pk*.14+Math.min(v,40)*.003,t,.1);
   const sn=A.wPowietrzu?0:Math.min(1,v/22)*(off>pol+.8?.75:.07+Math.min(.3,Math.abs(A.poslizg||0)));
   DZW.chrzest.g.gain.setTargetAtTime(cisza?0:sn,t,.06);DZW.chrzest.src.playbackRate.setTargetAtTime(.7+Math.min(v,45)/60,t,.1);
   DZW.wiatr.g.gain.setTargetAtTime(cisza?0:Math.min(1,v/45)**2*(A.wPowietrzu?.55:.3),t,.12);DZW.wiatr.src.playbackRate.setTargetAtTime(.8+Math.min(v,45)/90,t,.15);}
-function dzwiekStrzal(){if(!DZW.ok||DZW.wycisz)return;const t0=DZW.ctx.currentTime,ile=1+Math.floor(Math.random()*3);   /* trzaski z wydechu */
-  for(let k=0;k<ile;k++){const t=t0+k*(.03+Math.random()*.06),m=k?.5+Math.random()*.4:1;trzask(t,'bandpass',800+Math.random()*900,300,1.5*m,.05+Math.random()*.04,1.4);nuta(t,'sine',120,45,.7*m,.08);}}
+function dzwiekStrzal(){if(!DZW.ok||DZW.wycisz)return;graj(los(['bf1','bf2','bf3','bf4']),.55+Math.random()*.3,.9+Math.random()*.25);}
 setInterval(()=>{if(DZW.ok)dzwiekAktualizuj(SIL.gazPrzed);},40);   /* dźwięk niezależny od klatek obrazu (nie przerywa się przy spadkach płynności) */
 addEventListener('keydown',e=>{if(e.code==='KeyM'){DZW.wycisz=!DZW.wycisz;pokazKomunikat(DZW.wycisz?'DŹWIĘK WYŁĄCZONY':'DŹWIĘK WŁĄCZONY');}});
 ['keydown','touchstart','touchend','mousedown','click'].forEach(ev=>addEventListener(ev,()=>{dzwiekStart();},{passive:true,capture:true}));   /* przeglądarki pozwalają grać dopiero po pierwszym kliknięciu / dotknięciu / klawiszu; capture – działa też przy pisaniu nicku i klucza w oknie logowania */
@@ -1930,10 +2029,8 @@ function plomienRysuj(){PLOMIEN.visible=SIL.plomien>0;if(!PLOMIEN.visible)return
   PLOMIEN.position.set(A.x-fx*2.15-rx*0.45,A.y+0.35,A.z-fz*2.15-rz*0.45);   /* rura wydechowa z lewej strony tyłu */PLOMIEN.scale.setScalar(0.8+Math.random()*0.7);PLOMIEN.material.color.setHex(Math.random()<.5?0xffa21c:0xfff070);}
 // dźwięk uderzenia o bandę, opony szykany albo bariery mostka (głośność wg siły uderzenia, przerwa min. 0,25 s)
 let ostUderzenie=0;
-function dzwiekUderzenie(sila){if(!DZW.ok||DZW.wycisz||sila<1.2)return;const t=DZW.ctx.currentTime;if(t-ostUderzenie<0.25)return;ostUderzenie=t;const g0=Math.min(1,sila/14);
-  trzask(t,'lowpass',1600+g0*2000,180,.4+g0,.22+g0*.2);nuta(t,'sine',110+g0*40,36,.5+g0*.6,.26);
-  [311,467,733,1187].forEach((f,i)=>nuta(t+.004*i,'square',f*(.92+Math.random()*.16),f*.8,.03+g0*.07,.09+g0*.2));   /* brzęk blachy */
-  if(g0>.45)trzask(t+.03,'highpass',5000,8000,.25*g0,.3);}
+function dzwiekUderzenie(sila){if(!DZW.ok||DZW.wycisz||sila<1.2)return;const t=DZW.ctx.currentTime;if(t-ostUderzenie<0.25)return;ostUderzenie=t;const g0=Math.min(1,sila/14),k=Math.floor(Math.random()*5);
+  graj(g0>.35?'metal'+k:'stuk'+k,.35+g0*.75,.9+Math.random()*.2);if(g0>.6)graj('ladowanie'+k,.6*g0,.8);}
 // pętla: fizyka w stałym kroku 60 Hz, rysowanie co klatkę ekranu (max 60 kl./s)
 let ostT=performance.now(),akum=0,klatka=0,ostRys=0;const POP={x:0,z:0,y:0,h:0};
 // procedura startu (wywoływana co klatkę): czeka na ręczny → 5 czerwonych co 1 s → zielone po 6 s
@@ -1999,5 +2096,6 @@ document.fonts.ready.then(()=>{nowyPrzejazd();stan='menu';kamera(1);zamrozStatyc
   else if(QS.get('kadr')){window.testKadr(+QS.get('kadr'));{const qi=QS.get('i');if(qi){const ii=qi==='most'?IB:qi==='szyk'?CH_I:qi==='meta'?META_I:qi==='start'?START_I:+qi;const sm=samples[ii];A.x=sm.p.x;A.z=sm.p.z;A.idx=ii;A.vx=A.vz=0;A.h=Math.atan2(-sm.d.x,-sm.d.z);car.position.set(A.x,A.y,A.z);car.rotation.set(0,A.h,0);for(let k=0;k<400;k++)kamera(1/60);renderer.render(scene,camera);}}const z=+(QS.get('zoom')||0);if(z){const d=new THREE.Vector3();camera.getWorldDirection(d);const cel=car.position.clone().add(new THREE.Vector3(+(QS.get('dx')||0),0,+(QS.get('dz')||0)));const t=cel.clone().sub(camera.position).dot(d);camera.position.copy(cel).addScaledVector(d,-t);camera.zoom=z;camera.updateProjectionMatrix();}dopasuj();renderer.render(scene,camera);}});
 </script>
 <script src="makieta/menu.js"></script>
+<script src="makieta/wysokosc.js"></script>
 </body>
 </html>
