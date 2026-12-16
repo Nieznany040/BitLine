@@ -338,7 +338,13 @@ body.obrocony #obroc{display:none!important}   /* obraz już obrócony – plans
   <div class="lw">KOLOR TŁA<input type="color" id="lTlo"></div><div class="lsw" id="lSwTlo"></div>
   <div class="lprz"><button id="lReset">PRZYWRÓĆ SZABLON</button><button id="licOk" class="lok">GOTOWE</button></div></div></div>
 <section class="ekr" data-e="garaz"><div class="tlo"></div>
-    <div class="tytul">GARAŻ<small>Wybierz auto na odcinek</small></div>
+    <div class="lRam"></div>
+    <div class="lNag"><i class="lGlob">◍</i><b>LOBBY</b><span class="lBeta">TRYB SOLO · OFFLINE</span></div>
+    <button class="lBack" data-do="glowne">‹ &nbsp;WRÓĆ</button>
+    <div class="lKarta"><div class="lGracz"><span class="lAv">▲</span><b id="gNick2">—</b><span class="lOk">✔</span></div>
+      <div class="lPodgl"><div class="lAutoNazwa" id="gAuto2"></div><div class="lStat" id="gStat"></div>
+      <button class="lStrz" id="lPrev" aria-label="Poprzednie auto">‹</button><button class="lStrz" id="lNext" aria-label="Następne auto">›</button>
+      <button class="lGot" data-do="glowne">GOTOWY ↵</button></div></div>
     <div class="auta">
     <div class="auto" data-auto="hatch"><b>Peugeon 206 WRC</b><span>2.0 turbo R4<br>300 KM · 450 Nm<br>napęd 4×4 · 1230 kg · 6 biegów</span></div>
     <div class="auto" data-auto="coupe"><b>Alpino Berlinetta 1600</b><span>1.6 wolnossący R4<br>160 KM · 170 Nm<br>napęd tył · 880 kg · 6 biegów</span></div>
@@ -357,8 +363,9 @@ body.obrocony #obroc{display:none!important}   /* obraz już obrócony – plans
     <div class="auto" data-auto="i20w"><b>Hyunday i21 WRC</b><span>1.6 turbo R4<br>380 KM · 450 Nm<br>napęd 4×4 · 1190 kg · 6 biegów</span></div>
     <div class="auto" data-auto="reno5"><b>Renolt 5 Turbo Maxi</b><span>1.5 turbo R4 (środek)<br>350 KM · 480 Nm<br>napęd tył · 960 kg · 6 biegów</span></div>
   </div>
+    <div class="lUst" id="lUst"></div>
     <div class="dane" id="gPanel"></div>
-    <button class="wroc" data-do="glowne">◀ MENU</button><button class="wroc" id="licznikBtn" style="left:290px">LICZNIK</button><button class="jedz">JEDŹ ▶</button>
+    <button class="wroc" id="licznikBtn" style="left:80px">LICZNIK</button><button class="jedz">START WYŚCIGU ▶</button>
   </section>
   <section class="ekr" data-e="trasy"><div class="tlo" style="width:1200px"></div>
     <div class="tytul">TRASY<small>Trzynaście tras · PS9–PS12 to najtrudniejsze odcinki · specjalna: Magura Małastowska (GSMP)</small></div>
@@ -2014,7 +2021,10 @@ function konfetti(){const ek=document.getElementById('ekran');if(!ek||ek.querySe
 // ===================== MUZYKA MENU =====================
 // własny utwór „Śnieżna pętla” (16 taktów, 124 BPM) liczony w kodzie przy starcie; gra w menu, cichnie na odcinku.
 const MUZ={stan:'',src:null,g:null,cel:-1,GLOS:0.8};
-function muzykaWczytaj(){MUZ.stan='laduje';setTimeout(()=>{try{const ctx=DZW.ctx,buf=bufor(SYNT.muzyka(32000),32000);
+function muzykaStart(buf){const ctx=DZW.ctx,src=ctx.createBufferSource();src.buffer=buf;src.loop=true;const g=ctx.createGain();g.gain.value=0;src.connect(g);g.connect(DZW.master);src.start();MUZ.src=src;MUZ.g=g;MUZ.cel=-1;MUZ.stan='gra';}
+function muzykaWczytaj(){MUZ.stan='laduje';
+  fetch('makieta/muzyka/lobby.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(ab=>DZW.ctx.decodeAudioData(ab)).then(muzykaStart).catch(()=>muzykaSynt());}
+function muzykaSynt(){MUZ.stan='laduje';setTimeout(()=>{try{const ctx=DZW.ctx,buf=bufor(SYNT.muzyka(32000),32000);
     const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;const g=ctx.createGain();g.gain.value=0;src.connect(g);g.connect(DZW.master);src.start();MUZ.src=src;MUZ.g=g;MUZ.cel=-1;MUZ.stan='gra';}
   catch(e){MUZ.stan='blad';console.error(e);}},60);}
 function muzykaKrok(){if(!DZW.ok)return;if(!MUZ.stan){muzykaWczytaj();return;}if(!MUZ.g)return;

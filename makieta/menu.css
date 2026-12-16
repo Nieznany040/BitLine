@@ -162,3 +162,48 @@
 
 #menu .auto b{font-size:16px!important;line-height:1.1;white-space:nowrap}
 #menu .auto em{font-size:12px!important;margin-top:2px}
+
+/* ===== garaż jako lobby ===== */
+#menu [data-e=garaz] .tlo{width:100%;background:rgba(3,8,18,.38)}
+#menu .lRam{position:absolute;left:44px;right:44px;top:26px;bottom:26px;border:2px solid #2c4a73;border-radius:26px;background:rgba(6,14,28,.84);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#menu .lNag{position:absolute;left:78px;top:46px;display:flex;align-items:center;gap:16px}
+#menu .lGlob{font-style:normal;font-size:44px;color:var(--lod);line-height:1}
+#menu .lNag b{font-size:44px;font-style:italic;letter-spacing:1px}
+#menu .lBeta{padding:7px 18px;background:#c4261f;border:2px solid #ff6a5e;border-radius:8px;font-size:15px;font-weight:700;letter-spacing:1.5px;margin-left:10px}
+#menu .lBack{position:absolute;right:78px;top:48px;height:52px;padding:0 30px;background:#8e1616;border:2px solid #d84a4a;border-radius:10px;font-size:20px;font-weight:700;font-style:italic}
+#menu .lBack:hover,#menu .lBack:focus-visible{background:#d84a4a}
+#menu .lKarta{position:absolute;left:78px;top:122px;width:720px;height:212px;background:#2e86e8;border:2px solid #7ec0ff;border-radius:14px;overflow:hidden}
+#menu .lGracz{display:flex;align-items:center;gap:14px;height:50px;padding:0 14px;background:rgba(0,0,0,.18)}
+#menu .lAv{width:34px;height:34px;display:grid;place-items:center;background:#0d2a52;border-radius:6px;font-size:18px;color:var(--lod)}
+#menu .lGracz b{font-size:26px;font-style:italic;flex:1}
+#menu .lOk{width:34px;height:34px;display:grid;place-items:center;background:#d02a2a;border-radius:50%;font-size:18px}
+#menu .lPodgl{position:absolute;left:0;right:0;top:50px;bottom:0}
+#menu .lAutoNazwa{position:absolute;left:16px;top:10px;font-size:22px;font-weight:700;font-style:italic;width:300px;line-height:1.1}
+#menu .lStat{position:absolute;left:16px;top:52px;width:240px;padding:10px 12px;background:rgba(6,16,36,.62);border-radius:8px}
+#menu .lStat div{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px;color:#cfe6ff}
+#menu .lStat span{width:104px}
+#menu .lStat i{flex:1;height:8px;background:#0d2a52;border-radius:4px;overflow:hidden}
+#menu .lStat u{display:block;height:100%;background:#ffc22e}
+#menu .lStrz{position:absolute;top:60px;width:38px;height:44px;background:rgba(6,16,36,.7);border-radius:6px;font-size:30px;line-height:1;text-align:center}
+#menu .lStrz:hover,#menu .lStrz:focus-visible{background:var(--lod);color:var(--noc)}
+#lPrev{left:272px}#lNext{right:14px}
+#menu .lGot{position:absolute;right:16px;bottom:10px;height:36px;padding:0 18px;background:rgba(6,16,36,.7);border-radius:8px;font-size:17px;font-weight:700;font-style:italic}
+#menu .lGot:hover,#menu .lGot:focus-visible{background:#fff;color:var(--noc)}
+#menu .auta{left:78px;top:352px;grid-template-columns:repeat(3,236px);gap:8px}
+#menu .auto{height:54px}
+#menu .auto b{font-size:15px!important}
+#menu .lUst{position:absolute;left:840px;top:122px;width:670px;display:flex;flex-direction:column;gap:8px}
+#menu .lW{display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 20px;background:rgba(18,34,60,.95);border:1px solid #2c4a73;border-radius:6px;font-size:17px;color:var(--mgla)}
+#menu .lW b{color:#fff;font-size:18px;font-weight:600}
+#menu .lW[data-do]{cursor:pointer;border-color:var(--lod)}#menu .lW[data-do]:hover{background:rgba(30,70,110,.95)}
+#menu .dane{left:840px;right:auto;top:340px;width:630px;padding:18px 22px;border-radius:10px;border-top:3px solid var(--lod);background:rgba(18,34,60,.95)}
+#menu .dane h4{font-size:26px}#menu .dane .silnik{font-size:16px;margin-bottom:10px}
+#menu .dane .opisAuta{font-size:14px;margin-bottom:10px}
+#menu .dane .pas{margin-bottom:8px}
+#menu [data-e=garaz] .jedz{right:78px;bottom:50px;height:64px;font-size:26px;padding:0 44px;background:#30c060;color:#04170b}
+#menu [data-e=garaz] .wroc{left:78px;bottom:50px;height:52px}
+
+#menu .lRam{background:rgba(6,14,28,.5)}
+#menu .lKarta{background:linear-gradient(90deg,#2e86e8 0,#2e86e8 300px,rgba(46,134,232,.0) 470px);}
+#menu .lGracz{background:rgba(0,40,100,.55)}
+#menu .dane{top:358px}

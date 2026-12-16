@@ -68,7 +68,17 @@ $('uZmienNick').onclick=()=>otworzNick(false,false);
 setInterval(()=>{zastosuj();const n=GRACZ.nick||'—';$('gNick').textContent=n;$('uNick').textContent=n;$('wPowit').textContent=GRACZ.nick?'Witaj ponownie, '+GRACZ.nick:'Witaj, kierowco';},250);
 
 /* ---------- przełączanie ekranów ---------- */
-function odswiez(){$('gAuto').textContent=AUTA_NAZWY[AUTO];$('gTrasa').textContent=TRASA.pora+' · '+TRASA.nazwa+(TRASA.trud?' · '+TRUD[TRASA.trud]:'');panel();listaTras();ustOdswiez();}
+const LISTA_AUT=()=>[...document.querySelectorAll('#menu .auto')].map(e=>e.dataset.auto);
+function zmienAuto(d){const L=LISTA_AUT(),i=(L.indexOf(AUTO)+d+L.length)%L.length;AUTO=L[i];
+  document.querySelectorAll('.auto').forEach(e=>e.classList.toggle('wyb',e.dataset.auto===AUTO));zapisz('brt_auto',AUTO);zbudujAuto();odswiez();}
+$('lPrev').onclick=()=>zmienAuto(-1);$('lNext').onclick=()=>zmienAuto(1);
+function lobbyOdswiez(){const p=KRT_PARAMETRY(AUTO),pr=(v,a,c)=>Math.max(.06,Math.min(1,(v-a)/(c-a))),w=(n,x)=>`<div><span>${n}</span><i><u style="width:${Math.round(x*100)}%"></u></i></div>`;
+  $('gAuto2').textContent=AUTA_NAZWY[AUTO];$('gNick2').textContent=GRACZ.nick||'—';
+  $('gStat').innerHTML=w('Prędkość',pr(p.vmax,0,210))+w('Przyspieszenie',pr(p.przysp,0,9))+w('Prowadzenie',pr(p.skret,1.4,2.95))+w('Przyczepność',pr(p.przyczep,4.5,10));
+  const b=najlepszy(),r=(k,v,c)=>`<div class="lW"${c?` data-do="${c}"`:''}><span>${k}</span><b>${v}</b></div>`;
+  $('lUst').innerHTML=r('Tryb','Odcinek rajdowy')+r('Trasa',TRASA.pora+' · '+TRASA.nazwa+' ›','trasy')+r('Trudność',TRASA.trud?TRUD[TRASA.trud]:'—')+r('Twój rekord',b?fmt(b):'brak');
+  $('lUst').querySelectorAll('[data-do]').forEach(x=>x.onclick=()=>pokaz(x.dataset.do));}
+function odswiez(){lobbyOdswiez();$('gAuto').textContent=AUTA_NAZWY[AUTO];$('gTrasa').textContent=TRASA.pora+' · '+TRASA.nazwa+(TRASA.trud?' · '+TRUD[TRASA.trud]:'');panel();listaTras();ustOdswiez();}
 function pokaz(e){const skad=EKRAN;EKRAN=e;menu.querySelectorAll('.ekr').forEach(s=>s.classList.toggle('on',s.dataset.e===e));odswiez();
   const f=e==='garaz'?menu.querySelector('.auto.wyb'):e==='trasy'?menu.querySelector('.trasa.wyb'):e==='ustawienia'?menu.querySelector('.wroc[data-u]'):skad!=='glowne'?menu.querySelector(`[data-do="${skad}"]`):$('startBtn');
   if(nickOtwarte())NICK.pole.focus();else if(f)f.focus({preventScroll:true});}
@@ -100,7 +110,7 @@ addEventListener('keydown',e=>{
 },true);
 
 /* ---------- kamera pokazowa: obrót wokół auta ---------- */
-const UJ={witaj:{r:9,h:2.1,ox:0,oy:-95,fov:40},glowne:{r:9.2,h:2.9,ox:-380,oy:-20,fov:40},garaz:{r:9,h:2.7,ox:-55,oy:-20,fov:40},trasy:{r:11,h:4,ox:-520,oy:0,fov:42},ustawienia:{r:11,h:3.5,ox:-500,oy:-200,fov:42}};
+const UJ={witaj:{r:9,h:2.1,ox:0,oy:-95,fov:40},glowne:{r:9.2,h:2.9,ox:-380,oy:-20,fov:40},garaz:{r:12,h:2.7,ox:330,oy:240,fov:40},trasy:{r:11,h:4,ox:-520,oy:0,fov:42},ustawienia:{r:11,h:3.5,ox:-500,oy:-200,fov:42}};
 const u={...UJ.witaj};let kat=2.5;
 const kameraOrg=kamera;
 kamera=function(dt){kameraOrg(dt);const wm=stan==='menu';$('ekran').classList.toggle('wmenu',wm);if(!wm)return;
