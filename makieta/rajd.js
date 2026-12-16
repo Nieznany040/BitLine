@@ -1,6 +1,10 @@
 // Samochody rajdowe BitLine Rally (własne projekty, nazwy wymyślone): bazują na generatorze lpAuto z sport.js,
 // dodają rajdowe wyposażenie: numery startowe, lampy dalekosiężne na pałąku, wlot na dachu, wloty na masce, błotniki, duże skrzydła.
-function rajdAuto(o){const g=lpAuto(o),prof=o.prof,os=o.os,R=o.R,W=Math.max(...prof.map(s=>s[1]));
+window.LAKIER=(()=>{let D={};try{D=JSON.parse(localStorage.getItem('brt_lakier')||'{}')||{};}catch(e){}
+  const zap=()=>{try{localStorage.setItem('brt_lakier',JSON.stringify(D));}catch(e){}};
+  return {pobierz:id=>D[id]||{},ustaw(id,p){D[id]=Object.assign({},D[id],p);zap();},reset(id){delete D[id];zap();}};})();
+function rajdAuto(o,id){const L=id?LAKIER.pobierz(id):{};if(L.k||(L.wz&&L.wz!=='fab')){o=Object.assign({},o);if(L.k)o.kol=L.k;if(L.wz&&L.wz!=='fab'){o.pasy=null;o.dach=null;o.wz=L.wz;o.kol2=L.k2||'#f2f2f0';}}
+  const g=lpAuto(o),prof=o.prof,os=o.os,R=o.R,W=Math.max(...prof.map(s=>s[1]));
   const wart=z=>{let i=0;while(i<prof.length-2&&prof[i+1][0]<z)i++;const a=prof[i],b=prof[i+1],t=Math.max(0,Math.min(1,(z-a[0])/(b[0]-a[0])));return a.map((v,j)=>v+(b[j]-v)*t);};
   const przod=prof[0][0],tyl=prof[prof.length-1][0];
   const el=(w,h,l,x,y,z,k,rx)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),new THREE.MeshPhongMaterial({color:k,flatShading:true,shininess:40}));m.position.set(x,y,z);if(rx)m.rotation.x=rx;m.castShadow=true;g.add(m);return m;};
@@ -46,4 +50,4 @@ const RAJD={
  reno5:{nazwa:'Renolt 5 Turbo Maxi',o:{kol:'#f0c020',dach:'#f0c020',pasy:'#15171c',nr:'12',nrTlo:'#15171c',nrKol:'#f0c020',dachWlot:false,okragle:true,wlot:true,skrzydlo:[.5,'#15171c'],os:[-1.12,1.15],R:.37,
    prof:[[-1.8,.7,.48,.52],[-1.4,.86,.66,.74],[-.5,.9,.8,.88],[.5,.98,.88,.96],[1.3,1.04,.94,1.02],[1.8,1,.9,.98]],kab:[[-.5,.9,.58,.8],[.1,1.34,.52,.78],[.9,1.32,.52,.8],[1.4,1,.58,.84]]}}
 };
-for(const id in RAJD)AUTA[id]=()=>rajdAuto(RAJD[id].o);
+for(const id in RAJD)AUTA[id]=()=>rajdAuto(RAJD[id].o,id);

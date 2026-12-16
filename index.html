@@ -342,7 +342,7 @@ body.obrocony #obroc{display:none!important}   /* obraz już obrócony – plans
     <div class="lNag"><i class="lGlob">◍</i><b>LOBBY</b><span class="lBeta">TRYB SOLO · OFFLINE</span></div>
     <button class="lBack" data-do="glowne">‹ &nbsp;WRÓĆ</button>
     <div class="lKarta"><div class="lGracz"><span class="lAv">▲</span><b id="gNick2">—</b><span class="lOk">✔</span></div>
-      <div class="lPodgl"><div class="lAutoNazwa" id="gAuto2"></div><div class="lStat" id="gStat"></div>
+      <div class="lPodgl"><div class="lAutoNazwa" id="gAuto2"></div><div class="lStat" id="gStat"></div><canvas id="lMini" width="520" height="232"></canvas>
       <button class="lStrz" id="lPrev" aria-label="Poprzednie auto">‹</button><button class="lStrz" id="lNext" aria-label="Następne auto">›</button>
       <button class="lGot" data-do="glowne">GOTOWY ↵</button></div></div>
     <div class="auta">
@@ -364,6 +364,7 @@ body.obrocony #obroc{display:none!important}   /* obraz już obrócony – plans
     <div class="auto" data-auto="reno5"><b>Renolt 5 Turbo Maxi</b><span>1.5 turbo R4 (środek)<br>350 KM · 480 Nm<br>napęd tył · 960 kg · 6 biegów</span></div>
   </div>
     <div class="lUst" id="lUst"></div>
+    <div class="lLak" id="lLak"></div>
     <div class="dane" id="gPanel"></div>
     <button class="wroc" id="licznikBtn" style="left:80px">LICZNIK</button><button class="jedz">START WYŚCIGU ▶</button>
   </section>
@@ -376,7 +377,8 @@ body.obrocony #obroc{display:none!important}   /* obraz już obrócony – plans
     <div class="tytul">USTAWIENIA<small>Zapisują się w tej przeglądarce</small></div>
     <div class="opcje">
       <div class="opc">Dźwięk<div class="wybor" id="uDzwiek"><button data-v="1">WŁ.</button><button data-v="0">WYŁ.</button></div></div>
-      <div class="opc">Głośność<div class="wybor" id="uGlos_"><button data-v="-1">−</button><span class="licznik" id="uGlos"></span><button data-v="1">+</button></div></div>
+      <div class="opc">Głośność główna<div class="wybor" id="uGlos_"><button data-v="-1">−</button><span class="licznik" id="uGlos"></span><button data-v="1">+</button></div></div>
+      <div class="opc">Głośność muzyki<div class="wybor" id="uMGlos_"><button data-v="-1">−</button><span class="licznik" id="uMGlos"></span><button data-v="1">+</button></div></div>
       <div class="opc">Muzyka w menu<div class="wybor" id="uMuzyka"><button data-v="1">WŁ.</button><button data-v="0">WYŁ.</button></div></div>
       <div class="opc">Widok w czasie jazdy<div class="wybor" id="uWidok"><button data-v="kokpit">Z KOKPITU</button><button data-v="zza">ZZA AUTA</button></div></div>
       <div class="opc">Ruch kamery w kokpicie<div class="wybor" id="uRuch"><button data-v="norm">NORMALNY</button><button data-v="mocny">MOCNY</button><button data-v="wyl">WYŁ.</button></div></div>
@@ -2021,13 +2023,19 @@ function konfetti(){const ek=document.getElementById('ekran');if(!ek||ek.querySe
 // ===================== MUZYKA MENU =====================
 // własny utwór „Śnieżna pętla” (16 taktów, 124 BPM) liczony w kodzie przy starcie; gra w menu, cichnie na odcinku.
 const MUZ={stan:'',src:null,g:null,cel:-1,GLOS:0.8};
-function muzykaStart(buf){const ctx=DZW.ctx,src=ctx.createBufferSource();src.buffer=buf;src.loop=true;const g=ctx.createGain();g.gain.value=0;src.connect(g);g.connect(DZW.master);src.start();MUZ.src=src;MUZ.g=g;MUZ.cel=-1;MUZ.stan='gra';}
+/* główny utwór: element <audio> (strumień, bez dekodowania w pamięci); gra po pierwszym kliknięciu/klawiszu, błąd pliku → utwór z kodu */
 function muzykaWczytaj(){MUZ.stan='laduje';
-  fetch('makieta/muzyka/lobby.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(ab=>DZW.ctx.decodeAudioData(ab)).then(muzykaStart).catch(()=>muzykaSynt());}
+  const el=new Audio('makieta/muzyka/lobby.mp3');el.loop=true;el.preload='auto';el.volume=0;MUZ.el=el;
+  el.addEventListener('error',()=>{MUZ.el=null;muzykaSynt();});
+  const graj=()=>{if(!MUZ.el||!MUZ.el.paused){return;}const p=MUZ.el.play();if(p&&p.catch)p.catch(()=>{});};
+  ['pointerdown','keydown','touchstart','click'].forEach(e=>addEventListener(e,graj,{passive:true}));
+  graj();MUZ.stan='gra';}
 function muzykaSynt(){MUZ.stan='laduje';setTimeout(()=>{try{const ctx=DZW.ctx,buf=bufor(SYNT.muzyka(32000),32000);
     const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;const g=ctx.createGain();g.gain.value=0;src.connect(g);g.connect(DZW.master);src.start();MUZ.src=src;MUZ.g=g;MUZ.cel=-1;MUZ.stan='gra';}
   catch(e){MUZ.stan='blad';console.error(e);}},60);}
-function muzykaKrok(){if(!DZW.ok)return;if(!MUZ.stan){muzykaWczytaj();return;}if(!MUZ.g)return;
+function muzykaKrok(){if(!DZW.ok)return;if(!MUZ.stan){muzykaWczytaj();return;}
+  if(MUZ.el){const c=(stan==='odliczanie'||stan==='jazda'||DZW.wycisz||performance.now()<(MUZ.ciszaDo||0))?0:MUZ.GLOS*.55*(typeof GLOS==='number'?GLOS/10:.7);MUZ.vol=(MUZ.vol||0)+(c-(MUZ.vol||0))*.04;MUZ.el.volume=Math.max(0,Math.min(1,MUZ.vol));return;}
+  if(!MUZ.g)return;
   const cel=(stan==='odliczanie'||stan==='jazda'||DZW.wycisz||performance.now()<(MUZ.ciszaDo||0))?0:MUZ.GLOS*.55;
   if(cel!==MUZ.cel){MUZ.cel=cel;MUZ.g.gain.setTargetAtTime(cel,DZW.ctx.currentTime,cel?0.7:0.3);}}
 /* ciche kliknięcie przy przyciskach w menu */

@@ -207,3 +207,74 @@
 #menu .lKarta{background:linear-gradient(90deg,#2e86e8 0,#2e86e8 300px,rgba(46,134,232,.0) 470px);}
 #menu .lGracz{background:rgba(0,40,100,.55)}
 #menu .dane{top:358px}
+
+/* ===== animacje menu ===== */
+@keyframes elWej{from{opacity:0;transform:translateY(22px) scale(.96)}}
+@keyframes kafelWej{from{opacity:0;transform:skewX(-8deg) translateX(-70px)}}
+@keyframes bokWej{from{opacity:0;transform:translateX(40px)}}
+@keyframes puls{0%{filter:brightness(2)}100%{filter:none}}
+@keyframes poblask{0%,100%{box-shadow:0 0 0 0 rgba(48,192,96,.0)}50%{box-shadow:0 0 34px 6px rgba(48,192,96,.55)}}
+@keyframes poblaskJ{0%,100%{box-shadow:0 0 0 0 rgba(126,232,255,0)}50%{box-shadow:0 0 30px 4px rgba(126,232,255,.55)}}
+@keyframes plyn{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blysk{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(260%) skewX(-20deg)}}
+@keyframes wejOpoz{from{opacity:0}}
+#menu .ekr.on .kafel,#menu .ekr.on #startBtn{animation:kafelWej .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+#menu .ekr.on .auto,#menu .ekr.on .trasa,#menu .ekr.on .opc,#menu .ekr.on .lW,#menu .ekr.on .wroc,#menu .ekr.on .lBack,#menu .ekr.on .lNag,#menu .ekr.on .lKarta{animation:elWej .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*28ms)}
+#menu .ekr.on .dane,#menu .ekr.on .jedz{animation:bokWej .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:.25s}
+#menu .ekr.on .lRam{animation:wejOpoz .4s both}
+#menu .ekr.on .marka{animation:plyn 5s ease-in-out infinite}
+#menu .jedz{animation:poblaskJ 2.2s ease-in-out infinite}
+#menu [data-e=garaz] .jedz{animation:bokWej .5s cubic-bezier(.2,.8,.2,1) both .25s,poblask 2.2s ease-in-out 1s infinite}
+#menu .kafel,#menu .auto,#menu .lW,#menu .wybor button{position:relative}
+#menu .kafel,#menu .auto,#menu .trasa,#menu .lW[data-do],#menu .jedz,#menu .wroc,#menu .lBack,#menu .lStrz,#menu .lGot,#menu .wybor button{transition:transform .18s,background .18s,border-color .18s,color .18s,box-shadow .18s}
+#menu .auto,#menu .trasa,#menu .lW,#menu .lStrz,#menu .lGot,#menu .wybor button{overflow:hidden}
+#menu .kafel::after,#menu .auto::after,#menu .trasa::after,#menu .lW[data-do]::after,#menu .jedz::after,#menu .wroc::after,#menu .lBack::after,#menu .wybor button::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-120%) skewX(-20deg);pointer-events:none}
+#menu .kafel:hover::after,#menu .auto:hover::after,#menu .trasa:hover::after,#menu .lW[data-do]:hover::after,#menu .jedz:hover::after,#menu .wroc:hover::after,#menu .lBack:hover::after,#menu .wybor button:hover::after{animation:blysk .7s ease-out}
+#menu .auto:hover,#menu .trasa:hover{transform:translateX(6px)}
+#menu .trasa:hover{transform:translateY(-5px)}
+#menu .jedz:hover,#menu .wroc:hover,#menu .lBack:hover,#menu .lStrz:hover{transform:scale(1.06)}
+#menu .auto:active,#menu .trasa:active,#menu .jedz:active,#menu .wroc:active,#menu .lBack:active,#menu .lStrz:active,#menu .lGot:active,#menu .wybor button:active,#menu .lW[data-do]:active{transform:scale(.95)!important}
+#menu .kafel:active{transform:skewX(-8deg) scale(.96)!important}
+#menu .puls{animation:puls .35s ease-out!important}
+#menu .lStat u,#menu .pas u{transition:width .45s cubic-bezier(.2,.8,.2,1)}
+#menu{transition:none}
+#menu.odlot .ekr{opacity:0;transform:scale(1.07);transition:opacity .5s ease-in,transform .5s ease-in;pointer-events:none;animation:none!important}
+#menu.odlot .ekr *{animation:none!important}
+@media (prefers-reduced-motion:reduce){#menu *{animation:none!important;transition:none!important}}
+#menu [data-e=ustawienia] .opcje{gap:4px;top:130px}
+#menu [data-e=ustawienia] .opc{height:44px;font-size:18px}
+#menu [data-e=ustawienia] .wroc{left:auto;right:70px;bottom:40px}
+
+/* podgląd i lakier */
+#menu .lKarta{background:#2e86e8}
+#ekran #menu canvas#lMini{position:absolute!important;left:318px!important;top:2px!important;width:340px!important;height:152px!important;transform:scaleY(-1);pointer-events:none;z-index:1}
+#menu .lLak{position:absolute;left:840px;top:276px;width:670px;box-sizing:border-box;padding:12px 20px;background:rgba(18,34,60,.95);border:1px solid #2c4a73;border-radius:6px}
+#menu .lLakT{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;letter-spacing:2px;color:var(--lod);margin-bottom:6px}
+#menu .lRes{height:26px;padding:0 12px;border:1px solid #2c4a73;border-radius:6px;font-size:12px;letter-spacing:1px;color:var(--mgla)}
+#menu .lRes:hover{background:#2c4a73;color:#fff}
+#menu .lLakN{font-size:15px;color:var(--mgla);padding:8px 0}
+#menu .lLakW{display:flex;align-items:center;gap:14px;margin:7px 0}
+#menu .lLakW>span{width:96px;font-size:14px;color:var(--mgla)}
+#menu .lLakW>div{display:flex;flex-wrap:wrap;gap:7px}
+#menu .sw{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.25);padding:0}
+#menu .sw.on{border-color:#fff;box-shadow:0 0 0 3px var(--lod)}
+#menu .sw:hover{transform:scale(1.18)}
+#menu .wz{height:28px;padding:0 11px;border:1px solid #2c4a73;border-radius:14px;font-size:13px;font-weight:600;background:rgba(6,16,36,.6)}
+#menu .wz:hover{background:#2c4a73}
+#menu .wz.on{background:var(--lod);color:var(--noc);border-color:var(--lod)}
+#menu .dane{top:470px;padding:12px 22px}
+#menu .dane h4{font-size:24px}
+
+#menu .lUst{gap:6px}#menu .lW{height:44px}
+#menu .lLak{top:294px;padding:10px 18px}
+#menu .lLakW{margin:5px 0}
+#menu .lLakW>span{width:84px}
+#menu .sw{width:25px;height:25px}
+#menu .lLakW>div{gap:6px}
+#menu .wz{height:26px;padding:0 9px;font-size:12px}
+#menu .dane{top:490px;padding:8px 20px}
+#menu .dane h4{font-size:22px;margin:0}#menu .dane .silnik{font-size:14px;margin-bottom:4px}
+#menu .dane .opisAuta{font-size:13px;margin-bottom:4px}
+#menu .dane .pas{margin-bottom:2px}#menu .dane .pas>div{font-size:12px}#menu .dane .pas i{height:6px}
+#menu .dane .wiersz{display:none}
+#menu .lLak{top:236px}#menu .dane{top:436px}

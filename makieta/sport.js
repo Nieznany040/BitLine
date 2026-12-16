@@ -3,7 +3,20 @@ const LP_MAT=()=>new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true
 function lpSiatka(g,tr){const p=[],k=[],c=new THREE.Color();for(const [a,b,d,kol] of tr){c.set(kol);for(const v of [a,b,d]){p.push(v[0],v[1],v[2]);k.push(c.r,c.g,c.b);}}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(k,3));geo.computeVertexNormals();
   const m=new THREE.Mesh(geo,LP_MAT());m.castShadow=true;g.add(m);return m;}
+const LP_HASH=(a,b,c)=>{const v=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return v-Math.floor(v);};
+const LP_WZOR={
+  pasy:(x,y,z)=>{const a=Math.abs(x);return a<.16||(a>.27&&a<.42);},
+  szach:(x,y,z)=>((Math.floor(z*2.2)+Math.floor(x*2.2))&1)===0,
+  ukos:(x,y,z)=>(Math.floor((z+Math.abs(x)*.9)*1.6)&1)===0,
+  kamo:(x,y,z)=>LP_HASH(Math.floor(x*2.6),Math.floor(y*2.6),Math.floor(z*2.6))>.52,
+  plomien:(x,y,z)=>{const t=Math.abs((((z*2.6)%2)+2)%2-1);return y<.5+.3*t&&z<1.4;},
+  kropki:(x,y,z)=>{const f=v=>v-Math.floor(v)-.5;const a=f(x*2.4),b=f(y*2.4),c=f(z*2.4);return a*a+b*b+c*c<.07;},
+  dwu:(x,y,z)=>y<.74};
+const lpPodziel=(a,b,c,n)=>{if(!n)return[[a,b,c]];const m=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2,(p[2]+q[2])/2],ab=m(a,b),bc=m(b,c),ca=m(c,a);
+  return[...lpPodziel(a,ab,ca,n-1),...lpPodziel(ab,b,bc,n-1),...lpPodziel(ca,bc,c,n-1),...lpPodziel(ab,bc,ca,n-1)];};
 function lpAuto(o){const g=new THREE.Group(),{kol,pasy,os,R,prof}=o,tr=[];
+  const WZ=o.wz&&LP_WZOR[o.wz],kol2=o.kol2||'#f2f2f0';
+  const dodaj=(a,b,c,k)=>{if(WZ&&k===kol){for(const t of lpPodziel(a,b,c,2)){const x=(t[0][0]+t[1][0]+t[2][0])/3,y=(t[0][1]+t[1][1]+t[2][1])/3,z=(t[0][2]+t[1][2]+t[2][2])/3;tr.push([t[0],t[1],t[2],WZ(x,y,z)?kol2:k]);}}else tr.push([a,b,c,k]);};
   const W=Math.max(...prof.map(s=>s[1]));
   const wart=z=>{let i=0;while(i<prof.length-2&&prof[i+1][0]<z)i++;const a=prof[i],b=prof[i+1],t=(z-a[0])/(b[0]-a[0]);return a.map((v,j)=>v+(b[j]-v)*t);};
   let st=prof.map(s=>[...s,.26]);
@@ -14,8 +27,8 @@ function lpAuto(o){const g=new THREE.Group(),{kol,pasy,os,R,prof}=o,tr=[];
     return [...pol.map(p=>[p[0],p[1],z]),...pol.slice().reverse().map(p=>[-p[0],p[1],z])];};
   const ringi=st.map(ring),N2=ringi[0].length;
   for(let i=0;i<ringi.length-1;i++)for(let j=0;j<N2;j++){const a=ringi[i][j],b=ringi[i][(j+1)%N2],c=ringi[i+1][(j+1)%N2],d=ringi[i+1][j];
-    const spod=j===0||j===N2-1,pas=pasy&&(j===5||j===7);const k=spod?'#15171c':pas?pasy:kol;tr.push([a,b,c,k],[a,c,d,k]);}
-  for(const [r,k] of [[ringi[0],kol],[ringi[ringi.length-1],kol]])for(let j=1;j<N2-1;j++)tr.push([r[0],r[j],r[j+1],k]);
+    const spod=j===0||j===N2-1,pas=pasy&&(j===5||j===7);const k=spod?'#15171c':pas?pasy:kol;dodaj(a,b,c,k);dodaj(a,c,d,k);}
+  for(const [r,k] of [[ringi[0],kol],[ringi[ringi.length-1],kol]])for(let j=1;j<N2-1;j++)dodaj(r[0],r[j],r[j+1],k);
   // kabina: [z, wysokość, połowa szerokości na górze, połowa szerokości na dole]
   const kab=o.kab.map(([z,y,wt,wb])=>{const yb=wart(z)[3]-.03;return [[wb,yb,z],[wt,Math.max(y,yb),z],[.2,Math.max(y,yb)+.04,z],[-.2,Math.max(y,yb)+.04,z],[-wt,Math.max(y,yb),z],[-wb,yb,z]];});
   for(let i=0;i<kab.length-1;i++)for(let j=0;j<5;j++){const a=kab[i][j],b=kab[i][j+1],c=kab[i+1][j+1],d=kab[i+1][j];

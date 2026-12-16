@@ -221,7 +221,7 @@ function droga(a,b,t){const A0=BRAMKI[a],B=BRAMKI[b],P=[A0,[A0[0],0],[B[0],0],B]
   const d=t*L[3];let i=1;while(i<3&&L[i]<d)i++;const u=L[i]>L[i-1]?(d-L[i-1])/(L[i]-L[i-1]):1;return [lerp(P[i-1][0],P[i][0],u),lerp(P[i-1][1],P[i][1],u)];}
 const naKole=new T.Vector3(),naGalce=new T.Vector3(),qK=new T.Quaternion(),qG=new T.Quaternion().setFromEuler(new T.Euler(-1.15,0,.25));
 function chwyt(reka,kat){naKole.set(Math.cos(kat)*R,Math.sin(kat)*R,0);OBR.localToWorld(naKole);reka.position.copy(naKole);OBR.getWorldQuaternion(qK);reka.quaternion.copy(qK);reka.rotateZ(kat-(Math.cos(kat)<0?Math.PI:0));}
-function zmienAuto(){ostAuto=AUTO;const S=STYL[AUTO]||STYL.hatch,ak='#'+new T.Color(S.ak).getHexString();LAK.color.setHex(S.lak);AK.color.setHex(S.ak);
+function zmienAuto(){ostAuto=AUTO;const S=STYL[AUTO]||STYL.hatch,ak='#'+new T.Color(S.ak).getHexString();LAK.color.set((window.LAKIER&&LAKIER.pobierz(AUTO).k)||S.lak);AK.color.setHex(S.ak);
   ZL.tarcza.map=tarcza(8,1,6.8,'x1000 RPM',ak);ZL.tarcza.needsUpdate=true;maxKmh=KRT_PARAMETRY(AUTO).vmax;maxKmh=maxKmh<60?60:maxKmh<=165?180:240;ZP.tarcza.map=tarcza(maxKmh,maxKmh/6,0,'KM/H',ak);ZP.tarcza.needsUpdate=true;
   DESKA.color.setHex(S.deska);SKORA.color.setHex(S.skora);CIEMNY.color.setHex(S.ciemny);const mw=MWST[S.panel]||LAK;WST.forEach(m=>m.material=mw);
   for(const k in EXT)EXT[k].visible=k==='traktor'?!!S.traktor:!!S[k];lewarekStyl(S);
@@ -274,7 +274,7 @@ function zRamion(dt,v){
 function glowa(camS){const o=RUCH.o;camS.rotateY(cam.rotation.y);camS.translateX(o.x);camS.translateY(o.y);camS.translateZ(o.z);
   camS.rotateX(GL.cp+o.pochyl);camS.rotateZ(o.przechyl);}
 /* drugi przebieg: lusterko + kokpit nad narysowanym światem */
-function nalozenie(){if(!wl||stan==='menu')return;
+function nalozenie(){if(!wl||stan==='menu'||window.LOTUKR)return;
   if(klatka%(ROZDZ===1080?3:6)===0){const p=car.position,h=car.rotation.y,dx=-Math.sin(h),dz=-Math.cos(h),y=p.y+1.35;
     lcam.position.set(p.x-dx*.6,y,p.z-dz*.6);lcam.lookAt(p.x-dx*20,y-1.1,p.z-dz*20);
     renderer.setRenderTarget(RT);renderer.render(scene,lcam);renderer.setRenderTarget(null);}
@@ -288,5 +288,5 @@ const el=renderer.domElement;
 el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||!wl||stan==='menu')return;GL.trzyma=true;GL.x=e.clientX;GL.y=e.clientY;GL.yaw=GL.pitch=0;});
 addEventListener('pointermove',e=>{if(!GL.trzyma)return;GL.yaw=Math.max(-.75,Math.min(.75,(GL.x-e.clientX)/420));GL.pitch=Math.max(-.3,Math.min(.25,(GL.y-e.clientY)/520));});
 addEventListener('pointerup',()=>{GL.trzyma=false;});addEventListener('blur',()=>{GL.trzyma=false;});
-return {rysuj,przelacz,glowa,nalozenie,get wl(){return wl;},get ruch(){return tryb;},ustawRuch(t){if(t in MOC){tryb=t;RUCH.reset();try{localStorage.setItem('brt_ruch',t);}catch(e){}}},wys:()=>(STYL[AUTO]||STYL.hatch).h,
+return {odswiez(){ostAuto=null;},rysuj,przelacz,glowa,nalozenie,get wl(){return wl;},get ruch(){return tryb;},ustawRuch(t){if(t in MOC){tryb=t;RUCH.reset();try{localStorage.setItem('brt_ruch',t);}catch(e){}}},wys:()=>(STYL[AUTO]||STYL.hatch).h,
   test:{RUCH,OBR,LEW,cam,DL,DP,GL,get bieg(){return bieg;}}};}
