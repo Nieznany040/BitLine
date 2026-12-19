@@ -51,7 +51,7 @@ let GLOS=+czytaj('brt_glosnosc',7), MGLOS=+czytaj('brt_muzglos',7), MUZYKA=czyta
 DZW.wycisz=czytaj('brt_dzwiek','1')==='0';
 function zastosuj(){if(DZW.master)DZW.master.gain.value=GLOS/10;MUZ.GLOS=MUZYKA?MGLOS/10*1.14:0;SNIEG.visible=SNIEG_WL;}
 const zazn=(sel,v)=>document.querySelectorAll(sel).forEach(b=>b.classList.toggle('wyb',b.dataset.v===v));
-function ustOdswiez(){zazn('#uDzwiek button',DZW.wycisz?'0':'1');zazn('#uMuzyka button',MUZYKA?'1':'0');zazn('#uDuch button',DUCH_WL?'1':'0');zazn('#uSnieg button',SNIEG_WL?'1':'0');
+function ustOdswiez(){zazn('#uDzwiek button',DZW.wycisz?'0':'1');zazn('#uMuzyka button',MUZYKA?'1':'0');zazn('#uDuch button',DUCH_WL?'1':'0');zazn('#uSnieg button',SNIEG_WL?'1':'0');zazn('#uAdapt button',ADP.on?'1':'0');
   zazn('#uRuch button',KOKPIT.ruch);zazn('#uPora button',GRAFIKA.pora);zazn('#uJakosc button',GRAFIKA.jakosc);zazn('#uWidok button',KOKPIT.wl?'kokpit':'zza');$('uGlos').textContent=GLOS*10+'%';$('uMGlos').textContent=MUZYKA?MGLOS*10+'%':'WYŁ.';$('uNick').textContent=GRACZ.nick||'—';}
 const klik=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f(b.dataset.v);zastosuj();ustOdswiez();});
 klik('uDzwiek',v=>{DZW.wycisz=v==='0';zapisz('brt_dzwiek',v);if(!DZW.wycisz)dzwiekStart();});
@@ -63,6 +63,7 @@ klik('uWidok',v=>{if((v==='kokpit')!==KOKPIT.wl)KOKPIT.przelacz();});
 klik('uPora',v=>GRAFIKA.ustawPora(v));
 klik('uRuch',v=>KOKPIT.ustawRuch(v));
 klik('uJakosc',v=>GRAFIKA.ustawJakosc(v));
+klik('uAdapt',v=>adaptUstaw(v==='1'));
 klik('uSnieg',v=>{SNIEG_WL=v==='1';zapisz('brt_snieg',v);});
 $('uPelny').onclick=()=>{const d=document;try{if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen().catch(()=>{});}catch(e){}};
 $('uZmienNick').onclick=()=>otworzNick(false,false);

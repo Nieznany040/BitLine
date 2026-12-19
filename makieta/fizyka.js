@@ -2,7 +2,7 @@
 // Bez biblioteki 3D i bez strony (DOM): ten sam plik liczy przejazd w przeglądarce i na serwerze,
 // więc te same klawisze (powtórka) dają dokładnie ten sam czas.
 // Uwaga: każda zmiana, która wpływa na czas przejazdu, wymaga podniesienia KRT_FIZYKA_WERSJA.
-var KRT_FIZYKA_WERSJA = 3;
+var KRT_FIZYKA_WERSJA = 4;
 var KRT_DT = 1 / 60;
 var KRT_P = Object.freeze({vmax:160,przysp:6.48,hamulec:19,skret:2.5,przyczep:7.0,przyczepDrift:1.9,przyczepReczny:0.9,progDriftu:0.22,odzysk:0.3,pobocze:1.2,bandaStrata:0.15,gazDrift:0.85,teren:1,tempoSkretu:7});
 
@@ -49,7 +49,7 @@ function KRT_SYMULACJA(T, zd) {
 
   var S = {
     stan: 'menu', czas: 0, kara: 0, meta: false,
-    A: {x:0,z:0,y:0,h:0,vx:0,vz:0,vy:0,skretW:0,dryf:false,poslizg:0,idx:0,wPowietrzu:false,lastGy:0,lastVyG:0,blokHopy:0,droga:0,we:null},
+    A: {rw:0,pod:0,x:0,z:0,y:0,h:0,vx:0,vz:0,vy:0,skretW:0,dryf:false,poslizg:0,idx:0,wPowietrzu:false,lastGy:0,lastVyG:0,blokHopy:0,droga:0,we:null},
     START: {faza:'czeka', t:0, trzymaj:false, falstart:false},
     trafione: new Set(),
     SEP: T.separatory.map(function (s) { return {x:s[0], z:s[1], t:-9}; }),
@@ -63,7 +63,7 @@ function KRT_SYMULACJA(T, zd) {
 
   S.nowyPrzejazd = function () {
     var i = START_I - 5;
-    A.x = PX[i]; A.z = PZ[i]; A.y = 0; A.h = Math.atan2(-DX[i], -DZ[i]); A.vx = A.vz = A.vy = 0; A.skretW = 0; A.dryf = false; A.poslizg = 0; A.idx = i; A.wPowietrzu = false; A.lastGy = 0; A.lastVyG = 0; A.blokHopy = 0; A.droga = 0; A.we = null;
+    A.x = PX[i]; A.z = PZ[i]; A.y = 0; A.h = Math.atan2(-DX[i], -DZ[i]); A.vx = A.vz = A.vy = 0; A.rw = 0; A.pod = 0; A.skretW = 0; A.dryf = false; A.poslizg = 0; A.idx = i; A.wPowietrzu = false; A.lastGy = 0; A.lastVyG = 0; A.blokHopy = 0; A.droga = 0; A.we = null;
     S.czas = 0; S.kara = 0; S.trafione.clear(); for (var j = 0; j < S.SEP.length; j++) S.SEP[j].t = -9;
     START.faza = 'czeka'; START.t = 0; START.trzymaj = false; START.falstart = false; S.meta = false; S.stan = 'odliczanie';
   };
@@ -93,7 +93,18 @@ function KRT_SYMULACJA(T, zd) {
     var si = A.idx; var off = (A.x - PX[si]) * NX[si] + (A.z - PZ[si]) * NZ[si]; var poza = Math.abs(off) > wDrogi(A.idx) / 2 + 0.8, trawa = Math.abs(off) > wDrogi(A.idx) / 2 + 2.2;
     if (!A.wPowietrzu) {
       var ks = Math.min(1, v / 7) * (1 - 0.35 * Math.min(1, v / (160 / 3.6))) * (we.reczny ? 1.35 : 1) * (A.dryf ? 1.15 : 1);
-      A.h += A.skretW * P.skret * ks * DT * (vL < -0.5 ? -1 : 1);
+      /* SKRĘT OGRANICZONY PRZYCZEPNOŚCIĄ: przy zbyt dużej prędkości przód traci grip (podsterowność) – auto jedzie szerzej i hamuje.
+         Maks. przyspieszenie boczne ~ przyczepność × docisk aero; hamowanie/gaz zużywają część „koła tarcia”; pobocze, trawa i żwir obniżają grip. */
+      var nawG = poza ? (trawa ? 0.55 : 0.8) : 1;
+      for (var qz = 0; qz < SYF.length; qz++) { if (A.idx >= SYF[qz][0] && A.idx <= SYF[qz][1] && off * SYF[qz][2] > wDrogi(A.idx) * 0.2) { nawG *= SYF_G; break; } }
+      var aWzd = (we.ham && vL > 0.3) ? P.hamulec : (we.gaz ? P.przysp * Math.max(0, 1 - Math.max(0, vL) / vmax) : 0);
+      var uz = Math.min(0.9, aWzd / (P.hamulec * 1.15));
+      var rcap = P.przyczep * 1.35 * (1 + 0.00012 * v * v) * nawG * Math.sqrt(1 - uz * uz * 0.6) / Math.max(v, 5);
+      var dem = A.skretW * P.skret * ks * (vL < -0.5 ? -1 : 1), adem = Math.abs(dem);
+      if (!A.dryf && !we.reczny && adem > rcap) { A.pod = adem / rcap; dem = (dem < 0 ? -1 : 1) * rcap; if (vL > 0) vL *= 1 - Math.min(0.7, (A.pod - 1) * 0.7) * DT; }
+      else A.pod = (A.dryf || we.reczny) ? 0 : adem / rcap;
+      A.rw += (dem - A.rw) * Math.min(1, DT * 8);   /* bezwładność nadwozia: skręt narasta płynnie, nie „na szynach” */
+      A.h += A.rw * DT;
       if (NACH && (we.gaz || Math.abs(vL) > 0.6)) vL -= 9.81 * NACH[si] * (fx * DX[si] + fz * DZ[si]) * 0.85 * DT;   // wzniosy i spadki: grawitacja wzdłuż trasy
       if (we.gaz) vL += P.przysp * Math.max(0, 1 - Math.max(0, vL) / vmax) * (poza ? 0.6 : 1) * DT;
       if (we.ham) { if (vL > 0.3) vL -= P.hamulec * DT; else if (S.stan === 'jazda') vL = Math.max(-8, vL - 5 * DT); else vL = 0; }

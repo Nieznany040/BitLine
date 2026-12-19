@@ -115,7 +115,7 @@ let RT=null,B=[],rw=0,rh=0;
 function cele(){const s=renderer.getDrawingBufferSize(new T.Vector2());if(s.x===rw&&s.y===rh)return;rw=s.x;rh=s.y;if(RT){RT.dispose();B.forEach(x=>x.dispose());}
   const gl2=renderer.capabilities.isWebGL2,o={type:gl2?T.HalfFloatType:T.UnsignedByteType,minFilter:T.LinearFilter,magFilter:T.LinearFilter};
   const os=Object.assign({stencilBuffer:true},o);   /* bufor szablonowy: bez niego czarny obrys zalewa całe auto */
-  if(gl2){RT=new T.WebGLMultisampleRenderTarget(rw,rh,os);RT.samples=4;}else RT=new T.WebGLRenderTarget(rw,rh,os);
+  if(gl2){RT=new T.WebGLMultisampleRenderTarget(rw,rh,os);RT.samples=(window.ADP&&ADP.sk<.8)?2:4;}else RT=new T.WebGLRenderTarget(rw,rh,os);
   B=[4,4,10,10].map(d=>new T.WebGLRenderTarget(Math.round(rw/d),Math.round(rh/d),Object.assign({depthBuffer:false},o)));}
 function przebieg(mat,cel){quad.material=mat;renderer.setRenderTarget(cel);renderer.render(ks,kw);}
 function rozmyj(src,a,b){ROZM.uniforms.t.value=src;ROZM.uniforms.px.value.set(1/a.width,0);przebieg(ROZM,a);ROZM.uniforms.t.value=a.texture;ROZM.uniforms.px.value.set(0,1/a.height);przebieg(ROZM,b);}

@@ -266,6 +266,11 @@ body.obrocony #obroc{display:none!important}   /* obraz już obrócony – plans
 #pasek{width:520px;height:10px;box-sizing:content-box;background:rgba(8,18,36,.7);border:2px solid rgba(255,255,255,.75);border-radius:10px;box-shadow:0 4px 16px #0007;bottom:30px}
 #pasek i{top:-9px;width:12px;height:12px;margin-left:-2px;border:3px solid #06101f!important;border-radius:50%;box-shadow:0 0 12px currentColor}
 #swiatla{top:230px;gap:20px;padding:22px 30px;background:linear-gradient(#0b1526,#050b16);border:2px solid rgba(255,255,255,.35);border-radius:26px;box-shadow:0 14px 40px #000a}
+@keyframes swPop{0%{transform:scale(.6);filter:brightness(2.4)}55%{transform:scale(1.22)}100%{transform:scale(1);filter:none}}
+@keyframes swWej{from{opacity:0;transform:translate(-50%,-30px) scale(.9)}}
+#swiatla.hud[style*="flex"]{animation:swWej .45s cubic-bezier(.2,.8,.2,1)}
+#swiatla b.pop{animation:swPop .38s cubic-bezier(.2,.9,.3,1.3)}
+#swiatla b.zielone{box-shadow:inset 0 6px 14px #0009,0 0 0 4px #0a1020,0 0 28px 6px rgba(41,224,74,.7)}
 #swiatla b{width:74px;height:74px;box-shadow:inset 0 6px 14px #0009,0 0 0 4px #0a1020}
 #komunikat{top:360px}
 #komunikat span{display:inline-block;font-family:var(--ht);letter-spacing:.14em;padding:12px 34px;background:var(--hs);border:1px solid rgba(255,201,51,.5);border-radius:40px;backdrop-filter:blur(6px);box-shadow:0 8px 28px #0007}
@@ -386,6 +391,7 @@ body.obrocony #obroc{display:none!important}   /* obraz już obrócony – plans
       <div class="opc">Jakość grafiki<div class="wybor" id="uJakosc"><button data-v="wys">WYSOKA</button><button data-v="nis">NISKA (SZYBSZA)</button></div></div>
       <div class="opc">Rozdzielczość<div class="wybor rozdz"><button class="opcja" data-r="720">1280×720</button><button class="opcja" data-r="1080">1920×1080</button></div></div>
       <div class="opc">Duch najlepszego przejazdu<div class="wybor" id="uDuch"><button data-v="1">WŁ.</button><button data-v="0">WYŁ.</button></div></div>
+      <div class="opc">Auto-skalowanie obrazu<div class="wybor" id="uAdapt"><button data-v="1">WŁ.</button><button data-v="0">WYŁ.</button></div></div>
       <div class="opc">Padający śnieg<div class="wybor" id="uSnieg"><button data-v="1">WŁ.</button><button data-v="0">WYŁ.</button></div></div>
       <div class="opc">Kierowca: <span id="uNick">—</span><div class="wybor"><button id="uZmienNick">ZMIEŃ NICK</button><button id="uPelny">PEŁNY EKRAN</button></div></div>
     </div>
@@ -478,7 +484,13 @@ try{const m=location.hash.match(/^#przenies=(.+)$/);if(m){history.replaceState(n
 let seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
 let ROZDZ=1080;try{if(localStorage.getItem('brt_rozdz')==='720')ROZDZ=720;}catch(e){}   /* wybór w menu: 1280×720 (domyślnie) lub 1920×1080 */
 const W=16,H=9;   // proporcje obrazu (kadr niezależny od rozdzielczości); logika 60 Hz
-function rozdzPx(){return ROZDZ===1080?[1920,1080]:[1280,720];}
+/* automatyczne skalowanie rozdzielczości: gdy klatki trwają za długo, obraz renderuje się w mniejszej skali (rozciągany CSS-em), gdy jest zapas – wraca */
+var ADP={on:(()=>{try{return localStorage.getItem('brt_adapt')!=='0';}catch(e){return true;}})(),sk:1,ema:16.7,n:0,ost:0,blok:0};
+function rozdzPx(){const b=ROZDZ===1080?[1920,1080]:[1280,720];return [Math.round(b[0]*ADP.sk),Math.round(b[1]*ADP.sk)];}
+function adaptKrok(ms){if(!ADP.on||document.hidden)return;ADP.ema+=(Math.min(ms,80)-ADP.ema)*.07;if(++ADP.n<45)return;const t=performance.now();if(t-ADP.ost<1800)return;
+  let ns=ADP.sk;if(ADP.ema>24&&ADP.sk>.55){ns=Math.max(.55,ADP.sk-.1);ADP.blok=t+30000;}else if(ADP.ema<17.5&&ADP.sk<1&&t>ADP.blok){ns=Math.min(1,ADP.sk+.05);}
+  if(ns!==ADP.sk){ADP.sk=Math.round(ns*100)/100;ADP.ost=t;ADP.n=25;renderer.setSize(...rozdzPx(),false);}}
+function adaptUstaw(w){ADP.on=w;try{localStorage.setItem('brt_adapt',w?'1':'0');}catch(e){}if(!w&&ADP.sk!==1){ADP.sk=1;renderer.setSize(...rozdzPx(),false);}ADP.ema=16.7;ADP.n=0;}
 const QS=new URLSearchParams(location.search), MAPA=false;
 // ===================== ZIMA: śnieg liczony w materiałach otoczenia (auta mają inne materiały, więc zostają czyste) =====================
 (()=>{const L=THREE.ShaderLib.lambert;
@@ -1701,7 +1713,7 @@ function krok(){
   efektyKroku();}
 // ślady opon i kurz (tylko wygląd – poza fizyką)
 function efektyKroku(){const o=SIM.ost,v=o.v,fx=o.fx,fz=o.fz,rx=o.rx,rz=o.rz,we=o.we;if(!we)return;
-  A.sladD=(A.sladD||0)+v*DT;const sladOn=(A.dryf||we.reczny||(we.ham&&v>8))&&!A.wPowietrzu&&v>4;if(!sladOn)A.sladD=0;if(sladOn&&A.sladD>=0.9){const dl=A.sladD;A.sladD=0;for(const bok of [-0.72,0.72]){const tx=A.x+rx*bok-fx*1.25,tz=A.z+rz*bok-fz*1.25;
+  A.sladD=(A.sladD||0)+v*DT;const sladOn=(A.dryf||we.reczny||A.pod>1.25||(we.ham&&v>8))&&!A.wPowietrzu&&v>4;if(!sladOn)A.sladD=0;if(sladOn&&A.sladD>=0.9){const dl=A.sladD;A.sladD=0;for(const bok of [-0.72,0.72]){const tx=A.x+rx*bok-fx*1.25,tz=A.z+rz*bok-fz*1.25;
       _m.compose(_p.set(tx-A.vx/v*dl/2,A.y+0.06,tz-A.vz/v*dl/2),_q.setFromEuler(_e.set(0,Math.atan2(A.vx,A.vz),0)),_s.set(1,1,(dl+0.12)/0.8));SLADY.setMatrixAt(sladIdx,_m);sladIdx=(sladIdx+1)%900;SLADY.count=Math.min(900,SLADY.count+1);}
     SLADY.instanceMatrix.needsUpdate=true;
     if(Math.random()<.6){const k=kurz[kurzIdx];kurzIdx=(kurzIdx+1)%80;k.x=A.x-fx*2;k.z=A.z-fz*2;k.y=A.y+.3;k.vx=-fx*2+(Math.random()-.5)*2;k.vz=-fz*2+(Math.random()-.5)*2;k.vy=1+Math.random();k.t=1;}}}
@@ -1733,7 +1745,8 @@ function kamera(dt){cienAuta();const v=Math.hypot(A.vx,A.vz),q=Math.min(1,v/(P.v
   if(camH===null||dt>=1){camH=ah;camY=ay;}else{camH+=Math.atan2(Math.sin(ah-camH),Math.cos(ah-camH))*Math.min(1,dt*3.2);camY+=(ay-camY)*Math.min(1,dt*6);}
   const fx=-Math.sin(camH),fz=-Math.cos(camH),odl=10+2.5*q,gy=camY;
   camera.position.set(ax-fx*odl,gy+7.4,az-fz*odl);cel.set(ax+fx*9,gy+.6,az+fz*9);camera.lookAt(cel);
-  const fov=52+10*q;if(Math.abs(camera.fov-fov)>.05)camera.fov+=(fov-camera.fov)*Math.min(1,dt*2);
+  const fov=52+10*q+Math.max(0,DYN.aL)*.35-Math.min(0,DYN.aL)*.12;if(Math.abs(camera.fov-fov)>.05)camera.fov+=(fov-camera.fov)*Math.min(1,dt*2.4);
+  if(!(KOKPIT.wl&&stan!=='menu')&&stan!=='menu'){camera.position.x+=-fz*DYN.roll*-18;camera.position.z+=fx*DYN.roll*-18;camera.position.y+=DYN.pitch*-14;camera.lookAt(cel);camera.rotateZ(DYN.roll*.55);}
   if(stan==='menu')camera.setViewOffset(1600,900,-430,-40,1600,900);else camera.clearViewOffset();
   if(fpp){const hd=car.rotation.y,dx=-Math.sin(hd),dz=-Math.cos(hd),ey=car.position.y+KOKPIT.wys();
     camera.position.set(car.position.x+dx*.3+dz*.28,ey,car.position.z+dz*.3-dx*.28);cel.set(camera.position.x+dx*20,ey-.9,camera.position.z+dz*20);camera.lookAt(cel);
@@ -1815,10 +1828,10 @@ function hud(klatka){
   // 5 lamp od lewej zapala się na czerwono co sekundę, start = wszystkie zielone
   const sw=el.sw.children;
   if(stan==='odliczanie'){el.sw.style.display='flex';const n=START.faza==='czeka'?0:Math.min(5,Math.floor(START.t));
-    for(let i=0;i<5;i++)sw[i].style.background=i<n?'#ff2a1a':'#3a0c0c';
+    for(let i=0;i<5;i++){const on=i<n;sw[i].style.background=on?'#ff2a1a':'#3a0c0c';if(on&&!sw[i]._on){sw[i].classList.remove('pop');void sw[i].offsetWidth;sw[i].classList.add('pop');}sw[i]._on=on;}
     el.km.style.display='block';el.km.innerHTML=START.faza==='czeka'?'<span style="font-size:22px;line-height:40px">TRZYMAJ RĘCZNY'+(document.getElementById('ekran').classList.contains('dotykowy')?'':' (SPACJA)')+'<br>GAZ MOŻESZ TRZYMAĆ<br>PUŚĆ RĘCZNY NA ZIELONYM</span>':'';}
-  else if(stan==='jazda'&&czas<1.2&&!START.falstart){el.sw.style.display='flex';for(let i=0;i<5;i++)sw[i].style.background='#29e04a';if(el.km.innerHTML.indexOf('TRZYMAJ')>=0)el.km.style.display='none';}
-  else{el.sw.style.display='none';if(el.km.innerHTML.indexOf('TRZYMAJ')>=0)el.km.style.display='none';}
+  else if(stan==='jazda'&&czas<1.2&&!START.falstart){el.sw.style.display='flex';for(let i=0;i<5;i++){sw[i].style.background='#29e04a';if(!sw[i]._z){sw[i]._z=1;sw[i].classList.remove('pop');void sw[i].offsetWidth;sw[i].classList.add('pop','zielone');}}if(el.km.innerHTML.indexOf('TRZYMAJ')>=0)el.km.style.display='none';}
+  else{el.sw.style.display='none';for(let i=0;i<5;i++){sw[i]._z=0;sw[i].classList.remove('zielone');}if(el.km.innerHTML.indexOf('TRZYMAJ')>=0)el.km.style.display='none';}
 }
 
 // skalowanie ekranu do okna (16:9, piksele bez wygładzania)
@@ -2052,16 +2065,22 @@ let ostUderzenie=0;
 function dzwiekUderzenie(sila){if(!DZW.ok||DZW.wycisz||sila<1.2)return;const t=DZW.ctx.currentTime;if(t-ostUderzenie<0.25)return;ostUderzenie=t;const g0=Math.min(1,sila/14),k=Math.floor(Math.random()*5);
   graj(g0>.35?'metal'+k:'stuk'+k,.35+g0*.75,.9+Math.random()*.2);if(g0>.6)graj('ladowanie'+k,.6*g0,.8);}
 // pętla: fizyka w stałym kroku 60 Hz, rysowanie co klatkę ekranu (max 60 kl./s)
-let ostT=performance.now(),akum=0,klatka=0,ostRys=0;const POP={x:0,z:0,y:0,h:0};
+const DYN={roll:0,pitch:0,vL0:0,aL:0,t:0};let ostT=performance.now(),akum=0,klatka=0,ostRys=0;const POP={x:0,z:0,y:0,h:0};
 // procedura startu (wywoływana co klatkę): czeka na ręczny → 5 czerwonych co 1 s → zielone po 6 s
 function startKrok(dt){const n0=START.faza==='swiatla'?Math.floor(START.t):0;doSIM();SIM.startKrok(WE);zSIM();const n1=(START.faza==='swiatla'&&stan==='odliczanie')?Math.floor(START.t):0;if(n1>n0&&n1>=1&&n1<=5)dzwiekStartu('lampa');}   // procedura startu w module fizyki (stały krok)
 function petla(t){requestAnimationFrame(petla);if(window.PAUZA)return;   // PAUZA – zatrzymanie do zrzutów testowych
-  if(t-ostRys<1000/78)return;   /* obraz w rytmie odświeżania ekranu (60 Hz = każda klatka, 120/144 Hz = co druga) – równe odstępy klatek, bez szarpania; fizyka 60 Hz w stałym kroku z interpolacją */const dt=Math.min(0.1,(t-ostRys)/1000);ostRys=t;
+  if(t-ostRys<1000/78)return;   /* obraz w rytmie odświeżania ekranu (60 Hz = każda klatka, 120/144 Hz = co druga) – równe odstępy klatek, bez szarpania; fizyka 60 Hz w stałym kroku z interpolacją */const dt=Math.min(0.1,(t-ostRys)/1000);adaptKrok(t-ostRys);ostRys=t;
   silnikKrok(dt);muzykaKrok();rysujObrotomierz();plomienRysuj();
   if(stan!=='menu'&&!GRA_PAUZA){akum+=dt;while(akum>=DT){POP.x=A.x;POP.z=A.z;POP.y=A.y;POP.h=A.h;if(stan==='odliczanie'||stan==='jazda'){WE=wejscie();zapiszWE();}else if(stan==='meta')WE=doStopu();startKrok(DT);krok();akum-=DT;if(stan==='jazda'&&(czasyIdx.length===0||czasyIdx[czasyIdx.length-1][0]<A.idx))czasyIdx.push([A.idx,czas+kara]);}}
   // auto
   {const u=Math.min(1,akum/DT);let dh=A.h-POP.h;if(dh>Math.PI)dh-=2*Math.PI;if(dh<-Math.PI)dh+=2*Math.PI;   /* płynny ruch auta między krokami fizyki (60 Hz) przy 40 kl./s */
-   car.position.set(POP.x+(A.x-POP.x)*u,POP.y+(A.y-POP.y)*u,POP.z+(A.z-POP.z)*u);car.rotation.set(A.wPowietrzu?-0.08:0,POP.h+dh*u,0);}
+   car.position.set(POP.x+(A.x-POP.x)*u,POP.y+(A.y-POP.y)*u,POP.z+(A.z-POP.z)*u);
+   /* zawieszenie: przechył na zakręcie, nurkowanie przy hamowaniu, przysiad przy gazie, drobne drgania na nawierzchni */
+   {const fx=-Math.sin(A.h),fz=-Math.cos(A.h),vL=A.vx*fx+A.vz*fz,vv=Math.hypot(A.vx,A.vz),k=1-Math.exp(-Math.min(dt,.05)*7);
+    const aLong=dt>0?(vL-DYN.vL0)/Math.min(Math.max(dt,.008),.05):0;DYN.vL0=vL;DYN.aL+=(Math.max(-24,Math.min(14,aLong))-DYN.aL)*Math.min(1,dt*6);
+    const tr=Math.max(-.075,Math.min(.075,-A.rw*vL*.0042*(A.dryf?1.25:1))),tp=Math.max(-.07,Math.min(.05,DYN.aL*.0034));
+    DYN.roll+=(tr-DYN.roll)*k;DYN.pitch+=(tp-DYN.pitch)*k;DYN.t+=dt*(6+vv*.9);const dr=Math.min(1,vv/30)*.0035*(A.wPowietrzu?0:1);
+    car.rotation.order='YXZ';car.rotation.set((A.wPowietrzu?-0.08:DYN.pitch)+Math.sin(DYN.t*1.7)*dr,POP.h+dh*u,DYN.roll+Math.sin(DYN.t*2.3+1)*dr);}}
   if(car.userData.ustawStop)car.userData.ustawStop(A.we&&A.we.ham&&Math.hypot(A.vx,A.vz)>0.5||stan==='meta'&&Math.hypot(A.vx,A.vz)>0.5);   // światła stop przy hamowaniu
   if(car.userData.ustawKola)car.userData.ustawKola(A.skretW*0.5,A.droga||0);   // przednie koła skręcają, wszystkie się toczą
   // duch: odtworzenie najlepszego przejazdu
@@ -2088,7 +2107,7 @@ window.AUTOPILOT=function(){const s=samples[A.idx];const look=Math.min(N,A.idx+M
     let wSzyk=false;for(const gk of [-1,0,1]){const gi=CH_I+gk*SZ_ODST;if(gi>=A.idx-(window.AP_ZA||2)&&gi-A.idx<(window.AP_ZASIEG||24)){const sg=(gk===0?1:-1)*(SZ_ODWR?-1:1);const nb=nrm(samples[gi]);const sl=samples[Math.min(N,Math.max(look,gi))].p;c.copy(sl).addScaledVector(nb,-sg*(window.AP_OFF||wDrogi(gi)*0.31));wSzyk=true;break;}}
     const dx=c.x-A.x,dz=c.z-A.z;const fx=-Math.sin(A.h),fz=-Math.cos(A.h);const kat=Math.atan2(fx*dz-fz*dx,fx*dx+fz*dz);
     const v=Math.hypot(A.vx,A.vz);let vCel=P.vmax/3.6;
-    {const doSz=(CH_I-SZ_ODST-A.idx)*DS;if(doSz<60&&doSz>-SZ_ODST*3*DS)vCel=Math.min(vCel,(window.AP_V||8)+Math.max(0,doSz)*0.25);}   // przed szykaną i w niej ok. 55 km/hfor(let m=10;m<80;m+=5){const i=Math.min(N-8,A.idx+Math.round(m/DS));const k=krzywizna(i,14);if(k.ang>0.15){const vk=Math.max(9,Math.sqrt(14/(k.ang/(28*DS)))*1.0);vCel=Math.min(vCel,vk+m*0.35);}}
+    {const doSz=(CH_I-SZ_ODST-A.idx)*DS;if(doSz<60&&doSz>-SZ_ODST*3*DS)vCel=Math.min(vCel,(window.AP_V||8)+Math.max(0,doSz)*0.25);}   // przed szykaną i w niej ok. 55 km/hfor(let m=10;m<80;m+=5){const i=Math.min(N-8,A.idx+Math.round(m/DS));const k=krzywizna(i,14);if(k.ang>0.15){const vk=Math.max(5.5,Math.sqrt(P.przyczep*1.35*0.88/(k.ang/(28*DS))));vCel=Math.min(vCel,vk+m*0.35);}}
     return {gaz:v<vCel,ham:v>vCel+3,skret:Math.round(Math.max(-1,Math.min(1,-kat*2.2))*32)/32,reczny:false};};
 // test pełnego przejazdu jak w grze: procedura startu (ręczny do zielonego) + autopilot; zwraca czas i zapis powtórki
 window.testPelny=function(maxS=400){nowyPrzejazd();let k=0;while(!meta&&k<60*(maxS+15)){WE=stan==='odliczanie'?{gaz:false,ham:false,skret:0,reczny:true}:window.AUTOPILOT();zapiszWE();startKrok(DT);krok();k++;}
