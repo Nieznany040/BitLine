@@ -917,10 +917,10 @@ if(!MAPA){
  // --- więcej otoczenia: aleje drzew przy polach, krzaki, słupy energetyczne, stodoły, kapliczki, kibice z banerem, taśmy, samochody kibiców
  {const krzak=(x,z,s)=>{krzakW(x,z,s);return;const b=new THREE.Mesh(new THREE.IcosahedronGeometry(.7*s,0),M([0x6f8a3a,0x8a7a2a,0xb06a24,0x5f7a30][Math.floor(rnd()*4)]));b.position.set(x,.45*s,z);b.scale.y=.7;b.rotation.y=rnd()*3;b.castShadow=true;scene.add(b);};
   const SLUPY=[];const slup=(x,z,ry=0,sd=0)=>{if(wWodzie(x,z,1)){SLUPY.push(null);return;}SLUPY.push({x,z,ry,sd});const s=new THREE.Mesh(new THREE.CylinderGeometry(.11,.14,6.5,5),M(0x6b5a44));s.position.set(x,3.25,z);s.castShadow=false;scene.add(s);   /* słupy bez cienia: z góry ich nie widać, a cień kładł się długą kreską przez drogę */const p=new THREE.Mesh(new THREE.BoxGeometry(1.4,.1,.1),M(0x4a3a2a));p.position.set(x,6.2,z);p.rotation.y=ry;scene.add(p);};
-  const stodola=(x,z,ry)=>{if(wWodzie(x,z,8))return;const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(7,3.6,10),M(0x8a4a2a,{map:TX_ZWIR}));b.position.y=1.8;b.castShadow=true;g.add(b);
+  const stodola=(x,z,ry)=>{if(wWodzie(x,z,8)||distRoad(x,z)<RD0*1.6/2+14)return;   /* stodoła nie może stanąć na innym odcinku drogi (agrafki, równoległe nitki) */const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(7,3.6,10),M(0x8a4a2a,{map:TX_ZWIR}));b.position.y=1.8;b.castShadow=true;g.add(b);
     const r=new THREE.Mesh(new THREE.CylinderGeometry(.01,5.4,2.4,4,1),M(0x5a5a60));r.rotation.y=Math.PI/4;r.scale.set(1,1,1.4);r.position.y=4.8;r.castShadow=true;g.add(r);
     const d=new THREE.Mesh(new THREE.BoxGeometry(.1,2.4,2.6),M(0x3a2a1c));d.position.set(-3.52,1.2,0);g.add(d);obrys(g,1.03,()=>false);g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);};
-  const kapliczka=(x,z,ry)=>{const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.9,1.8,.9),M(0xf2efe6));b.position.y=.9;b.castShadow=true;g.add(b);const r=new THREE.Mesh(new THREE.ConeGeometry(.8,.9,4),M(0x3a5a8a));r.rotation.y=Math.PI/4;r.position.y=2.25;g.add(r);
+  const kapliczka=(x,z,ry)=>{if(distRoad(x,z)<7)return;const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.9,1.8,.9),M(0xf2efe6));b.position.y=.9;b.castShadow=true;g.add(b);const r=new THREE.Mesh(new THREE.ConeGeometry(.8,.9,4),M(0x3a5a8a));r.rotation.y=Math.PI/4;r.position.y=2.25;g.add(r);
     const k=new THREE.Mesh(new THREE.BoxGeometry(.06,.5,.06),M(0x222222));k.position.y=2.9;g.add(k);const k2=new THREE.Mesh(new THREE.BoxGeometry(.3,.06,.06),M(0x222222));k2.position.y=3.0;g.add(k2);g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);};
   const autoKibica=(x,z,ry)=>{const c=[0x2f5fa8,0xb8bcc2,0x8a1c1c,0x2a2a2a,0xe8e8e8][Math.floor(rnd()*5)];const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(1.7,.7,4),M(c));b.position.y=.55;b.castShadow=true;g.add(b);
     const k=new THREE.Mesh(new THREE.BoxGeometry(1.5,.55,2),M(0x2a3a4a));k.position.set(0,1.15,.2);g.add(k);obrys(g,1.04,()=>false);g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);};
@@ -1751,6 +1751,7 @@ function kamera(dt){cienAuta();const v=Math.hypot(A.vx,A.vz),q=Math.min(1,v/(P.v
   if(fpp){const hd=car.rotation.y,dx=-Math.sin(hd),dz=-Math.cos(hd),ey=car.position.y+KOKPIT.wys();
     camera.position.set(car.position.x+dx*.3+dz*.28,ey,car.position.z+dz*.3-dx*.28);cel.set(camera.position.x+dx*20,ey-.9,camera.position.z+dz*20);camera.lookAt(cel);
     camera.fov=64+8*q;camera.setViewOffset(1600,900,0,95,1600,900);KOKPIT.rysuj(Math.min(dt,.05));KOKPIT.glowa(camera);}
+  if(!isFinite(camera.position.x+camera.position.y+camera.position.z)){camH=null;DYN.roll=DYN.pitch=DYN.aL=0;camera.position.set(ax,ay+8,az+10);camera.lookAt(ax,ay,az);}   /* zabezpieczenie przed NaN */
   camera.updateProjectionMatrix();
   pokazKafle(A.x+fx*75,A.z+fz*75,130);
   {const a=SNIEG.geometry.attributes.position,t=Math.min(dt,.05);for(let i=0;i<a.count;i++){let x=a.getX(i),y=a.getY(i)-t*(2.2+(i%5)*.35),z=a.getZ(i);if(y<0)y+=16;

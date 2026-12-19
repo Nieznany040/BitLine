@@ -122,7 +122,7 @@ const UJ={witaj:{r:9,h:2.1,ox:0,oy:-95,fov:40},glowne:{r:9.2,h:2.9,ox:-380,oy:-2
 const u={...UJ.witaj};let kat=2.5;
 const kameraOrg=kamera;
 const LOT={a:false,t:0,dur:1.5,p:new THREE.Vector3(),l:new THREE.Vector3(),f:40,ox:0,oy:0};
-kamera=function(dt){kameraOrg(dt);if(stan==='menu'){const gar=EKRAN==='garaz';if(car.visible===gar)car.visible=!gar;if(gar)podgladKlatka(Math.min(dt,.05));}else if(!car.visible)car.visible=true;
+kamera=function(dt){kameraOrg(dt);if(stan==='menu'){const gar=EKRAN==='garaz'&&!PV.off;if(car.visible===gar)car.visible=!gar;if(gar)try{podgladKlatka(Math.min(dt,.05));}catch(e){PV.off=true;}}else if(!car.visible)car.visible=true;
   if(LOT.a){LOT.t+=Math.min(dt,.05);const x=Math.min(1,LOT.t/LOT.dur);window.LOTUKR=x<.72;const e=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,d=new THREE.Vector3();camera.getWorldDirection(d);
     const tg=camera.position.clone().addScaledVector(d,30);camera.position.lerpVectors(LOT.p,camera.position,e);tg.lerpVectors(LOT.l,tg,e);camera.lookAt(tg);
     camera.fov=LOT.f+(camera.fov-LOT.f)*e;camera.setViewOffset(1600,900,LOT.ox*(1-e),LOT.oy*(1-e),1600,900);camera.updateProjectionMatrix();
@@ -200,14 +200,16 @@ const PV={w:520,h:232,sc:new THREE.Scene(),cam:new THREE.PerspectiveCamera(28,52
 PV.rt=new THREE.WebGLRenderTarget(PV.w,PV.h);PV.buf=new Uint8ClampedArray(PV.w*PV.h*4);PV.ctx=PV.cv.getContext('2d');PV.img=new ImageData(PV.buf,PV.w,PV.h);
 PV.sc.add(new THREE.HemisphereLight(0xffffff,0x50606c,.95));{const d=new THREE.DirectionalLight(0xffffff,.85);d.position.set(4,7,5);PV.sc.add(d);}
 PV.cam.position.set(0,1.7,7.3);PV.cam.lookAt(0,.65,0);
-function podgladKlatka(dt){if(EKRAN!=='garaz'||document.hidden)return;
+function podgladKlatka(dt){if(PV.off||EKRAN!=='garaz'||document.hidden)return;
   const kl=AUTO+JSON.stringify(LAKIER.pobierz(AUTO));
   if(kl!==PV.klucz){PV.klucz=kl;if(PV.g)PV.sc.remove(PV.g);PV.g=budujAuto(AUTO);PV.sc.add(PV.g);}
   PV.t+=dt;PV.g.rotation.y=PV.t*.8+.6;
   if(++PV.n%2)return;
   const ca=renderer.getClearAlpha(),cc=renderer.getClearColor(new THREE.Color());
-  renderer.setRenderTarget(PV.rt);renderer.setClearColor(0x000000,0);renderer.clear();renderer.render(PV.sc,PV.cam);renderer.setRenderTarget(null);renderer.setClearColor(cc,ca);
-  renderer.readRenderTargetPixels(PV.rt,0,0,PV.w,PV.h,PV.buf);PV.ctx.putImageData(PV.img,0,0);}
+  try{renderer.setRenderTarget(PV.rt);renderer.setClearColor(0x000000,0);renderer.clear();renderer.render(PV.sc,PV.cam);
+    renderer.readRenderTargetPixels(PV.rt,0,0,PV.w,PV.h,PV.buf);PV.ctx.putImageData(PV.img,0,0);}
+  catch(e){PV.off=true;PV.cv.style.display='none';}   /* karta nie pozwala na odczyt – podgląd wyłączony, auto widać w scenie */
+  finally{try{renderer.setRenderTarget(null);renderer.setClearColor(cc,ca);}catch(e){}}}
 lakierUI();
 window.__LOT=LOT;
 })();
