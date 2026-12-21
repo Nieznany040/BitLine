@@ -1742,11 +1742,12 @@ function kamera(dt){cienAuta();const v=Math.hypot(A.vx,A.vz),q=Math.min(1,v/(P.v
   const fpp=KOKPIT.wl&&stan!=='menu';document.getElementById('ekran').classList.toggle('fpp',fpp);car.visible=!fpp;
   if(fpp){CIEN_AUTA.visible=false;PLOMIEN.visible=false;}else CIEN_AUTA.visible=true;
   const ax=car.position.x,az=car.position.z,ah=car.rotation.y,ay=car.position.y;
-  if(camH===null||dt>=1){camH=ah;camY=ay;}else{camH+=Math.atan2(Math.sin(ah-camH),Math.cos(ah-camH))*Math.min(1,dt*3.2);camY+=(ay-camY)*Math.min(1,dt*6);}
+  if(camH===null||dt>=1){camH=ah;camY=ay;}else{const vs=Math.hypot(A.vx,A.vz),hv=vs>6?Math.atan2(-A.vx,-A.vz):ah,wk=Math.min(.6,(vs-6)/40*(A.dryf?.6:.3)),hc=ah+Math.atan2(Math.sin(hv-ah),Math.cos(hv-ah))*Math.max(0,wk);   /* kamera patrzy między kierunkiem nadwozia a kierunkiem ruchu (w poślizgu bardziej wzdłuż toru jazdy) */
+    camH+=Math.atan2(Math.sin(hc-camH),Math.cos(hc-camH))*(1-Math.exp(-Math.min(dt,.1)*(3.4+2.2*q)));camY+=(ay-camY)*(1-Math.exp(-Math.min(dt,.1)*5));}
   const fx=-Math.sin(camH),fz=-Math.cos(camH),odl=10+2.5*q,gy=camY;
   camera.position.set(ax-fx*odl,gy+7.4,az-fz*odl);cel.set(ax+fx*9,gy+.6,az+fz*9);camera.lookAt(cel);
   const fov=52+10*q+Math.max(0,DYN.aL)*.35-Math.min(0,DYN.aL)*.12;if(Math.abs(camera.fov-fov)>.05)camera.fov+=(fov-camera.fov)*Math.min(1,dt*2.4);
-  if(!(KOKPIT.wl&&stan!=='menu')&&stan!=='menu'){camera.position.x+=-fz*DYN.roll*-18;camera.position.z+=fx*DYN.roll*-18;camera.position.y+=DYN.pitch*-14;camera.lookAt(cel);camera.rotateZ(DYN.roll*.55);}
+  if(!(KOKPIT.wl&&stan!=='menu')&&stan!=='menu'){camera.position.y+=DYN.pitch*-8;camera.lookAt(cel);camera.rotateZ(DYN.roll*.3);}
   if(stan==='menu')camera.setViewOffset(1600,900,-430,-40,1600,900);else camera.clearViewOffset();
   if(fpp){const hd=car.rotation.y,dx=-Math.sin(hd),dz=-Math.cos(hd),ey=car.position.y+KOKPIT.wys();
     camera.position.set(car.position.x+dx*.3+dz*.28,ey,car.position.z+dz*.3-dx*.28);cel.set(camera.position.x+dx*20,ey-.9,camera.position.z+dz*20);camera.lookAt(cel);

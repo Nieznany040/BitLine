@@ -2,7 +2,7 @@
 // Bez biblioteki 3D i bez strony (DOM): ten sam plik liczy przejazd w przeglądarce i na serwerze,
 // więc te same klawisze (powtórka) dają dokładnie ten sam czas.
 // Uwaga: każda zmiana, która wpływa na czas przejazdu, wymaga podniesienia KRT_FIZYKA_WERSJA.
-var KRT_FIZYKA_WERSJA = 4;
+var KRT_FIZYKA_WERSJA = 5;
 var KRT_DT = 1 / 60;
 var KRT_P = Object.freeze({vmax:160,przysp:6.48,hamulec:19,skret:2.5,przyczep:7.0,przyczepDrift:1.9,przyczepReczny:0.9,progDriftu:0.22,odzysk:0.3,pobocze:1.2,bandaStrata:0.15,gazDrift:0.85,teren:1,tempoSkretu:7});
 
@@ -101,7 +101,7 @@ function KRT_SYMULACJA(T, zd) {
       var uz = Math.min(0.9, aWzd / (P.hamulec * 1.15));
       var rcap = P.przyczep * 1.35 * (1 + 0.00012 * v * v) * nawG * Math.sqrt(1 - uz * uz * 0.6) / Math.max(v, 5);
       var dem = A.skretW * P.skret * ks * (vL < -0.5 ? -1 : 1), adem = Math.abs(dem);
-      if (!A.dryf && !we.reczny && adem > rcap) { A.pod = adem / rcap; dem = (dem < 0 ? -1 : 1) * rcap; if (vL > 0) vL *= 1 - Math.min(0.7, (A.pod - 1) * 0.7) * DT; }
+      if (!A.dryf && !we.reczny && adem > rcap) { A.pod = adem / rcap; dem = (dem < 0 ? -1 : 1) * rcap; }   /* podsterowność tylko poszerza łuk – nie odbiera prędkości */
       else A.pod = (A.dryf || we.reczny) ? 0 : adem / rcap;
       A.rw += (dem - A.rw) * Math.min(1, DT * 8);   /* bezwładność nadwozia: skręt narasta płynnie, nie „na szynach” */
       A.h += A.rw * DT;
@@ -119,7 +119,7 @@ function KRT_SYMULACJA(T, zd) {
       if (poza) g *= trawa ? TRAWA : 0.7;
       // żwir od pobocza: zewnętrzne ~60% wewnętrznej połowy drogi; przyczepność ×0,8 (−20%)
       for (var q = 0; q < SYF.length; q++) { if (A.idx >= SYF[q][0] && A.idx <= SYF[q][1] && off * SYF[q][2] > wDrogi(A.idx) * 0.2) { g *= SYF_G; break; } }
-      var vB2 = vB * Math.exp(-g * DT); var vPrzed = Math.hypot(vL, vB); vL += Math.sign(vL || 1) * Math.abs(vB - vB2) * P.odzysk; vB = vB2;
+      var vB2 = vB * Math.exp(-g * DT); var vPrzed = Math.hypot(vL, vB); vL += Math.sign(vL || 1) * Math.abs(vB - vB2) * ((A.dryf || we.reczny) ? P.odzysk : 1);   /* w zakręcie na przyczepności boczna prędkość przechodzi w jazdę do przodu – bez utraty prędkości */ vB = vB2;
       var vPo = Math.hypot(vL, vB); if (vPo > vPrzed && vPo > 0.01) { var kk = vPrzed / vPo; vL *= kk; vB *= kk; }
       if (A.dryf || we.reczny) vL *= 1 - Math.min(0.6, Math.abs(A.poslizg)) * 0.45 * DT;
       A.vx = fx * vL + rx * vB; A.vz = fz * vL + rz * vB;
