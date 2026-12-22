@@ -128,6 +128,7 @@ kamera=function(dt){kameraOrg(dt);if(stan==='menu'){const gar=EKRAN==='garaz'&&!
     camera.fov=LOT.f+(camera.fov-LOT.f)*e;camera.setViewOffset(1600,900,LOT.ox*(1-e),LOT.oy*(1-e),1600,900);camera.updateProjectionMatrix();
     if(x>=1){LOT.a=false;if(stan!=='menu')camera.clearViewOffset();menu.classList.remove('odlot');}return;}
   const wm=stan==='menu';$('ekran').classList.toggle('wmenu',wm);if(!wm)return;
+  if(EKRAN==='tuning'&&window.GAR3D&&GAR3D.aktywny){GAR3D.kamera(dt);return;}
   const wit=okl.style.display!=='none'&&!okl.classList.contains('znika')&&!okl.classList.contains('laduje'),c=UJ[wit?'witaj':EKRAN],k=Math.min(1,dt*3.5);
   for(const n in u)u[n]+=(c[n]-u[n])*k;kat+=Math.min(dt,.05)*0.22;
   const p=car.position,a=car.rotation.y+kat;
@@ -212,4 +213,5 @@ function podgladKlatka(dt){if(PV.off||EKRAN!=='garaz'||document.hidden)return;
   finally{try{renderer.setRenderTarget(null);renderer.setClearColor(cc,ca);}catch(e){}}}
 lakierUI();
 window.__LOT=LOT;
+window.__MENU={pokaz:e=>pokaz(e),odswiez:()=>odswiez(),ekran:()=>EKRAN,u:u,UJ:UJ};
 })();

@@ -28,7 +28,13 @@ var KRT_AUTA = Object.freeze({
   busik:  {vmax:118, przysp:3.1, hamulec:12.5, skret:1.85, przyczep:5.8, przyczepDrift:2.6,  przyczepReczny:1.2, gazDrift:1.2, teren:0.85, pobocze:1.4, tempoSkretu:4.5},
   traktor:{vmax:48,  przysp:2.2, hamulec:8,    skret:1.7,  przyczep:10,  przyczepDrift:5,    przyczepReczny:3,   progDriftu:0.4,  gazDrift:1,   teren:1.3,  pobocze:0.15, tempoSkretu:3.5}
 });
-var KRT_PARAMETRY = function (auto) { var p = {}, k; for (k in KRT_P) p[k] = KRT_P[k]; var r = KRT_AUTA[auto] || {}; for (k in r) p[k] = r[k]; return Object.freeze(p); };
+var KRT_PARAMETRY = function (auto) { var p = {}, k; for (k in KRT_P) p[k] = KRT_P[k]; var r = KRT_AUTA[auto] || {}; for (k in r) p[k] = r[k];
+  /* tuning gracza (poziomy 0–3): globalna KRT_TUN[auto] = {silnik,turbo,wydech,hamulce,zaw,opony}; serwer i testy go nie mają = auto seryjne */
+  var tn = (typeof KRT_TUN !== 'undefined') && KRT_TUN[auto];
+  if (tn) { var si = tn.silnik | 0, tu = tn.turbo | 0, wy = tn.wydech | 0, ha = tn.hamulce | 0, za = tn.zaw | 0, op = tn.opony | 0;
+    p.vmax *= 1 + 0.02 * si + 0.005 * wy; p.przysp *= 1 + 0.02 * si + 0.025 * tu + 0.01 * wy; p.hamulec *= 1 + 0.04 * ha;
+    p.skret *= 1 + 0.025 * za; p.tempoSkretu *= 1 + 0.04 * za; p.przyczep *= 1 + 0.04 * op; p.przyczepDrift *= 1 + 0.02 * op; }
+  return Object.freeze(p); };
 
 // T – dane trasy (np. TRASA_BRZYSKA_2026), zd – zdarzenia dla gry (dźwięk, komunikaty); pośrednik może ich nie podawać
 function KRT_SYMULACJA(T, zd) {

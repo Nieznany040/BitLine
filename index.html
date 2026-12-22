@@ -7,6 +7,9 @@
 <!-- podgląd linku na Facebooku / Messengerze / WhatsAppie (Open Graph) – grafika 1200×630 z folderu grafika_fb -->
 <meta name="description" content="BitLine Rally – nowe odcinki i nowe auta">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="BitLine Rally">
+<meta property="og:image" content="okladka_fb.jpg">
+<link rel="shortcut icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
@@ -247,6 +250,7 @@ body.obrocony #obroc{display:none!important}   /* obraz już obrócony – plans
 <style>.auto{padding:8px 10px}.auto b{font-size:17px;margin:0 0 3px}.auto span{display:block!important;font-size:11.5px;line-height:14px}.auto span br{display:inline!important}
 #menu h1{font-size:52px;margin-top:30px}.auta{margin-bottom:16px}.rozdz,.tiki{margin-bottom:10px}#menu .przyciski{margin-top:12px}#menu .odcStrz{top:122px}</style>
 <link rel="stylesheet" href="makieta/menu.css">
+<link rel="stylesheet" href="makieta/sklep.css">
 <style>#dotyk.start{background:none!important;box-shadow:none!important;border-radius:0}</style>
 <style id="hud2">
 /* HUD 2: Orbitron do liczb, Rajdhani do napisów, szklane panele */
@@ -1852,6 +1856,7 @@ const SIL={rpm:900,bieg:1,zmiana:0,zmMax:.16,kier:'gora',nr:0,gazPrzed:false,str
 const BIEG_VMAX=[45,70,93,115,138,160];      // km/h przy 7000 obr./min na kolejnych biegach
 function obrotyNaBiegu(kmh,b){return 7000*kmh/(BIEG_VMAX[b-1]*P.vmax/160);}   /* przełożenia rozciągnięte do prędkości maks. auta */
 function silnikKrok(dt){
+  if(window.TUNPODGL&&TUNPODGL(dt))return;   /* podgląd dźwięku w garażu tuningowym */
   const kmh=Math.hypot(A.vx,A.vz)*3.6;
   const we=stan==='jazda'&&!START.trzymaj?(A.we||{gaz:false}):wejscie();
   const gaz=!!we.gaz&&stan!=='meta'&&stan!=='menu';
@@ -1961,9 +1966,9 @@ function nuta(t,typ,f0,f1,glos,dl,atak){const ctx=DZW.ctx,o=ctx.createOscillator
 /* stuknięcie lewarka w kulisie (syntezowane): w górę krótkie i suche, w dół głębsze */
 function dzwiekBieg(k){if(!DZW.ok||DZW.wycisz||stan==='menu')return;const ctx=DZW.ctx,t=ctx.currentTime+(k==='gora'?.07:.1),o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(k==='gora'?170:120,t);o.frequency.exponentialRampToValueAtTime(48,t+.09);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g);g.connect(DZW.master);o.start(t);o.stop(t+.15);
   const n=ctx.createBufferSource(),len=Math.floor(ctx.sampleRate*.05),b=ctx.createBuffer(1,len,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);n.buffer=b;f.type='bandpass';f.frequency.value=k==='gora'?2600:1700;f.Q.value=1.2;const g2=ctx.createGain();g2.gain.value=.16;n.connect(f);f.connect(g2);g2.connect(DZW.master);n.start(t);}
-function dzwiekAktualizuj(gaz){if(!DZW.ok)return;const ctx=DZW.ctx,t=ctx.currentTime,cisza=DZW.wycisz||stan==='menu';
+function dzwiekAktualizuj(gaz){if(!DZW.ok)return;const ctx=DZW.ctx,t=ctx.currentTime,cisza=DZW.wycisz||(stan==='menu'&&!window.TUNPODGLON);
   if(ctx.state!=='running')ctx.resume();
-  if(DZW.auto!==AUTO&&stan!=='menu')budujSilnik();
+  if(DZW.auto!==AUTO&&(stan!=='menu'||window.TUNPODGLON))budujSilnik();
   const rpm=Math.max(800,SIL.rpm),S=DZW.sil,p=DZW.prof;
   /* dwie sąsiednie pętle przenikane w skali logarytmicznej, tempo dopasowane do obrotów */
   let j=S.findIndex(e=>e.rpm>=rpm),ia,ib,u=0;if(j<0)ia=ib=S.length-1;else if(j===0)ia=ib=0;else{ia=j-1;ib=j;u=Math.log(rpm/S[ia].rpm)/Math.log(S[ib].rpm/S[ia].rpm);}
@@ -1971,10 +1976,12 @@ function dzwiekAktualizuj(gaz){if(!DZW.ok)return;const ctx=DZW.ctx,t=ctx.current
   DZW.silLp.frequency.setTargetAtTime(gaz?3200+rpm*1.1:700+rpm*.25,t,.07);
   DZW.silG.gain.setTargetAtTime(cisza?0:1.5*(gaz?.62:.34)*(.45+.55*Math.min(1,rpm/7000)),t,.06);
   /* turbo: ciśnienie rośnie pod gazem, przy puszczeniu gazu albo zmianie biegu upust „pssz” */
-  if(p.turbo){const cel=gaz&&rpm>3000&&SIL.zmiana<=0?Math.min(1,(rpm-3000)/2500):0;
-    if(!cisza&&DZW.turbo>.55&&((DZW.gazPrzed&&!gaz)||SIL.bieg>DZW.bieg)){graj(los(['bov1','bov2']),.7*DZW.turbo,.9+Math.random()*.2);DZW.turbo=.1;}
+  const TN=window.EKO?EKO.poz(AUTO):null,tw=p.turbo||(TN&&TN.turbo>0);
+  if(tw){const cel=gaz&&rpm>3000&&SIL.zmiana<=0?Math.min(1,(rpm-3000)/2500):0;
+    if(!cisza&&DZW.turbo>.55&&((DZW.gazPrzed&&!gaz)||SIL.bieg>DZW.bieg)){(window.TUNBOV&&TUNBOV(DZW.turbo))||graj(los(['bov1','bov2']),.7*DZW.turbo,.9+Math.random()*.2);DZW.turbo=.1;}
     DZW.turbo+=(cel-DZW.turbo)*(cel>DZW.turbo?.07:.2);}else DZW.turbo=0;
-  DZW.gwizd.o.frequency.setTargetAtTime(1500+DZW.turbo*3600,t,.08);DZW.gwizd.g.gain.setTargetAtTime(cisza?0:DZW.turbo*DZW.turbo*.035,t,.08);
+  DZW.gwizd.o.frequency.setTargetAtTime(1500+DZW.turbo*3600,t,.08);DZW.gwizd.g.gain.setTargetAtTime(cisza?0:DZW.turbo*DZW.turbo*.035*((TN&&TN.turbo>0)?.35:1),t,.08);
+  if(window.TUNDZW)TUNDZW(rpm,gaz,cisza,t);
   if(!cisza&&SIL.bieg!==DZW.bieg){trzask(t,'bandpass',1900,900,.22,.05,4);nuta(t+.012,'square',150,70,.12,.06);}   /* szczęk skrzyni */
   DZW.bieg=SIL.bieg;DZW.gazPrzed=gaz;
   /* opony, śnieg i wiatr */
@@ -1984,7 +1991,7 @@ function dzwiekAktualizuj(gaz){if(!DZW.ok)return;const ctx=DZW.ctx,t=ctx.current
   const sn=A.wPowietrzu?0:Math.min(1,v/22)*(off>pol+.8?.75:.07+Math.min(.3,Math.abs(A.poslizg||0)));
   DZW.chrzest.g.gain.setTargetAtTime(cisza?0:sn,t,.06);DZW.chrzest.src.playbackRate.setTargetAtTime(.7+Math.min(v,45)/60,t,.1);
   DZW.wiatr.g.gain.setTargetAtTime(cisza?0:Math.min(1,v/45)**2*(A.wPowietrzu?.55:.3),t,.12);DZW.wiatr.src.playbackRate.setTargetAtTime(.8+Math.min(v,45)/90,t,.15);}
-function dzwiekStrzal(){if(!DZW.ok||DZW.wycisz)return;graj(los(['bf1','bf2','bf3','bf4']),.55+Math.random()*.3,.9+Math.random()*.25);}
+function dzwiekStrzal(){if(!DZW.ok||DZW.wycisz)return;const w=window.EKO?EKO.poz(AUTO).wydech|0:0;graj(los(['bf1','bf2','bf3','bf4']),(.55+Math.random()*.3)*(1+.22*w),(.9+Math.random()*.25)-.07*w);}
 setInterval(()=>{if(DZW.ok)dzwiekAktualizuj(SIL.gazPrzed);},40);   /* dźwięk niezależny od klatek obrazu (nie przerywa się przy spadkach płynności) */
 addEventListener('keydown',e=>{if(e.code==='KeyM'){DZW.wycisz=!DZW.wycisz;pokazKomunikat(DZW.wycisz?'DŹWIĘK WYŁĄCZONY':'DŹWIĘK WŁĄCZONY');}});
 ['keydown','touchstart','touchend','mousedown','click'].forEach(ev=>addEventListener(ev,()=>{dzwiekStart();},{passive:true,capture:true}));   /* przeglądarki pozwalają grać dopiero po pierwszym kliknięciu / dotknięciu / klawiszu; capture – działa też przy pisaniu nicku i klucza w oknie logowania */
@@ -2136,7 +2143,9 @@ document.fonts.ready.then(()=>{nowyPrzejazd();stan='menu';kamera(1);zamrozStatyc
   if(QS.get('test')){const w=window.testPrzejazd(+QS.get('test')>1?+QS.get('test'):120);document.title='TEST '+JSON.stringify(w);}
   else if(QS.get('kadr')){window.testKadr(+QS.get('kadr'));{const qi=QS.get('i');if(qi){const ii=qi==='most'?IB:qi==='szyk'?CH_I:qi==='meta'?META_I:qi==='start'?START_I:+qi;const sm=samples[ii];A.x=sm.p.x;A.z=sm.p.z;A.idx=ii;A.vx=A.vz=0;A.h=Math.atan2(-sm.d.x,-sm.d.z);car.position.set(A.x,A.y,A.z);car.rotation.set(0,A.h,0);for(let k=0;k<400;k++)kamera(1/60);renderer.render(scene,camera);}}const z=+(QS.get('zoom')||0);if(z){const d=new THREE.Vector3();camera.getWorldDirection(d);const cel=car.position.clone().add(new THREE.Vector3(+(QS.get('dx')||0),0,+(QS.get('dz')||0)));const t=cel.clone().sub(camera.position).dot(d);camera.position.copy(cel).addScaledVector(d,-t);camera.zoom=z;camera.updateProjectionMatrix();}dopasuj();renderer.render(scene,camera);}});
 </script>
+<script src="makieta/sklep.js"></script>
 <script src="makieta/menu.js"></script>
+<script src="makieta/sklep_ui.js"></script>
 <script src="makieta/wysokosc.js"></script>
 </body>
 </html>
