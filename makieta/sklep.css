@@ -41,7 +41,7 @@
 #nagroda .nSaldo{margin-top:6px;font-size:14px;color:#a9c4e4;opacity:0;animation:nwWej .4s ease-out both}
 @keyframes nwWej{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 /* okno wyzwań */
-#menu #wyzOkno{display:none;position:absolute;inset:0;z-index:60;background:rgba(4,9,20,.9);backdrop-filter:blur(6px)}
+#menu #wyzOkno{display:none;position:absolute;inset:0;z-index:60;background:rgba(4,9,20,.9);}
 #menu #wyzOkno.on{display:block;animation:ekrWej .25s ease-out}
 #wyzOkno .wp{position:absolute;left:50%;top:50%;width:760px;transform:translate(-50%,-50%);padding:34px 40px;background:#0b1a33;border:2px solid #2c4a73;border-radius:18px}
 #wyzOkno h3{margin:0;font-size:38px;font-style:italic;color:#ffd23f}

@@ -63,15 +63,15 @@ function pyl(){const g=new T.BufferGeometry();g.setAttribute('position',new T.Bu
     fragmentShader:'uniform sampler2D map;uniform vec3 kolor;varying float vA;void main(){gl_FragColor=vec4(kolor,texture2D(map,gl_PointCoord).a*vA);}'});
   const o=new T.Points(g,m);o.frustumCulled=false;scene.add(o);return o;}
 function pylKrok(dt){const v=Math.hypot(A.vx,A.vz),h=car.rotation.y,fx=-Math.sin(h),fz=-Math.cos(h),rx=-fz,rz=fx;
-  const pobocze=(()=>{const s=samples[A.idx],n=nrm(s);return Math.abs((A.x-s.p.x)*n.x+(A.z-s.p.z)*n.z)>wDrogi(A.idx)/2+.2;})();
+  let pobocze;{const s=samples[A.idx],n=nrm(s);pobocze=Math.abs((A.x-s.p.x)*n.x+(A.z-s.p.z)*n.z)>wDrogi(A.idx)/2+.2;}
   if(stan!=='menu'&&!GRA_PAUZA&&!A.wPowietrzu&&v>4){reszta+=dt*v*(pobocze?5:A.dryf?4.5:1.6);}
   while(reszta>=1){reszta--;const c=czast[ip];ip=(ip+1)%NP;const bok=(Math.random()<.5?-1:1)*(.75+Math.random()*.25);
     c.x=car.position.x-fx*1.7+rx*bok;c.z=car.position.z-fz*1.7+rz*bok;c.y=car.position.y+.18;
     const w=pobocze?.34:.18;c.vx=fx*v*w+rx*bok*(.6+Math.random()*1.4);c.vz=fz*v*w+rz*bok*(.6+Math.random()*1.4);c.vy=.5+Math.random()*(pobocze?2.6:1.4);
     c.t=c.T=.55+Math.random()*.5;c.r=(pobocze?.34:.17)+Math.random()*.2;}
-  czast.forEach((c,i)=>{if(c.t>0){c.t-=dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.z+=c.vz*dt;c.vx*=1-dt*1.8;c.vz*=1-dt*1.8;c.vy-=dt*2.4;}
-    const k=Math.max(0,c.t/c.T);pp[i*3]=c.x;pp[i*3+1]=c.t>0?c.y:-9;pp[i*3+2]=c.z;pa[i]=k*.55;ps[i]=c.r*(1+(1-k)*2.4);});
-  for(const n of ['position','a','s'])PYL.geometry.attributes[n].needsUpdate=true;}
+  for(let i=0;i<czast.length;i++){const c=czast[i];if(c.t>0){c.t-=dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.z+=c.vz*dt;c.vx*=1-dt*1.8;c.vz*=1-dt*1.8;c.vy-=dt*2.4;}
+    const k=Math.max(0,c.t/c.T);pp[i*3]=c.x;pp[i*3+1]=c.t>0?c.y:-9;pp[i*3+2]=c.z;pa[i]=k*.55;ps[i]=c.r*(1+(1-k)*2.4);}
+  {const at=PYL.geometry.attributes;at.position.needsUpdate=at.a.needsUpdate=at.s.needsUpdate=true;}}
 /* reflektory: poświata lamp i plama światła na drodze */
 const wymiary={};
 function obrysAuta(){if(wymiary[AUTO])return wymiary[AUTO];const r=car.rotation.clone(),p=car.position.clone();car.rotation.set(0,0,0);car.position.set(0,0,0);car.updateMatrixWorld(true);
@@ -112,10 +112,11 @@ const KOMP=sh(`uniform sampler2D t,b1,b2;uniform vec2 slonce;uniform float wid,p
     vec2 v=vU-.5;c*=1.0-dot(v,v)*.42;
     gl_FragColor=vec4(c,1.0);}`,{t:{value:null},b1:{value:null},b2:{value:null},slonce:{value:new T.Vector2()},wid:{value:0},promienie:{value:.5}});
 let RT=null,B=[],rw=0,rh=0;
-function cele(){const s=renderer.getDrawingBufferSize(new T.Vector2());if(s.x===rw&&s.y===rh)return;rw=s.x;rh=s.y;if(RT){RT.dispose();B.forEach(x=>x.dispose());}
+const _dbs=new T.Vector2();
+function cele(){const s=renderer.getDrawingBufferSize(_dbs);if(s.x===rw&&s.y===rh)return;rw=s.x;rh=s.y;if(RT){RT.dispose();B.forEach(x=>x.dispose());}
   const gl2=renderer.capabilities.isWebGL2,o={type:gl2?T.HalfFloatType:T.UnsignedByteType,minFilter:T.LinearFilter,magFilter:T.LinearFilter};
   const os=Object.assign({stencilBuffer:true},o);   /* bufor szablonowy: bez niego czarny obrys zalewa całe auto */
-  if(gl2){RT=new T.WebGLMultisampleRenderTarget(rw,rh,os);RT.samples=(window.ADP&&ADP.sk<.8)?2:4;}else RT=new T.WebGLRenderTarget(rw,rh,os);
+  if(gl2){RT=new T.WebGLMultisampleRenderTarget(rw,rh,os);RT.samples=((window.ADP&&ADP.sk<.8)||rw*rh>1500000)?2:4;}else RT=new T.WebGLRenderTarget(rw,rh,os);
   B=[6,6,14,14].map(d=>new T.WebGLRenderTarget(Math.round(rw/d),Math.round(rh/d),Object.assign({depthBuffer:false},o)));}
 function przebieg(mat,cel){quad.material=mat;renderer.setRenderTarget(cel);renderer.render(ks,kw);}
 function rozmyj(src,a,b){ROZM.uniforms.t.value=src;ROZM.uniforms.px.value.set(1/a.width,0);przebieg(ROZM,a);ROZM.uniforms.t.value=a.texture;ROZM.uniforms.px.value.set(0,1/a.height);przebieg(ROZM,b);}

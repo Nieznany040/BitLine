@@ -205,10 +205,17 @@ function podgladKlatka(dt){if(PV.off||EKRAN!=='garaz'||document.hidden)return;
   const kl=AUTO+JSON.stringify(LAKIER.pobierz(AUTO));
   if(kl!==PV.klucz){PV.klucz=kl;if(PV.g)PV.sc.remove(PV.g);PV.g=budujAuto(AUTO);PV.sc.add(PV.g);}
   PV.t+=dt;PV.g.rotation.y=PV.t*.8+.6;
+  /* odczyt pikseli asynchroniczny (PBO + fence): bez zatrzymywania GPU, więc menu nie przycina */
+  const gl=renderer.getContext(),as=PV.as||(PV.as={ok:!!(gl.fenceSync&&gl.createBuffer&&renderer.capabilities.isWebGL2),pbo:null,sync:null});
+  if(as.sync){try{const st=gl.clientWaitSync(as.sync,0,0);if(st===gl.ALREADY_SIGNALED||st===gl.CONDITION_SATISFIED){gl.deleteSync(as.sync);as.sync=null;gl.bindBuffer(gl.PIXEL_PACK_BUFFER,as.pbo);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,PV.buf);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);PV.ctx.putImageData(PV.img,0,0);}}catch(e){as.ok=false;as.sync=null;}}
+  if(as.sync)return;
   if(++PV.n%2)return;
   const ca=renderer.getClearAlpha(),cc=renderer.getClearColor(new THREE.Color());
   try{renderer.setRenderTarget(PV.rt);renderer.setClearColor(0x000000,0);renderer.clear();renderer.render(PV.sc,PV.cam);
-    renderer.readRenderTargetPixels(PV.rt,0,0,PV.w,PV.h,PV.buf);PV.ctx.putImageData(PV.img,0,0);}
+    let zrobione=false;
+    if(as.ok){try{if(!as.pbo){as.pbo=gl.createBuffer();gl.bindBuffer(gl.PIXEL_PACK_BUFFER,as.pbo);gl.bufferData(gl.PIXEL_PACK_BUFFER,PV.buf.byteLength,gl.STREAM_READ);}else gl.bindBuffer(gl.PIXEL_PACK_BUFFER,as.pbo);
+      gl.readPixels(0,0,PV.w,PV.h,gl.RGBA,gl.UNSIGNED_BYTE,0);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);as.sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();zrobione=true;}catch(e){as.ok=false;try{gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);}catch(e2){}}}
+    if(!zrobione){renderer.readRenderTargetPixels(PV.rt,0,0,PV.w,PV.h,PV.buf);PV.ctx.putImageData(PV.img,0,0);}}
   catch(e){PV.off=true;PV.cv.style.display='none';}   /* karta nie pozwala na odczyt – podgląd wyłączony, auto widać w scenie */
   finally{try{renderer.setRenderTarget(null);renderer.setClearColor(cc,ca);}catch(e){}}}
 lakierUI();

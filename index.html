@@ -254,15 +254,15 @@ body.obrocony #obroc{display:none!important}   /* obraz już obrócony – plans
 <style>#dotyk.start{background:none!important;box-shadow:none!important;border-radius:0}</style>
 <style id="hud2">
 /* HUD 2: Orbitron do liczb, Rajdhani do napisów, szklane panele */
-:root{--hn:'Orbitron','Chakra Petch',monospace;--ht:'Rajdhani','Chakra Petch',sans-serif;--ha:#7ee8ff;--hz:#ffc933;--hs:rgba(8,18,36,.62)}
+:root{--hn:'Orbitron','Chakra Petch',monospace;--ht:'Rajdhani','Chakra Petch',sans-serif;--ha:#7ee8ff;--hz:#ffc933;--hs:rgba(8,18,36,.74)}
 .hud{font-family:var(--ht);font-weight:700;letter-spacing:.06em;text-shadow:0 2px 10px #040a16}
-#ps{font-family:var(--ht);font-size:30px;font-weight:700;font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:12px 28px 12px 22px;background:linear-gradient(90deg,rgba(8,18,36,.82),rgba(8,18,36,.35));border-left:5px solid var(--ha);border-radius:4px 18px 18px 4px;transform:none;backdrop-filter:blur(6px)}
+#ps{font-family:var(--ht);font-size:30px;font-weight:700;font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:12px 28px 12px 22px;background:linear-gradient(90deg,rgba(8,18,36,.82),rgba(8,18,36,.35));border-left:5px solid var(--ha);border-radius:4px 18px 18px 4px;transform:none;}
 #ps small{font-family:var(--hn);font-size:12px;font-weight:500;letter-spacing:.14em;color:var(--ha);margin-top:7px}
 #czasL{right:46px;top:24px;font-family:var(--ht);font-size:16px;letter-spacing:.3em;color:var(--ha)}
-#czas{right:36px;top:44px;font-family:var(--hn);font-size:58px;font-weight:700;font-style:normal;letter-spacing:.02em;padding:6px 18px 6px 26px;background:var(--hs);border-radius:18px;border:1px solid rgba(126,232,255,.35);box-shadow:0 8px 28px #0006,inset 0 0 22px rgba(126,232,255,.08);text-shadow:0 0 18px rgba(126,232,255,.55);backdrop-filter:blur(6px)}
+#czas{right:36px;top:44px;font-family:var(--hn);font-size:58px;font-weight:700;font-style:normal;letter-spacing:.02em;padding:6px 18px 6px 26px;background:var(--hs);border-radius:18px;border:1px solid rgba(126,232,255,.35);box-shadow:0 8px 28px #0006,inset 0 0 22px rgba(126,232,255,.08);text-shadow:0 0 18px rgba(126,232,255,.55);}
 #czas:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--ha)}
 #delta{right:46px;top:134px;font-family:var(--hn);font-size:20px;font-weight:700;letter-spacing:.05em}
-#kmh{right:296px;bottom:40px;font-family:var(--hn);font-size:68px;font-weight:900;font-style:normal;padding:8px 22px 8px 26px;background:var(--hs);border-radius:20px;border:1px solid rgba(126,232,255,.35);box-shadow:0 8px 28px #0006;backdrop-filter:blur(6px);text-shadow:0 0 20px rgba(126,232,255,.5);min-width:150px;text-align:right}
+#kmh{right:296px;bottom:40px;font-family:var(--hn);font-size:68px;font-weight:900;font-style:normal;padding:8px 22px 8px 26px;background:var(--hs);border-radius:20px;border:1px solid rgba(126,232,255,.35);box-shadow:0 8px 28px #0006;text-shadow:0 0 20px rgba(126,232,255,.5);min-width:150px;text-align:right}
 #kmh small{font-family:var(--ht);font-size:20px;letter-spacing:.2em;color:var(--hz);margin-left:6px}
 #tytul{font-family:var(--hn);font-size:13px;font-weight:700;letter-spacing:.3em;color:var(--ha);bottom:56px;opacity:.9}
 #rank{font-family:var(--ht);font-size:15px;letter-spacing:.14em;bottom:26px}
@@ -277,12 +277,12 @@ body.obrocony #obroc{display:none!important}   /* obraz już obrócony – plans
 #swiatla b.zielone{box-shadow:inset 0 6px 14px #0009,0 0 0 4px #0a1020,0 0 28px 6px rgba(41,224,74,.7)}
 #swiatla b{width:74px;height:74px;box-shadow:inset 0 6px 14px #0009,0 0 0 4px #0a1020}
 #komunikat{top:360px}
-#komunikat span{display:inline-block;font-family:var(--ht);letter-spacing:.14em;padding:12px 34px;background:var(--hs);border:1px solid rgba(255,201,51,.5);border-radius:40px;backdrop-filter:blur(6px);box-shadow:0 8px 28px #0007}
+#komunikat span{display:inline-block;font-family:var(--ht);letter-spacing:.14em;padding:12px 34px;background:var(--hs);border:1px solid rgba(255,201,51,.5);border-radius:40px;box-shadow:0 8px 28px #0007}
 #obrotomierz{filter:invert(1) hue-rotate(180deg) drop-shadow(0 6px 18px #040a16);}
 #obrotomierz{image-rendering:auto!important;filter:drop-shadow(0 8px 22px #040a16)!important;opacity:1!important;width:290px!important;height:290px!important;right:20px!important;bottom:14px!important}
 #kmh{display:none!important}
 .dotykowy #obrotomierz{bottom:420px!important}
-#widokBtn{font-family:var(--ht);letter-spacing:.14em;background:var(--hs);border:1px solid rgba(126,232,255,.4);backdrop-filter:blur(6px)}
+#widokBtn{font-family:var(--ht);letter-spacing:.14em;background:var(--hs);border:1px solid rgba(126,232,255,.4);}
 #pauzaBtn{background:var(--hs);border:1px solid rgba(126,232,255,.5)!important;font-family:var(--hn)}
 .fpp #czas{top:44px}.fpp #delta{top:134px}
 .dotykowy #kmh{font-size:52px}
@@ -493,8 +493,8 @@ const W=16,H=9;   // proporcje obrazu (kadr niezależny od rozdzielczości); log
 /* automatyczne skalowanie rozdzielczości: gdy klatki trwają za długo, obraz renderuje się w mniejszej skali (rozciągany CSS-em), gdy jest zapas – wraca */
 var ADP={on:(()=>{try{return localStorage.getItem('brt_adapt')!=='0';}catch(e){return true;}})(),sk:1,ema:16.7,n:0,ost:0,blok:0};
 function rozdzPx(){const b=ROZDZ===1080?[1920,1080]:[1280,720];return [Math.round(b[0]*ADP.sk),Math.round(b[1]*ADP.sk)];}
-function adaptKrok(ms){if(!ADP.on||document.hidden)return;ADP.ema+=(Math.min(ms,80)-ADP.ema)*.07;if(++ADP.n<45)return;const t=performance.now();if(t-ADP.ost<1800)return;
-  let ns=ADP.sk;if(ADP.ema>24&&ADP.sk>.55){ns=Math.max(.55,ADP.sk-.1);ADP.blok=t+30000;}else if(ADP.ema<17.5&&ADP.sk<1&&t>ADP.blok){ns=Math.min(1,ADP.sk+.05);}
+function adaptKrok(ms){if(!ADP.on||document.hidden)return;ADP.ema+=(Math.min(ms,80)-ADP.ema)*.07;if(++ADP.n<30)return;const t=performance.now();if(t-ADP.ost<1000)return;
+  let ns=ADP.sk;if(ADP.ema>19.5&&ADP.sk>.5){ns=Math.max(.5,ADP.sk-(ADP.ema>28?.15:.1));ADP.blok=t+20000;}else if(ADP.ema<17.5&&ADP.sk<1&&t>ADP.blok){ns=Math.min(1,ADP.sk+.05);}
   if(ns!==ADP.sk){ADP.sk=Math.round(ns*100)/100;ADP.ost=t;ADP.n=25;renderer.setSize(...rozdzPx(),false);}}
 function adaptUstaw(w){ADP.on=w;try{localStorage.setItem('brt_adapt',w?'1':'0');}catch(e){}if(!w&&ADP.sk!==1){ADP.sk=1;renderer.setSize(...rozdzPx(),false);}ADP.ema=16.7;ADP.n=0;}
 const QS=new URLSearchParams(location.search), MAPA=false;
@@ -865,7 +865,9 @@ const KAFLE=[];
 const KAFEL_M=120;   // bok kafla instancji (m): 120 – o ok. 1000 obiektów mniej do przejścia w każdej klatce niż przy 60, bez zmiany wyglądu
 function zbudujWzory(){for(const n in WZORY){const w=WZORY[n];if(!w.poz.length)continue;const grupy=new Map();const p=new THREE.Vector3();
   for(const m of w.poz){p.setFromMatrixPosition(m);const k=Math.floor(p.x/KAFEL_M)+","+Math.floor(p.z/KAFEL_M);if(!grupy.has(k))grupy.set(k,{lista:[],x:(Math.floor(p.x/KAFEL_M)+.5)*KAFEL_M,z:(Math.floor(p.z/KAFEL_M)+.5)*KAFEL_M});grupy.get(k).lista.push(m);}
-  for(const g of grupy.values())for(const c of w.czesci){const im=new THREE.InstancedMesh(c.geo,c.mat,g.lista.length);g.lista.forEach((m,i)=>im.setMatrixAt(i,m));im.castShadow=c.cien&&/^(dab|swierk|brzoza|dom|stodola)/.test(n);   /* cień rzucają tylko drzewa i domy – drobnica bez cienia (mniej pracy, bez przycięć) */im.receiveShadow=c.odb;im.frustumCulled=false;im.userData.kafel=[g.x,g.z];scene.add(im);KAFLE.push(im);}}}
+  for(const g of grupy.values())for(const c of w.czesci){const im=new THREE.InstancedMesh(c.geo,c.mat,g.lista.length);g.lista.forEach((m,i)=>im.setMatrixAt(i,m));im.castShadow=c.cien&&/^(dab|swierk|brzoza|dom|stodola)/.test(n);   /* cień rzucają tylko drzewa i domy – drobnica bez cienia (mniej pracy, bez przycięć) */im.receiveShadow=c.odb;im.frustumCulled=false;im.userData.kafel=[g.x,g.z];im.userData.cien0=im.castShadow;scene.add(im);KAFLE.push(im);}}}
+/* cień tylko z kafli w zasięgu kamery cienia (80 m wokół auta): mniej wierzchołków w przebiegu cieni */
+function cienKafle(){const tx=sun.target.position.x,tz=sun.target.position.z,r=KAFEL_M/2+95;for(const im of KAFLE){if(!im.userData.cien0)continue;const [kx,kz]=im.userData.kafel;im.castShadow=Math.abs(kx-tx)<r&&Math.abs(kz-tz)<r;}}
 function pokazKafle(x,z,r){for(const im of KAFLE){const [kx,kz]=im.userData.kafel;im.visible=Math.abs(kx-x)<r+KAFEL_M/2&&Math.abs(kz-z)<r+KAFEL_M/2;}}
 // 5 dębów (po jednym na kolor liści) + 2 świerki; 3 domy
 function budujBrzoze(v){const g=new THREE.Group();const pn=new THREE.Mesh(GEO_PIEN,M(0xebe6da));pn.scale.set(.75,5.2,.75);pn.position.y=2.6;pn.castShadow=true;g.add(pn);
@@ -1745,7 +1747,7 @@ const SNIEG=(()=>{const n=1400,p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*
 const KOKPIT=KOKPIT3D(renderer);
 let camH=null,camY=null;
 function kamera(dt){cienAuta();const v=Math.hypot(A.vx,A.vz),q=Math.min(1,v/(P.vmax/3.6));
-  const fpp=KOKPIT.wl&&stan!=='menu';document.getElementById('ekran').classList.toggle('fpp',fpp);car.visible=!fpp;
+  const fpp=KOKPIT.wl&&stan!=='menu';if(fpp!==kamera._f){kamera._f=fpp;document.getElementById('ekran').classList.toggle('fpp',fpp);}car.visible=!fpp;
   if(fpp){CIEN_AUTA.visible=false;PLOMIEN.visible=false;}else CIEN_AUTA.visible=true;
   const ax=car.position.x,az=car.position.z,ah=car.rotation.y,ay=car.position.y;
   if(camH===null||dt>=1){camH=ah;camY=ay;}else{const vs=Math.hypot(A.vx,A.vz),hv=vs>6?Math.atan2(-A.vx,-A.vz):ah,wk=Math.min(.6,(vs-6)/40*(A.dryf?.6:.3)),hc=ah+Math.atan2(Math.sin(hv-ah),Math.cos(hv-ah))*Math.max(0,wk);   /* kamera patrzy między kierunkiem nadwozia a kierunkiem ruchu (w poślizgu bardziej wzdłuż toru jazdy) */
@@ -1761,8 +1763,8 @@ function kamera(dt){cienAuta();const v=Math.hypot(A.vx,A.vz),q=Math.min(1,v/(P.v
   if(!isFinite(camera.position.x+camera.position.y+camera.position.z)){camH=null;DYN.roll=DYN.pitch=DYN.aL=0;camera.position.set(ax,ay+8,az+10);camera.lookAt(ax,ay,az);}   /* zabezpieczenie przed NaN */
   camera.updateProjectionMatrix();
   pokazKafle(A.x+fx*75,A.z+fz*75,130);
-  {const a=SNIEG.geometry.attributes.position,t=Math.min(dt,.05);for(let i=0;i<a.count;i++){let x=a.getX(i),y=a.getY(i)-t*(2.2+(i%5)*.35),z=a.getZ(i);if(y<0)y+=16;
-     x=((x-A.x+30)%60+60)%60-30+A.x;z=((z-A.z+30)%60+60)%60-30+A.z;a.setXYZ(i,x+Math.sin(y+i)*t*.6,y,z);}a.needsUpdate=true;}
+  if(SNIEG.visible){const a=SNIEG.geometry.attributes.position,t=Math.min(dt,.05),ar=a.array,N=a.count;for(let i=0;i<N;i++){const j=i*3;let x=ar[j],y=ar[j+1]-t*(2.2+(i%5)*.35),z=ar[j+2];if(y<0)y+=16;
+     x=((x-A.x+30)%60+60)%60-30+A.x;z=((z-A.z+30)%60+60)%60-30+A.z;ar[j]=x+Math.sin(y+i)*t*.6;ar[j+1]=y;ar[j+2]=z;}a.needsUpdate=true;}
   {const sp=GRAFIKA.sunP;sun.position.set(ax+sp[0],sp[1],az+sp[2]);}sun.target.position.set(ax+fx*15,0,az+fz*15);
   duchPrzygas(fpp);}
 /* duch tuż przy aucie gracza nakładał się na nie (migotanie, wrażenie cofania) – z bliska znika, dalej pojawia się płynnie */
@@ -2107,7 +2109,7 @@ function petla(t){requestAnimationFrame(petla);if(window.PAUZA)return;   // PAUZ
   for(let i=0;i<80;i++){const k=kurz[i];if(k.t>0){k.t-=dt*1.4;k.x+=k.vx*dt;k.y+=k.vy*dt;k.z+=k.vz*dt;k.vy-=dt;}const sc=Math.max(0.001,k.t)*1.2+0.2*(k.t>0);
     _m.compose(_p.set(k.x,k.t>0?k.y:-9,k.z),_q.identity(),_s.set(sc,sc,sc));KURZ.setMatrixAt(i,_m);}KURZ.instanceMatrix.needsUpdate=true;
   TX_WODA.offset.y-=dt*0.08;   /* nurt strumienia */
-  kamera(dtv);hud(klatka++);if(klatka%(stan!=='menu'&&Math.hypot(A.vx,A.vz)<4?4:2)===0&&!(window.GAR3D&&GAR3D.aktywny))renderer.shadowMap.needsUpdate=true;GRAFIKA.rysuj(dt);KOKPIT.nalozenie();}
+  kamera(dtv);hud(klatka++);if(klatka%(stan!=='menu'&&Math.hypot(A.vx,A.vz)<4?4:2)===0&&!(window.GAR3D&&GAR3D.aktywny)){cienKafle();renderer.shadowMap.needsUpdate=true;}GRAFIKA.rysuj(dt);KOKPIT.nalozenie();}
 // ===================== POWTÓRKA: przeliczenie przejazdu z zapisanych klawiszy (to samo zrobi pośrednik) =====================
 window.odtworzPowtorke=function(z,maxKrokow=60*600){const zachowaj=stan;nowyPrzejazd();let i=0;
   for(let k=0;k<maxKrokow;k++){while(i+1<z.length&&z[i+1][0]<=k)i++;WE=z.length&&z[0][0]<=k?wePowt(z,i):{gaz:false,ham:false,skret:0,reczny:false};startKrok(DT);krok();if(meta)break;}

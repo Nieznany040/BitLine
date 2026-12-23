@@ -277,7 +277,10 @@ function glowa(camS){const o=RUCH.o;camS.rotateY(cam.rotation.y);camS.translateX
 function nalozenie(){if(!wl||stan==='menu'||window.LOTUKR)return;
   if(klatka%(ROZDZ===1080?4:6)===0){const p=car.position,h=car.rotation.y,dx=-Math.sin(h),dz=-Math.cos(h),y=p.y+1.35;
     lcam.position.set(p.x-dx*.6,y,p.z-dz*.6);lcam.lookAt(p.x-dx*20,y-1.1,p.z-dz*20);
-    renderer.setRenderTarget(RT);renderer.render(scene,lcam);renderer.setRenderTarget(null);}
+    /* lusterko widzi tylko 90 m za autem: kafle drzew/domów dalej niż to chowamy na czas tego przebiegu (mniej wywołań rysowania, brak skoku czasu klatki) */
+    const kaf=typeof KAFLE!=='undefined'?KAFLE:[],zap=[];for(const im of kaf){zap.push(im.visible);if(im.visible){const kk=im.userData.kafel;im.visible=Math.abs(kk[0]-p.x)<150&&Math.abs(kk[1]-p.z)<150;}}
+    renderer.setRenderTarget(RT);renderer.render(scene,lcam);renderer.setRenderTarget(null);
+    for(let i=0;i<kaf.length;i++)kaf[i].visible=zap[i];}
   const ac=renderer.autoClear;renderer.autoClear=false;renderer.clearDepth();renderer.render(sc,cam);renderer.autoClear=ac;}
 
 function przelacz(){wl=!wl;try{localStorage.setItem('brt_widok',wl?'1':'3');}catch(e){}camH=null;}
