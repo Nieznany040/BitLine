@@ -92,7 +92,10 @@ function KRT_SYMULACJA(T, zd) {
     // po mecie sterowanie dalej z wejścia (gra podaje dojazd do mety STOP); wynik i powtórka kończą się na linii mety
     var we = (S.stan === 'jazda' || S.stan === 'meta') ? WE : {gaz:false, ham:true, skret:0, reczny:false}; A.we = we;
     var vmax = P.vmax / 3.6;
-    A.skretW += Math.max(-DT * P.tempoSkretu, Math.min(DT * P.tempoSkretu, we.skret - A.skretW));
+    /* wysoka prędkość: kierownica reaguje wolniej i łagodniej (stabilne auto, bez „szarpnięcia" klawiszem) */
+    var vKier = Math.hypot(A.vx, A.vz), tSk = P.tempoSkretu / (1 + Math.max(0, vKier - 12) / 70);
+    if (Math.abs(we.skret) < Math.abs(A.skretW) || we.skret * A.skretW < 0) tSk *= 1.25;   /* powrót do prostej jest żwawszy */
+    A.skretW += Math.max(-DT * tSk, Math.min(DT * tSk, we.skret - A.skretW));
     var fx = -Math.sin(A.h), fz = -Math.cos(A.h), rx = -fz, rz = fx;
     var vL = A.vx * fx + A.vz * fz, vB = A.vx * rx + A.vz * rz;
     var v = Math.hypot(A.vx, A.vz);
@@ -106,7 +109,10 @@ function KRT_SYMULACJA(T, zd) {
       var aWzd = (we.ham && vL > 0.3) ? P.hamulec : (we.gaz ? P.przysp * Math.max(0, 1 - Math.max(0, vL) / vmax) : 0);
       var uz = Math.min(0.9, aWzd / (P.hamulec * 1.15));
       var rcap = P.przyczep * 1.35 * (1 + 0.00012 * v * v) * nawG * Math.sqrt(1 - uz * uz * 0.6) / Math.max(v, 5);
-      var dem = A.skretW * P.skret * ks * (vL < -0.5 ? -1 : 1), adem = Math.abs(dem);
+      /* pełny skręt przy dużej prędkości daje ok. 1,3× granicy przyczepności – skręt jest proporcjonalny w całym zakresie kierownicy, a nie „wszystko albo nic" */
+      var kHi = Math.max(0, Math.min(1, (v - 13) / 12)); kHi = kHi * kHi * (3 - 2 * kHi);
+      var skrMax = P.skret * ks; if (kHi > 0) skrMax += (Math.min(skrMax, rcap * 1.3) - skrMax) * kHi;
+      var dem = A.skretW * skrMax * (vL < -0.5 ? -1 : 1), adem = Math.abs(dem);
       if (!A.dryf && !we.reczny && adem > rcap) { A.pod = adem / rcap; dem = (dem < 0 ? -1 : 1) * rcap; }   /* podsterowność tylko poszerza łuk – nie odbiera prędkości */
       else A.pod = (A.dryf || we.reczny) ? 0 : adem / rcap;
       A.rw += (dem - A.rw) * Math.min(1, DT * 8);   /* bezwładność nadwozia: skręt narasta płynnie, nie „na szynach” */
