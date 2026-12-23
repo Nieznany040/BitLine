@@ -90,7 +90,7 @@ function zbudujGaraz(){const g=G.g=new THREE.Group();g.position.set(GX,0,GZ);g.v
   const su=new THREE.Mesh(new THREE.PlaneGeometry(22,26),L(0x161c28));su.rotation.x=Math.PI/2;su.position.y=6.6;g.add(su);
   /* belki sufitu i lampy */
   for(let i=-2;i<=2;i++)box(22,.3,.4,0,6.4,i*5,L(0x0e121b));
-  G.swiatla=[];for(const [x,z] of [[-4,-6],[4,-6],[-4,5],[4,5],[0,0]]){box(5.2,.1,.5,x,6.3,z,B(0xeaf6ff));const p=new THREE.PointLight(0xe6f0ff,.5,26,1.4);p.position.set(x,6,z);g.add(p);G.swiatla.push(p);}
+  G.swiatla=[];for(const [x,z,sw] of [[-4,-6,0],[4,-6,0],[-4,5,0],[4,5,0],[0,0,1]]){box(5.2,.1,.5,x,6.3,z,B(0xeaf6ff));if(!sw&&(x<0)!==(z<0))continue;const p=new THREE.PointLight(0xe6f0ff,.8,26,1.4);p.position.set(x,6,z);g.add(p);G.swiatla.push(p);}
   const sp=new THREE.SpotLight(0xffffff,.22,16,.62,.6,1);sp.position.set(0,6.2,0);sp.target.position.set(0,0,0);g.add(sp);g.add(sp.target);G.spot=sp;
   /* neon z logo na tylnej ścianie */
   const neon=tekst(1024,256,(x,w,h)=>{x.clearRect(0,0,w,h);x.font='italic 900 150px Arial';x.textAlign='center';x.textBaseline='middle';x.shadowColor='#7ee8ff';x.shadowBlur=34;x.fillStyle='#bff6ff';x.fillText('BITLINE',w/2-170,h/2-8);x.shadowColor='#ff8a1f';x.fillStyle='#ffc88a';x.fillText('GARAGE',w/2+250,h/2+4);});
@@ -195,6 +195,8 @@ bT.onclick=()=>{if(!EKO.mam(AUTO)){dzw('brak');toast('Najpierw odblokuj to auto 
 $('tWroc').onclick=()=>przejscie(()=>{M.pokaz('garaz');G.wyjdz();});
 /* wyjście z garażu innymi drogami (Esc, menu główne): sprzątanie świateł */
 setInterval(()=>{if(G.aktywny&&M.ekran()!=='tuning'&&!rol.dataset.zajeta)G.wyjdz();},200);
+/* rozgrzewka: pierwsze wejście do garażu nie kompiluje shaderów w trakcie animacji */
+setTimeout(()=>{const t=()=>{if(stan!=='menu'||G.aktywny||M.ekran()==='tuning')return;try{if(!G.g)zbudujGaraz();G.g.visible=true;renderer.compile(scene,camera);G.g.visible=false;}catch(e){}};if('requestIdleCallback' in window)requestIdleCallback(t,{timeout:4000});else t();},7000);
 window.__sklepUI={tuningOdsw,dzw,toast,wyzOdsw};
 dekoruj();
 })();

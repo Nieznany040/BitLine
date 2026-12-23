@@ -105,7 +105,7 @@ const ROZM=sh('uniform sampler2D t;uniform vec2 px;void main(){vec3 c=texture2D(
 const KOMP=sh(`uniform sampler2D t,b1,b2;uniform vec2 slonce;uniform float wid,promienie;
   float bark(float x){return x<.82?x:.82+.18*(1.0-exp(-(x-.82)/.18));}
   void main(){vec3 c=texture2D(t,vU).rgb;c+=texture2D(b1,vU).rgb*.45+texture2D(b2,vU).rgb*.7;
-    if(wid>0.0){vec2 d=(slonce-vU)/24.0,p=vU;vec3 s=vec3(0.0);float w=1.0;for(int i=0;i<24;i++){p+=d;s+=texture2D(b1,p).rgb*w;w*=.93;}c+=s*.09*wid*promienie;}
+    if(wid>0.0){vec2 d=(slonce-vU)/12.0,p=vU+d*fract(sin(dot(vU,vec2(12.9898,78.233)))*43758.5)*.9;vec3 s=vec3(0.0);float w=1.0;for(int i=0;i<12;i++){p+=d;s+=texture2D(b1,p).rgb*w;w*=.87;}s*=1.9;c+=s*.09*wid*promienie;}
     c=vec3(bark(c.r),bark(c.g),bark(c.b));
     float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.14);c=(c-.5)*1.07+.5;
     c+=vec3(-.012,-.002,.022)*(1.0-l);c*=mix(vec3(1.0),vec3(1.025,1.0,.965),l);
@@ -116,7 +116,7 @@ function cele(){const s=renderer.getDrawingBufferSize(new T.Vector2());if(s.x===
   const gl2=renderer.capabilities.isWebGL2,o={type:gl2?T.HalfFloatType:T.UnsignedByteType,minFilter:T.LinearFilter,magFilter:T.LinearFilter};
   const os=Object.assign({stencilBuffer:true},o);   /* bufor szablonowy: bez niego czarny obrys zalewa całe auto */
   if(gl2){RT=new T.WebGLMultisampleRenderTarget(rw,rh,os);RT.samples=(window.ADP&&ADP.sk<.8)?2:4;}else RT=new T.WebGLRenderTarget(rw,rh,os);
-  B=[4,4,10,10].map(d=>new T.WebGLRenderTarget(Math.round(rw/d),Math.round(rh/d),Object.assign({depthBuffer:false},o)));}
+  B=[6,6,14,14].map(d=>new T.WebGLRenderTarget(Math.round(rw/d),Math.round(rh/d),Object.assign({depthBuffer:false},o)));}
 function przebieg(mat,cel){quad.material=mat;renderer.setRenderTarget(cel);renderer.render(ks,kw);}
 function rozmyj(src,a,b){ROZM.uniforms.t.value=src;ROZM.uniforms.px.value.set(1/a.width,0);przebieg(ROZM,a);ROZM.uniforms.t.value=a.texture;ROZM.uniforms.px.value.set(0,1/a.height);przebieg(ROZM,b);}
 

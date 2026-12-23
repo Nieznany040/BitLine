@@ -378,7 +378,7 @@ body.obrocony #obroc{display:none!important}   /* obraz już obrócony – plans
     <button class="wroc" id="licznikBtn" style="left:80px">LICZNIK</button><button class="jedz">START WYŚCIGU ▶</button>
   </section>
   <section class="ekr" data-e="trasy"><div class="tlo" style="width:1200px"></div>
-    <div class="tytul">TRASY<small>Czternaście tras · PS9–PS12 to najtrudniejsze odcinki · specjalne: Magura Małastowska (GSMP) i Barbórka Biecz</small></div>
+    <div class="tytul">TRASY<small>Piętnaście tras · PS9–PS12 to najtrudniejsze odcinki · specjalne: Magura Małastowska (GSMP) i Barbórka Biecz</small></div>
     <div class="trasy" id="trasyLista"></div>
     <button class="wroc" data-do="glowne">◀ MENU</button>
   </section>
@@ -448,7 +448,9 @@ const TRASY=[
   {id:'magura',trud:5,km:3.61,tryb:'ta',nazwa:'MAGURA MAŁASTOWSKA',pora:'GSMP',nad:'GSMP · WYŚCIG GÓRSKI',opis:'GSMP · WYŚCIG GÓRSKI MAGURA MAŁASTOWSKA',rankTytul:'MAGURA MAŁASTOWSKA · GSMP · TWOJE NAJLEPSZE CZASY',
    pliki:['makieta/trasa_magura.js'],tr:'TRASA_MAGURA',otoczenie:'OTOCZENIE_MAGURA',pref:'magura_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.5,0.5],"most":545,"podbicia":[],"separatory":[[260,1],[860,-1],[1040,1],[2730,-1],[3270,-1],[3350,1]],"kibice":[[295,-1,8,3],[900,1,6,4],[1090,-1,6,4],[2770,1,6,4],[3305,-1,6,4],[3395,1,6,4],[40,-1,8,3],[3580,1,10,3]],"schodki":0,"szykana":1350,"szykanaOdwr":false,"trawa":0.3,"syf":[],"wys":[[0,552],[451,565],[902,594],[1354,615],[1805,636],[2256,684],[2708,703],[3159,729],[3610,744]]}},
   {id:'biecz',trud:3,km:2.06,tryb:'ta',nazwa:'BARBÓRKA BIECZ',pora:'SSP',nad:'SUPER SPRINT · BIECZ',opis:'SUPER SPRINT BIECKA BARBÓRKA · BIECZ',rankTytul:'BARBÓRKA BIECZ · SUPER SPRINT · TWOJE NAJLEPSZE CZASY',
-   pliki:['makieta/trasa_biecz.js'],tr:'TRASA_BIECZ',otoczenie:'OTOCZENIE_BIECZ',pref:'biecz_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.55,0.55],"most":1500,"podbicia":[],"separatory":[[430,1],[1250,1]],"kibice":[[40,-1,8,3],[300,1,6,4],[700,-1,8,3],[880,1,6,3],[1290,-1,6,4],[1700,1,6,4],[2000,-1,10,3]],"schodki":0,"szykana":520,"szykanaOdwr":false,"trawa":0.3,"syf":[],"wys":[[0,292],[500,292],[800,291],[1100,290],[1500,291],[1800,295],[2050,300]]}}
+   pliki:['makieta/trasa_biecz.js'],tr:'TRASA_BIECZ',otoczenie:'OTOCZENIE_BIECZ',pref:'biecz_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.55,0.55],"most":1500,"podbicia":[],"separatory":[[430,1],[1250,1]],"kibice":[[40,-1,8,3],[300,1,6,4],[700,-1,8,3],[880,1,6,3],[1290,-1,6,4],[1700,1,6,4],[2000,-1,10,3]],"schodki":0,"szykana":520,"szykanaOdwr":false,"trawa":0.3,"syf":[],"wys":[[0,292],[500,292],[800,291],[1100,290],[1500,291],[1800,295],[2050,300]]}},
+  {id:'biecki26',trud:1,km:0.6,tryb:'ta',nazwa:'RAJD BIECKI 2026',pora:'RB26',nad:'RAJD BIECKI 2026 · WĘGIERSKA – TUMIDAJSKIEGO',opis:'RAJD BIECKI 2026 · ODCINEK Z WĘGIERSKA DO TUMIDAJSKIEGO',rankTytul:'RAJD BIECKI 2026 · TWOJE NAJLEPSZE CZASY',
+   pliki:['makieta/trasa_biecki26.js'],tr:'TRASA_BIECKI26',otoczenie:'OTOCZENIE_BIECKI26',pref:'biecki26_',styl:{"wierny":true,"tol":4,"prostych":0,"szer":[0.55,0.55],"most":1500,"podbicia":[],"separatory":[[200,1],[420,-1]],"kibice":[[40,-1,8,3],[200,1,6,4],[330,-1,8,3],[480,1,6,3],[570,-1,6,4]],"schodki":0,"szykana":0,"szykanaOdwr":false,"trawa":0.3,"syf":[],"wys":[[0,279.9],[150,274],[300,267],[450,261],[596,255.2]]}}
 ];
 const TRUD=['','ŁATWY','UMIARKOWANY','ŚREDNI','TRUDNY','EKSTREMALNY'];
 const TRYBY={ea:'WCZESNY DOSTĘP',zawody:'ZAWODY',ta:'TIME ATTACK'};
@@ -526,7 +528,7 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;r
 document.getElementById('ekran').prepend(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fb4d6);scene.fog=new THREE.Fog(0x9fb4d6,45,170);
 scene.add(new THREE.HemisphereLight(0xc4d8ff,0x6a7490,0.78));
-const sun=new THREE.DirectionalLight(0xffc7a0,0.55);sun.castShadow=true;sun.shadow.mapSize.set(ROZDZ===1080?4096:2048,ROZDZ===1080?4096:2048);
+const sun=new THREE.DirectionalLight(0xffc7a0,0.55);sun.castShadow=true;sun.shadow.mapSize.set(ROZDZ===1080?3072:2048,ROZDZ===1080?3072:2048);
 Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:1,far:220});scene.add(sun);scene.add(sun.target);
 // materiał w samym kolorze (ew. ze stroną) – jeden na kolor zamiast nowego przy każdym obiekcie (szybszy start; z teksturą lub innymi opcjami – jak dawniej, osobno)
 const M_PAMIEC=new Map();
@@ -1704,7 +1706,7 @@ document.querySelectorAll('.auto').forEach(el=>el.onclick=()=>{AUTO=el.dataset.a
 document.querySelector(`.auto[data-auto="${AUTO}"]`)?.click();
 document.getElementById('startBtn').onclick=startGry;
 function ustawRozdz(r){ROZDZ=r;try{localStorage.setItem('brt_rozdz',String(r));}catch(e){}renderer.setSize(...rozdzPx(),false);
-  const ms=r===1080?4096:2048;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}
+  const ms=r===1080?3072:2048;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}
   document.querySelectorAll('.rozdz .opcja').forEach(e=>e.classList.toggle('wyb',+e.dataset.r===r));}
 document.querySelectorAll('.rozdz .opcja').forEach(el=>el.onclick=()=>ustawRozdz(+el.dataset.r));ustawRozdz(ROZDZ);
 
@@ -1820,10 +1822,10 @@ function hud(klatka){
   // różnica do ducha: własny najlepszy przejazd albo tempo Kropka z rajdu
   if(stan==='jazda'&&A.idx>START_I&&!ZAW.zapoz){const dist=(A.idx-START_I)*DS;let tD;
     if(duchCzasy){const j=Math.min(duchCzasy.length-1,Math.floor((A.idx-START_I)/20));tD=duchCzasy[j];}else tD=CZAS_RAJDU*dist/DLUGOSC;
-    const d=czas+kara-tD;{const kd=d<=0?'#3cff6a':'#ff5a4a';if(kd!==HUDP.kolorDelta){HUDP.kolorDelta=kd;el.delta.style.color=kd;}}el.delta.textContent=(duchCzasy?'REKORD ':'WZÓR ')+(d<=0?'-':'+')+fmt(Math.abs(d)).replace(/^0'/,'');}
-  else el.delta.textContent='';
+    const d=czas+kara-tD;{const kd=d<=0?'#3cff6a':'#ff5a4a';if(kd!==HUDP.kolorDelta){HUDP.kolorDelta=kd;el.delta.style.color=kd;}}{const dt_=(duchCzasy?'REKORD ':'WZÓR ')+(d<=0?'-':'+')+fmt(Math.abs(d)).replace(/^0'/,'');if(el.delta.textContent!==dt_)el.delta.textContent=dt_;}}
+  else if(el.delta.textContent!=='')el.delta.textContent='';
   const tc=A.idx/N;
-  el.pasek[1].style.left=(Math.max(0,Math.min(1,(A.idx-START_I)/(META_I-START_I)))*506)+'px';
+  {const pl=(Math.round(Math.max(0,Math.min(1,(A.idx-START_I)/(META_I-START_I)))*506*2)/2)+'px';if(el.pasek[1].style.left!==pl)el.pasek[1].style.left=pl;}
   if(klatka%4===0){
     const NOTKA_POZ='translate(800px,100px) translate(-50%,-50%)';const doMostu=(IB-A.idx)*DS,doSzyk=(CH_I-A.idx)*DS-SZ_ODST*DS;let h='';
     void doMostu;void doSzyk;h=strzalkiHUD(A.idx);   /* duży znak bieżącego elementu + mały znak następnego */
@@ -1941,19 +1943,23 @@ const ZESTAWY={hatch:I4(1),szafir:['f4_idle','f4_rev','i4hi_hi',1],coupe:['i4_id
   pickup:['d6big_idle','d6big_rev',.45],buggy:['f4_idle','f4_rev','i4hi_hi',1],busik:['d4s_idle','d4s_rev',.5],traktor:['d6big_idle','d6big_rev',.4]};
 /* silnik = prawdziwe nagrania (idle, średnie, wysokie obroty) przenikane i przestrajane do obrotów gry */
 function budujSilnik(){DZW.auto=AUTO;DZW.prof=DZW.prof||{turbo:0};const z=ZESTAWY[AUTO]||ZESTAWY.hatch,skala=z[z.length-1],nazwy=z.slice(0,-1),auto=AUTO;
-  DZW.nagP.then(()=>{if(DZW.auto!==auto)return;DZW.sil.forEach(e=>{try{e.src.stop();}catch(x){}e.g.disconnect();});
+  Promise.all([DZW.nagP].concat(nazwy.map(nagDek))).then(()=>{if(DZW.auto!==auto)return;DZW.sil.forEach(e=>{try{e.src.stop();}catch(x){}e.g.disconnect();});
     DZW.sil=nazwy.map(n=>{const c=NAGRANIA[n],src=DZW.ctx.createBufferSource();src.buffer=DZW.nag[n];src.loop=true;src.loopStart=c.od;src.loopEnd=c.od+c.dl;
       const g=DZW.ctx.createGain();g.gain.value=0;src.connect(g);g.connect(DZW.silWej);src.start(0,c.od);return {src,g,rpm:c.rpm/skala};}).sort((a,b)=>a.rpm-b.rpm);DZW.prof={turbo:/^(hatch|szafir|strzala|klin|byk|ostrze|perla|celika|fabula|i20w|reno5|buggy)$/.test(auto)?1:0};});}
 function graj(n,glos,tempo){if(!DZW.ok||!DZW.nag||!DZW.nag[n])return;const s=DZW.ctx.createBufferSource();s.buffer=DZW.nag[n];s.playbackRate.value=tempo||1;const g=DZW.ctx.createGain();g.gain.value=glos;s.connect(g);g.connect(DZW.master);s.start();}
 const los=a=>a[Math.floor(Math.random()*a.length)];
+/* nagrania dekodowane leniwie: efekty od razu, silniki tylko dla aktualnego auta (reszta przy zmianie auta) */
+const nagSilnik=a=>(ZESTAWY[a]||ZESTAWY.hatch).slice(0,-1);
+function nagStart(){return Object.keys(NAGRANIA).filter(n=>!/_(idle|rev|hi)$/.test(n)).concat(nagSilnik(AUTO));}
+function nagDek(n){if(!NAGRANIA[n]||DZW.nag[n])return Promise.resolve();const b=atob(NAGRANIA[n].b),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);
+  return new Promise(ok=>DZW.ctx.decodeAudioData(u.buffer,x=>{DZW.nag[n]=x;ok();},()=>ok()));}
 function dzwiekStart(){if(DZW.ok){DZW.ctx.resume();return;}try{
   const ctx=new (window.AudioContext||window.webkitAudioContext)();DZW.ctx=ctx;const sr=ctx.sampleRate;
   const komp=ctx.createDynamicsCompressor();komp.threshold.value=-12;komp.ratio.value=4;komp.connect(ctx.destination);
   const master=ctx.createGain();master.gain.value=0.7;master.connect(komp);DZW.master=master;const an=ctx.createAnalyser();an.fftSize=1024;master.connect(an);DZW.an=an;   /* miernik do testów */
   const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=8000;const gs=ctx.createGain();gs.gain.value=0;lp.connect(gs);gs.connect(master);DZW.silWej=lp;DZW.silLp=lp;DZW.silG=gs;
   const d=new Float32Array(sr*2);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;DZW.szum=bufor(d);
-  DZW.nag={};DZW.nagP=Promise.all(Object.keys(NAGRANIA).map(n=>{const b=atob(NAGRANIA[n].b),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);
-    return new Promise(ok=>ctx.decodeAudioData(u.buffer,x=>{DZW.nag[n]=x;ok();},()=>ok()));})).then(()=>{if(DZW.nag.pisk){const c=NAGRANIA.pisk,src=ctx.createBufferSource();src.buffer=DZW.nag.pisk;src.loop=true;src.loopStart=c.od;src.loopEnd=c.od+c.dl;const g=ctx.createGain();g.gain.value=0;src.connect(g);g.connect(master);src.start(0,c.od);DZW.pisk={src,g};}});
+  DZW.nag={};DZW.nagP=Promise.all(nagStart().map(nagDek)).then(()=>{if(DZW.nag.pisk){const c=NAGRANIA.pisk,src=ctx.createBufferSource();src.buffer=DZW.nag.pisk;src.loop=true;src.loopStart=c.od;src.loopEnd=c.od+c.dl;const g=ctx.createGain();g.gain.value=0;src.connect(g);g.connect(master);src.start(0,c.od);DZW.pisk={src,g};}});
   DZW.pisk={src:{playbackRate:{setTargetAtTime(){}}},g:{gain:{setTargetAtTime(){}}}};DZW.chrzest=petlaDzw(bufor(SYNT.snieg(sr)),master);DZW.wiatr=petlaDzw(bufor(SYNT.wiatr(sr)),master);
   /* gwizd turbosprężarki */
   const o=ctx.createOscillator(),og=ctx.createGain();o.type='sine';o.frequency.value=2000;og.gain.value=0;o.connect(og);og.connect(master);o.start();DZW.gwizd={o,g:og};
@@ -2078,15 +2084,16 @@ const DYN={roll:0,pitch:0,vL0:0,aL:0,t:0};let ostT=performance.now(),akum=0,klat
 // procedura startu (wywoływana co klatkę): czeka na ręczny → 5 czerwonych co 1 s → zielone po 6 s
 function startKrok(dt){const n0=START.faza==='swiatla'?Math.floor(START.t):0;doSIM();SIM.startKrok(WE);zSIM();const n1=(START.faza==='swiatla'&&stan==='odliczanie')?Math.floor(START.t):0;if(n1>n0&&n1>=1&&n1<=5)dzwiekStartu('lampa');}   // procedura startu w module fizyki (stały krok)
 function petla(t){requestAnimationFrame(petla);if(window.PAUZA)return;   // PAUZA – zatrzymanie do zrzutów testowych
-  if(t-ostRys<1000/78)return;   /* obraz w rytmie odświeżania ekranu (60 Hz = każda klatka, 120/144 Hz = co druga) – równe odstępy klatek, bez szarpania; fizyka 60 Hz w stałym kroku z interpolacją */const dt=Math.min(0.1,(t-ostRys)/1000);adaptKrok(t-ostRys);ostRys=t;
+  if(t-ostRys<(stan==='menu'?1000/38:1000/78))return;   /* w menu 30 kl./s – mniej pracy GPU i baterii */   /* obraz w rytmie odświeżania ekranu (60 Hz = każda klatka, 120/144 Hz = co druga) – równe odstępy klatek, bez szarpania; fizyka 60 Hz w stałym kroku z interpolacją */const dt=Math.min(0.1,(t-ostRys)/1000);adaptKrok(stan==='menu'?16:t-ostRys);ostRys=t;
+  window.DTS=(window.DTS||dt)+(Math.min(dt,.05)-(window.DTS||dt))*.2;const dtv=window.DTS;   /* wygładzony krok czasu do kamery i zawieszenia – bez drgań przy nierównych klatkach */
   silnikKrok(dt);muzykaKrok();rysujObrotomierz();plomienRysuj();
   if(stan!=='menu'&&!GRA_PAUZA){akum+=dt;while(akum>=DT){POP.x=A.x;POP.z=A.z;POP.y=A.y;POP.h=A.h;if(stan==='odliczanie'||stan==='jazda'){WE=wejscie();zapiszWE();}else if(stan==='meta')WE=doStopu();startKrok(DT);krok();akum-=DT;if(stan==='jazda'&&(czasyIdx.length===0||czasyIdx[czasyIdx.length-1][0]<A.idx))czasyIdx.push([A.idx,czas+kara]);}}
   // auto
   {const u=Math.min(1,akum/DT);let dh=A.h-POP.h;if(dh>Math.PI)dh-=2*Math.PI;if(dh<-Math.PI)dh+=2*Math.PI;   /* płynny ruch auta między krokami fizyki (60 Hz) przy 40 kl./s */
    car.position.set(POP.x+(A.x-POP.x)*u,POP.y+(A.y-POP.y)*u,POP.z+(A.z-POP.z)*u);
    /* zawieszenie: przechył na zakręcie, nurkowanie przy hamowaniu, przysiad przy gazie, drobne drgania na nawierzchni */
-   {const fx=-Math.sin(A.h),fz=-Math.cos(A.h),vL=A.vx*fx+A.vz*fz,vv=Math.hypot(A.vx,A.vz),k=1-Math.exp(-Math.min(dt,.05)*7);
-    const aLong=dt>0?(vL-DYN.vL0)/Math.min(Math.max(dt,.008),.05):0;DYN.vL0=vL;DYN.aL+=(Math.max(-24,Math.min(14,aLong))-DYN.aL)*Math.min(1,dt*6);
+   {const fx=-Math.sin(A.h),fz=-Math.cos(A.h),vL=A.vx*fx+A.vz*fz,vv=Math.hypot(A.vx,A.vz),k=1-Math.exp(-dtv*7);
+    const aLong=dt>0?(vL-DYN.vL0)/Math.min(Math.max(dt,.008),.05):0;DYN.vL0=vL;DYN.aL+=(Math.max(-24,Math.min(14,aLong))-DYN.aL)*Math.min(1,dtv*6);
     const tr=Math.max(-.075,Math.min(.075,-A.rw*vL*.0042*(A.dryf?1.25:1))),tp=Math.max(-.07,Math.min(.05,DYN.aL*.0034));
     DYN.roll+=(tr-DYN.roll)*k;DYN.pitch+=(tp-DYN.pitch)*k;DYN.t+=dt*(6+vv*.9);const dr=Math.min(1,vv/30)*.0035*(A.wPowietrzu?0:1);
     car.rotation.order='YXZ';car.rotation.set((A.wPowietrzu?-0.08:DYN.pitch)+Math.sin(DYN.t*1.7)*dr,POP.h+dh*u,DYN.roll+Math.sin(DYN.t*2.3+1)*dr);}}
@@ -2100,7 +2107,7 @@ function petla(t){requestAnimationFrame(petla);if(window.PAUZA)return;   // PAUZ
   for(let i=0;i<80;i++){const k=kurz[i];if(k.t>0){k.t-=dt*1.4;k.x+=k.vx*dt;k.y+=k.vy*dt;k.z+=k.vz*dt;k.vy-=dt;}const sc=Math.max(0.001,k.t)*1.2+0.2*(k.t>0);
     _m.compose(_p.set(k.x,k.t>0?k.y:-9,k.z),_q.identity(),_s.set(sc,sc,sc));KURZ.setMatrixAt(i,_m);}KURZ.instanceMatrix.needsUpdate=true;
   TX_WODA.offset.y-=dt*0.08;   /* nurt strumienia */
-  kamera(dt);hud(klatka++);if(klatka%2===0)renderer.shadowMap.needsUpdate=true;GRAFIKA.rysuj(dt);KOKPIT.nalozenie();}
+  kamera(dtv);hud(klatka++);if(klatka%(stan!=='menu'&&Math.hypot(A.vx,A.vz)<4?4:2)===0&&!(window.GAR3D&&GAR3D.aktywny))renderer.shadowMap.needsUpdate=true;GRAFIKA.rysuj(dt);KOKPIT.nalozenie();}
 // ===================== POWTÓRKA: przeliczenie przejazdu z zapisanych klawiszy (to samo zrobi pośrednik) =====================
 window.odtworzPowtorke=function(z,maxKrokow=60*600){const zachowaj=stan;nowyPrzejazd();let i=0;
   for(let k=0;k<maxKrokow;k++){while(i+1<z.length&&z[i+1][0]<=k)i++;WE=z.length&&z[0][0]<=k?wePowt(z,i):{gaz:false,ham:false,skret:0,reczny:false};startKrok(DT);krok();if(meta)break;}

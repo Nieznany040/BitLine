@@ -275,7 +275,7 @@ function glowa(camS){const o=RUCH.o;camS.rotateY(cam.rotation.y);camS.translateX
   camS.rotateX(GL.cp+o.pochyl);camS.rotateZ(o.przechyl);}
 /* drugi przebieg: lusterko + kokpit nad narysowanym światem */
 function nalozenie(){if(!wl||stan==='menu'||window.LOTUKR)return;
-  if(klatka%(ROZDZ===1080?3:6)===0){const p=car.position,h=car.rotation.y,dx=-Math.sin(h),dz=-Math.cos(h),y=p.y+1.35;
+  if(klatka%(ROZDZ===1080?4:6)===0){const p=car.position,h=car.rotation.y,dx=-Math.sin(h),dz=-Math.cos(h),y=p.y+1.35;
     lcam.position.set(p.x-dx*.6,y,p.z-dz*.6);lcam.lookAt(p.x-dx*20,y-1.1,p.z-dz*20);
     renderer.setRenderTarget(RT);renderer.render(scene,lcam);renderer.setRenderTarget(null);}
   const ac=renderer.autoClear;renderer.autoClear=false;renderer.clearDepth();renderer.render(sc,cam);renderer.autoClear=ac;}
