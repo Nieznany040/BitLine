@@ -108,10 +108,10 @@ function KRT_SYMULACJA(T, zd) {
       for (var qz = 0; qz < SYF.length; qz++) { if (A.idx >= SYF[qz][0] && A.idx <= SYF[qz][1] && off * SYF[qz][2] > wDrogi(A.idx) * 0.2) { nawG *= SYF_G; break; } }
       var aWzd = (we.ham && vL > 0.3) ? P.hamulec : (we.gaz ? P.przysp * Math.max(0, 1 - Math.max(0, vL) / vmax) : 0);
       var uz = Math.min(0.9, aWzd / (P.hamulec * 1.15));
-      var rcap = P.przyczep * 1.35 * (1 + 0.00012 * v * v) * nawG * Math.sqrt(1 - uz * uz * 0.6) / Math.max(v, 5);
+      var rcap = P.przyczep * 2.1 * (1 + 0.00012 * v * v) * nawG * Math.sqrt(1 - uz * uz * 0.3) / Math.max(v, 5);
       /* pełny skręt przy dużej prędkości daje ok. 1,3× granicy przyczepności – skręt jest proporcjonalny w całym zakresie kierownicy, a nie „wszystko albo nic" */
       var kHi = Math.max(0, Math.min(1, (v - 13) / 12)); kHi = kHi * kHi * (3 - 2 * kHi);
-      var skrMax = P.skret * ks; if (kHi > 0) skrMax += (Math.min(skrMax, rcap * 1.3) - skrMax) * kHi;
+      var skrMax = P.skret * ks; if (kHi > 0) skrMax += (Math.min(skrMax, rcap * 1.1) - skrMax) * kHi;
       var dem = A.skretW * skrMax * (vL < -0.5 ? -1 : 1), adem = Math.abs(dem);
       if (!A.dryf && !we.reczny && adem > rcap) { A.pod = adem / rcap; dem = (dem < 0 ? -1 : 1) * rcap; }   /* podsterowność tylko poszerza łuk – nie odbiera prędkości */
       else A.pod = (A.dryf || we.reczny) ? 0 : adem / rcap;
@@ -125,7 +125,7 @@ function KRT_SYMULACJA(T, zd) {
       if (poza) { var kp = P.pobocze / 1.2, vlim = (trawa ? 45 : 80) * P.teren / 3.6, dec = (trawa ? 9 : 4.5) * kp; if (Math.abs(vL) > vlim) vL -= Math.sign(vL) * Math.min(Math.abs(vL) - vlim, dec * 1.6 * DT); vL -= Math.sign(vL) * Math.min(Math.abs(vL), dec * 0.35 * DT); }
       A.poslizg = Math.atan2(vB, Math.max(1, Math.abs(vL)));
       if (Math.abs(A.poslizg) > P.progDriftu || we.reczny) A.dryf = v > 6; else if (Math.abs(A.poslizg) < 0.07) A.dryf = false;
-      var g = we.reczny ? P.przyczepReczny : A.dryf ? P.przyczepDrift : P.przyczep;
+      var g = we.reczny ? P.przyczepReczny : A.dryf ? P.przyczepDrift * 1.35 : P.przyczep;   /* arcade: auto trzyma się drogi, poślizg szybko się kończy */
       if (A.dryf && A.skretW * Math.sign(-vB) > 0.3) g *= 1.6;
       if (A.dryf && we.gaz) g *= P.gazDrift;
       if (poza) g *= trawa ? TRAWA : 0.7;
